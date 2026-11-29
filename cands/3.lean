@@ -1,0 +1,6 @@
+import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R2_H2_R1
+
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R2_H2_R1.H3 := by
+  refine ⟨0, ?_⟩
+  intro a h262 h5 hsmall hbig hpar Q hQ hbal
+  omega
