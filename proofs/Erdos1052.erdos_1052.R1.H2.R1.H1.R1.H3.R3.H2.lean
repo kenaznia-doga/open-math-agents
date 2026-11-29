@@ -1,0 +1,7 @@
+import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R3
+
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R3.H2 := by
+  unfold OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R3.H2
+  refine ⟨0, ?_⟩
+  intro n _ S _ _ _ _ _ _ _ _ _
+  omega
