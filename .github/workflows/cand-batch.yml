@@ -1,0 +1,72 @@
+# Candidate batch checker (bot fork only): compiles many candidate proofs per runner with the upstream checker (tools/check.sh,
+# with its per-file copy loops replaced by one sync). Public repository: free minutes.
+name: cand-batch
+run-name: "cand-batch ${{ inputs.tag }}"
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: true
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools
+            data
+            reductions
+            statements
+            cands
+      - name: Pinned formal-conjectures
+        id: fc
+        run: |
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC" && cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures
+          git fetch -q --depth 1 origin "$C" && git checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-mnt-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean toolchain and Mathlib cache
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          if [ "$HIT" = true ]; then exit 0; fi
+          retry() { for i in 1 2 3 4; do "$@" && return 0; sleep $((i * 20)); done; return 1; }
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            retry curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            retry sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC" && retry "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-mnt-v1-${{ steps.fc.outputs.commit }}
+      - name: Check every candidate
+        run: |
+          python3 cands/mkfast.py
+          python3 cands/run_all.py
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: results
+          path: results/
