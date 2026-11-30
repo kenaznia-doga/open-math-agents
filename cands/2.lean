@@ -1,0 +1,36 @@
+import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R2_H2_R1_H2_R1
+
+namespace OMA
+
+/-- A prime of the form 4q+1 supplies a first-power witness for q = 2 mod 3, q odd. -/
+private theorem primeWitness {q : ℕ} (hq : 1 < q) (ho : Odd q) (h3 : q % 3 = 2)
+    (hp : (4*q+1).Prime) : ∃ x : ℕ, x%3=2 ∧ x ∣ (2^(2*q)+1)/5 := by
+  let p := 4*q+1
+  let : Fact p.Prime := ⟨hp⟩
+  obtain ⟨j,hj⟩ := ho
+  have h8 : p%8=5 := by omega
+  have hchar := legendreSym.at_two (p := p) (by omega)
+  rw [ZMod.χ₈_nat_mod_eight, h8] at hchar
+  have hs : legendreSym p 2 = -1 := hchar.trans (by decide)
+  have hpow := legendreSym.eq_pow p 2
+  rw [hs, show p/2=2*q by omega] at hpow
+  have hd : p ∣ 2^(2*q)+1 := by
+    apply (ZMod.natCast_eq_zero_iff _ _).mp
+    push_cast at hpow ⊢
+    rw [← hpow]; simp
+  have hf : 5 ∣ 2^(2*q)+1 := by
+    simpa [pow_mul] using (show Odd q from ⟨j,hj⟩).nat_add_dvd_pow_add_pow 4 1
+  refine ⟨p,by omega,?_⟩
+  exact Nat.dvd_div_of_mul_dvd ((Nat.coprime_primes (by decide : Nat.Prime 5) hp).mpr (by omega) |>.mul_dvd_of_dvd_of_dvd hf hd)
+
+end OMA
+
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R2_H2_R1_H2_R1.H2 := by
+  intro q hq hlarge h8 h3 hfail
+  have ho : Odd q := Nat.odd_iff.mpr (by omega)
+  have hq1 : 1 < q := by have := hq.two_le; omega
+  have hk1 : 0 < 1 := by norm_num
+  have hm1 : q^1 % 3 = 1 := by simpa using h3
+  have hnp : ¬ (4*q^1+1).Prime := hfail 1 hk1 hm1
+  exfalso
+  exact hnp (by simpa using hq)
