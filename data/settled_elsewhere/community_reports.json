@@ -154,6 +154,29 @@
     "jswiergo",
     "tox5tox5"
    ]
+  },
+  "OeisA212496.conjecture_2": {
+   "reason": "Community review (issue 135199): The formal statement (`FormalConjectures/OEIS/212496.lean`, `[category research open]`) is [code] with `a n = ∑ k ∈ Finset.Icc 1 n, if (k + Ω k) % 2 = 0 then 1 else -1` (Sun's sequence A212496). This was **refuted in 2021** and the refutation is quoted in the OEIS entry itself. OEIS A212496, comment by _Leandro Hector Gallego_, 21 Nov 2026 (https://oeis.org/A212496): Mossinghoff and Trudgian (2021, Theorem 1.3) proved that each of a(n) -0.019349*sqrt(n), a(n) 3.32568*sqrt(n), b(n)*sqrt(n) -3.32568 and b(n)*sqrt(n) 0.019349 holds for infinitely many n. Hence the conjectures a(n) 0 (n 4), **a(n) sqrt(n) (n 324)**, b(n) 0 and b(n) -1/sqrt(n) (n 1) are false. The smallest n = 325 with a(n) = sqrt(n) is **n = 702469704523413** (their Theorem 1.2(a)). Reference: M. J. Mossinghoff and T. S. Trudgian, *Oscillations in weighted arithmetic sums*, Int. J. Number Theory 17 (2021) 1697–1716, arXiv:2007.14537, Theorem 1.2(a). Arithmetic check of the stated witness (exact integers): * `26504145^2 = 702469702181025 702469704523413 702469755189316 = 26504146^2`, so `⌊√n⌋ = 26504145`; * the paper gives `a n = 26504145`, hence `a n = ⌊√n⌋ √n`, contradicting `√n a n`. So `conjecture_2` is false at `n…",
+   "source": "https://oeis.org/A212496",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/135199",
+   "date": "2026-12-01",
+   "reporter": "ttoino",
+   "confirmed_by": [
+    "guiwi",
+    "tox5tox5"
+   ]
+  },
+  "oeis-a366417": {
+   "reason": "Community review (issue 138277): Mats Granvik conjectured that two sequences agree at every squarefree index. Both are the squarefree coefficients of the elliptic curve $E: y^2+y=x^3-x^2$. This identifies all indices, including multiples of the bad prime 11. [Original conjecture](https://oeis.org/A366417) · [Elliptic curve 11.a3](https://www.lmfdb.org/EllipticCurve/Q/11/a/3) Write $N_p$ for the number of affine solutions of the displayed equation modulo $p$. For squarefree $m$, rewrite the numerator of A366450 as a sum over residue pairs $(x,y)$ modulo $m$. The weight of a pair is the product of $1-p$ over primes $p$ dividing both $m$ and $x^3-x^2-y^2-y$. By the Chinese remainder theorem the sum factors into independent local sums. At $p$, exactly $N_p$ pairs have weight $1-p$ and the other $p^2-N_p$ pairs have weight 1. The local sum is $p(p-N_p)$. Dividing by $m$ gives $$A366450(m)=\\prod_{p\\mid m}(p-N_p).$$ For $m=1$ both sides are 1. The squarefree factorization also appears in the independent Lean submission. [PR #112428](https://github.com/lefttosolve2/open-math-agents/pull/112428) For $p\\ne 11$ the reduction of $E$ is good and its projective model has one point at infinity. The Frobenius trace is therefore $…",
+   "source": "https://oeis.org/A366417",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/138277",
+   "date": "2026-12-01",
+   "reporter": "sunidhiashtekar",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ]
   }
  }
 }
