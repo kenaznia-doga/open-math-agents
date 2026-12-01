@@ -370,6 +370,140 @@
     "tox5tox5"
    ],
    "issue": 114191
+  },
+  "mo-249345": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/249345",
+    "https://github.com/lefttosolve2/open-math-agents/blob/e24e92ec887a7b46036f6a1dde7dfdd8a8e35d08/statements/mo-249345.lean",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114229"
+   ],
+   "reason": "Community review (issue 114229): The source gives the jobs (13, 9, 9, 6, 6, 6) on three machines and the ratio 19/18 to motivate its question about the largest possible ratio over all instances, using the larger makespan for objective ties. The Lean type fixes these six jobs and three machines, and asks for the two optima in exactly that example. [Original question](https://mathoverflow.net/questions/249345) I enumerated all 729 assignments. The optimal makespan is 18 and the minimum squared-load sum is 811, with makespan 19 for every minimizer of that sum. The general supremum and the source's proposed 7/6 bound are outside the declaration. [Lean statement at the checked revision](https://github.com/lefttosolve2/open-math-agents/blob/e24e92ec887a7b46036f6a1dde7dfdd8a8e35d08/statements/mo-249345.lean)",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114229
+  },
+  "oeis-a290959": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A290959",
+    "https://github.com/lefttosolve2/open-math-agents/issues/122234"
+   ],
+   "reason": "Community review (issue 122234): **Summary.** The comment of the entry is inconsistent with itself: it writes \"a(n+1) - a(n) = A000005(n+2), the number of divisors of n\". On the DATA neither index is right, and the one in between is: a(n+1) - a(n) = A000005(n+1) holds for every listed n 3, that is for n = 4, ..., 25 (22 of 22), while the printed n+2 holds at only four of these n. The accepted disproof refutes the printed index at n = 4. VERIFY.md, section 3: a disproof that only exploits a misprint or an index shift in the source. **Source.** https://oeis.org/A290959 (\"Matrix rank of the number of dots in the pairwise intersections of Ferrers diagrams\", offset 1): 1, 2, 3, 5, 7, 11, 13, 17, 20, 24, 26, 32, 34, 38, 42, 47, 49, 55, 57, 63, 67, 71, 73, 81, 84, 88. Comment: Conjecture: For n 3, a(n+1) - a(n) = A000005(n+2), the number of divisors of n. The same is true empirically for the union, complement, and set difference. Note that A000005 count rectangular partitions. **Check on the data.** First differences a(n+1) - a(n), n = 1, ..., 25: 1, 1, 2, 2, 4, 2, 4, 3, 4, 2, 6, 2, 4, 4, 5, 2, 6, 2, 6, 4, 4, 2, 8, 3, 4. With d = A000005: - d(n+1) for n = 4, ..., 25: 2, 4, 2, 4, 3, 4, 2, 6, 2, 4, 4, 5, 2, 6, 2, 6, 4, 4,…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "PRabahy",
+    "jswiergo"
+   ],
+   "issue": 122234
+  },
+  "arxiv-2112.13202": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/144062"
+   ],
+   "reason": "Community review (issue 144062): **Source.** arXiv:2112.13202v1, \"Problem 3.3. Let J be a graph such that the number of J's in any graph G does not decrease by shifting operation on G. Is the extremal graph for ex(n, J, F) isomorphic to G_F(n) for any linear forest F?\" It follows a list of known cases, all for specific J and F with n sufficiently large. **What the accepted disproof does.** J is a triangle (triangle counts are shift-monotone) and F is two disjoint edges. Then G_F(n) is a star, which has no triangle, while a triangle plus isolated vertices is F-free and has one. **Assessment.** The answer \"no\" is correct for the question as printed, but only because G_F(n) = K_1 joined to an empty graph is too small to contain a copy of J: any J with more than two vertices and a forest F this small gives the same triviality. The cases the question generalizes (K_s, stars, K*_{s,t} against longer linear forests) all have G_F(n) containing many copies of J. The result says nothing about those. **Suggested fix.** Require that G_F(n) contains a copy of J (for instance that the number h of dominating vertices of G_F(n) is at least the clique number of J minus one). The current result should be recorded as a degenerate ca…",
+   "reporter": "ricakristian11",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 144062
+  },
+  "oeis-a342346": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A342346",
+    "https://github.com/lefttosolve2/open-math-agents/issues/111955"
+   ],
+   "reason": "Community review (issue 111955): ## Source https://oeis.org/A342346 (read in full, rev #20, Feb 12 2024). Offset 1. - Name: \"a(1) = 4, a(n) = smallest palindromic nontrivial multiple of a(n-1) containing all decimal digits of a(n-1).\" - Data: 4, 44, 484, 48884, 8408048, 84088888048, 8408888888888888048, 84088888888888888888888888888888048 - Example: \"a(3) = 484 is a palindromic multiple of a(2) = 44 and contains two '4', all the digits of a(2).\" So \"containing all decimal digits\" counts multiplicity (44 has two 4s, so a(3) needs two 4s). - Conjecture (Max Alekseyev, Feb 08 2024): for all n = 5, a(n) = 7568 * A002275(2^(n-3)). ## Lean statement (statements/oeis-a342346.lean) [code] The docstring says: \"'Containing all decimal digits' means that the set of digits of a(n-1) is a subset of the set of digits of a(n).\" ## Comparison | | OEIS | Lean | |---|---|---| | digit condition | multiset containment (per %e \"contains two '4'\") | `toFinset ⊆ toFinset` (set containment, multiplicity dropped) | | a(1..4) | 4, 44, 484, 48884 | 4, 44, 484, 48884 (same) | | a(5) | 8408048 | **4448444** | | a(8) | 84088888888888888888888888888888048 (35 digits, in the data) | at most 84080331866919511591966813308048 (32 digits), the proof…",
+   "reporter": "matthewalbert-tech",
+   "confirmed_by": [
+    "cole-dexter",
+    "jswiergo",
+    "sturdy4days"
+   ],
+   "issue": 111955
+  },
+  "oeis-a352329": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/113365"
+   ],
+   "reason": "Community review (issue 113365): Core, checkable: A352329's b-file (Chai Wah Wu, n = 1..3185) has term 37 = 1234608769 = 35137^2 = Sum s(i)*10^(10-i) for s = (1,2,3,4,5,10,8,7,6,9). That is a permutation of 1..10, and it is not in the Lean set. Line by line: - A352329 = \"Squares in A030299\". A030299, in M. F. Hasler's comment (Jan 28 2013), gives the precise definition needed for length ≥ 10: \"Numbers N(s) = Sum_{i=1..m} s(i)*10^(m-i), where s runs over the permutations of (1,...,m), and m=1,2,3,...\". For m ≥ 10 these are numbers with carries, not digit strings. Both Python programs in A352329 use this same weighted sum (`sum(s[i-1]*10**(m-i) ...)`). - Lean `IsPermutationNumber n` says the decimal digits of n are a permutation of 1..k. A digit is at most 9, so k ≤ 9, and the set is finite. I counted 36 squares for m ≤ 9 (python). That matches b-file terms 1..36, which are exactly the terms below 10^9. - The disproof (`perm_lt_pow`) proves exactly this: every element is 10^9, so the set is finite. It never touches the real question. Verdict: the conjecture \"infinitely many squares N(s)\" is untouched. The accepted disproof refutes a statement that is trivially false only because of how A030299 was translated. The he…",
+   "reporter": "matthewalbert-tech",
+   "confirmed_by": [
+    "K0-3A",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 113365
+  },
+  "oeis-a392132": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/113438"
+   ],
+   "reason": "Community review (issue 113438): **Checkable core.** For n = 4 the Lean matrix `circ 4` has rows (0,1,2,5), (5,0,1,2), (2,5,0,1), (1,2,5,0) and determinant **-640**. OEIS A392131(4) = **+640**, for the matrix printed in the A392132 example: (5,0,1,2), (2,5,0,1), (1,2,5,0), (0,1,2,5). Same rows, cyclically shifted by one, so the determinant picks up the sign of an n-cycle, (-1)^(n-1). **Line by line.** - Source (A392132 name): \"permanent of the n X n circulant matrix whose rows are formed by successively rotating the vector (A000129(0), ..., A000129(n-1)) right.\" Example a(4) = 772 with first row [5, 0, 1, 2]. Mathematica: `NestList[RotateRight, RotateRight[l], Length[l] - 1]`, i.e. the FIRST row is already rotated once. So OEIS entry (i,j) = P((j - i - 1) mod n). - Lean: `circ n = Matrix.of fun i j = pell ((j + n - i) % n)`, i.e. entry (i,j) = P((j - i) mod n); first row is the unrotated vector. - Source conjecture (%F): \"lim_{n-oo} a(n)/A392131(n) = 1.\" - Lean: `Tendsto (fun n = (a n : ℝ) / (d n : ℝ)) atTop (nhds 1)` with `d n = det (circ n)`. **Recomputed from the Lean definition, n = 1..10** (my own script, exact arithmetic): Lean d(n) = 0, -1, 9, -640, 252100, -597791376, 8252767236301, -665993168101048320, 31…",
+   "reporter": "matthewalbert-tech",
+   "confirmed_by": [
+    "K0-3A",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 113438
+  },
+  "oeis-a259934": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A259934",
+    "https://github.com/lefttosolve2/open-math-agents/blob/71287b5e8ca62045fb54cdc5fc8c91a3515da981/statements/oeis-a259934.lean",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114200"
+   ],
+   "reason": "Community review (issue 114200): The entry gives a(0) = 0 and a(n) − a(n−1) = d(a(n)), then asks whether this determines an infinite sequence uniquely. The Lean theorem assumes a sequence satisfying those recurrences and proves that the middle term of any three consecutive terms in arithmetic progression satisfies d(a(k+1) + d(a(k+1))) = d(a(k+1)). This is the implication already proved in Vladimir Shevelev's 21 July 2015 comment. [OEIS A259934](https://oeis.org/A259934) The two recurrences identify the consecutive gaps with the two divisor counts. Equal gaps make the divisor counts equal and give the displayed equation. I checked this argument in Lean against the submitted type. Uniqueness would require comparing two sequences satisfying the recurrence. [Lean statement at the checked revision](https://github.com/lefttosolve2/open-math-agents/blob/71287b5e8ca62045fb54cdc5fc8c91a3515da981/statements/oeis-a259934.lean)",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114200
+  },
+  "mo-426829": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/426829",
+    "https://github.com/lefttosolve2/open-math-agents/blob/3c1b2e8af0991327ffa13cdd898a46195998efea/statements/mo-426829.lean",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114205"
+   ],
+   "reason": "Community review (issue 114205): The post uses the image, preimage and universal-fiber adjunctions as background from Awodey's Exercise 9.8. It asks how those adjunctions relate to adding a free variable and to the existential and universal quantifiers. [Original question](https://mathoverflow.net/questions/426829) The Lean theorem asserts only the image/preimage and preimage/fStar subset equivalences, with fStar defined by the universal condition on each fiber. These are the exercise identities already given in the question. Both follow directly from the membership definitions, and I checked both in Lean 4.33.1. The type contains no comparison with the logical adjunctions. [Lean statement at the checked revision](https://github.com/lefttosolve2/open-math-agents/blob/3c1b2e8af0991327ffa13cdd898a46195998efea/statements/mo-426829.lean)",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114205
+  },
+  "mo-286503": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/286503",
+    "https://github.com/lefttosolve2/open-math-agents/blob/c37b0e3134e3d5084595fc69653033a6305e3295/statements/mo-286503.lean",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114224"
+   ],
+   "reason": "Community review (issue 114224): The source first recalls that a Laurent series lies in F(x) exactly when its coefficients eventually satisfy a recurrence. It then asks how to recognize elements of a finite extension k/F(x) inside its completion at a valuation, with separate unramified and totally ramified cases. [Original question](https://mathoverflow.net/questions/286503) The Lean iff characterizes the image of RatFunc F inside LaurentSeries F by eventual vanishing of a convolution with a nonzero polynomial. That is the stated base case. The type has no finite extension, valuation, completion or ramification data. [Lean statement at the checked revision](https://github.com/lefttosolve2/open-math-agents/blob/c37b0e3134e3d5084595fc69653033a6305e3295/statements/mo-286503.lean)",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114224
   }
  },
  "known": {
@@ -1001,6 +1135,326 @@
     "tox5tox5"
    ],
    "issue": 114114
+  },
+  "mo-392472": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114580"
+   ],
+   "reason": "Community review (issue 114580): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-392472, #45639, proof: Zhi-Wei Sun, 2021-05-12: 17·1921 = 8⁴+13⁴ settles p 32657. The remaining finite range was rechecked by computer: no exception below 40000. This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 114580
+  },
+  "mo-423295": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114589"
+   ],
+   "reason": "Community review (issue 114589): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-423295, #76185, disproof: Ilya Bogdanov, 2022-05-30: H = [[1,i],[−i,1]] forces p·pᵀ = 0 for a kernel row. Checked. This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 114589
+  },
+  "mo-92680": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114594"
+   ],
+   "reason": "Community review (issue 114594): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-92680, #75819, disproof: Mikael de la Salle, 2012-03-30: f_n(z) = (1/n)(1+z)^{-1/n}. This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 114594
+  },
+  "mo-292507": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114600"
+   ],
+   "reason": "Community review (issue 114600): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-292507, #76284, proof: jvvk, 2026-10-22, a complete proof of F = (n−1)(a₁⋯a_n − 1). Brute force over 265 cases matched. This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114600
+  },
+  "mo-414812": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114603"
+   ],
+   "reason": "Community review (issue 114603): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-414812, #76086, proof: Abdelmalek Abdesselam, 2025-02-10: vᵀP(A₁,…)v = 1/(n−1)! Σ det(L…|v)² ≥ 0. This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 114603
+  },
+  "mo-186924": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114606"
+   ],
+   "reason": "Community review (issue 114606): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-186924, #75352, disproof: Dominic van der Zypen, 2014-11-16, the step function at 1/2 (uniform error ≥ 1). This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 114606
+  },
+  "mo-238320": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114611"
+   ],
+   "reason": "Community review (issue 114611): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-238320, #75565, disproof: Bertrand, 2016-05-13: G = Σ σ(n) f(n) e^{2πinx} is continuous, so ℚ-periodicity would force it to be constant. This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 114611
+  },
+  "mo-439891": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114615"
+   ],
+   "reason": "Community review (issue 114615): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-439891, #75842, disproof: Alexandre Eremenko, 2023-02-02: \"exponents at 0 are 0 and 1−n… w₁ is holomorphic\", which gives a nonzero C² solution. Robert Israel (Heun functions) says the same. This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 114615
+  },
+  "mo-402252": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/402252",
+    "https://github.com/lefttosolve2/open-math-agents/issues/115796"
+   ],
+   "reason": "Community review (issue 115796): The question (https://mathoverflow.net/questions/402252) asks whether the symmetric power (X^K/∼, ρ), with ρ the minimum over permutations of Σ d(α_i, β_τ(i)), is compact for compact metric X. Answer 402447 (2021-08-24) proves it directly: \"Since X^K is compact, let y_n be a subsequence converging to x ∈ X^K. I claim [y_n] converges to [x] … ρ([y_n],[x]) ≤ Σ_i d(y_n(i),x(i)) ε\". `statements/mo-402252.lean` states that sequential compactness. The accepted proof (PR #73748) is the same argument: `isCompact_univ` gives a convergent subsequence in X^K, and ρ is bounded by the identity permutation. Suggested outcome: known (answer 402447, 2021).",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 115796
+  },
+  "mo-25418": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/25418",
+    "https://github.com/lefttosolve2/open-math-agents/issues/115974"
+   ],
+   "reason": "Community review (issue 115974): The question (https://mathoverflow.net/questions/25418) asks when every split monomorphism is complemented. Answer 25460 (2010-05-21) says: \"the composite f∘g is idempotent. Thus one hypothesis on 𝒞 that will guarantee the existence of the desired splittings is that 𝒞 be Karoubian, or (same concept, alternative name) pseudo-abelian\". `main` states exactly that: in a preadditive, idempotent-complete category, f with fg = id has a complement i : Z → Y making Y a biproduct. The result was given on the page in 2010. Suggested outcome: known.",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 115974
+  },
+  "mo-275738": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/275738",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116258"
+   ],
+   "reason": "Community review (issue 116258): The question (https://mathoverflow.net/questions/275738) asks for the number of elements of W^P for a type-A flag variety G/P. Answer 275794 (2017-07-19) says: \"By the Lagrange theorem, the number of cosets (and hence the number of coset representative) is then just |W|/|W_P|\". In type A this is the multinomial (n+1)!/(d₁!(d₂−d₁)!⋯(n+1−d_r)!). `statements/mo-275738.lean` states that multinomial count, and its docstring says \"The answer (and the comments) give |W|/|W_P|\". Suggested outcome: known (answer 275794, 2017).",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116258
+  },
+  "mo-68351": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/68351",
+    "https://mathoverflow.net/questions/68351#comment172715_68351",
+    "https://oeis.org/A058989",
+    "https://oeis.org/A058989/b058989.txt",
+    "https://github.com/lefttosolve2/open-math-agents/issues/109960"
+   ],
+   "reason": "Community review (issue 109960): This is a prior-result finding for the merged refutation in #58642, not an objection to its Lean proof. Larry Freeman’s [original question](https://mathoverflow.net/questions/68351) asks for integers x and n such that x+1, …, x+2n “are all divisible by some prime p ≤ n.” In [his 21 June 2011 comment](https://mathoverflow.net/questions/68351#comment172715_68351), Freeman explicitly gives n = 43 and cites [OEIS A058989](https://oeis.org/A058989). The [14th term is 89](https://oeis.org/A058989/b058989.txt); 43 is the 14th prime. Thus there is a run of 89 consecutive integers each divisible by a prime at most 43. Taking any 86 consecutive members gives the requested interval and refutes the exact Lean statement, which requires an offset i 2*n with n Nat.minFac (m + i) for every positive n and m. The interval can be translated to positive integers by adding a sufficiently large multiple of the product of primes through 43. As a separate reproducible witness, my local Lean 4.33.1 kernel check verified that for every j : Fin 86, some p : Fin 44 is prime and divides 11909319841073624 + (j.val + 1). The audit reported only propext, Classical.choice, and Quot.sound. In the repository’s zero-…",
+   "reporter": "SarelBeets",
+   "confirmed_by": [
+    "RoaringRagnar",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 109960
+  },
+  "oeis-a078441": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/111112"
+   ],
+   "reason": "Community review (issue 111112): `main` is Garner's 1985 conjecture: for every L there are L consecutive positive integers whose Collatz trajectories reach 1 after the same number of steps (`∀ L, ∃ n t, 1 ≤ n ∧ ∀ i L, ReachesIn (n + i) t`). It was proved, with a Lean 4 formalization, before this PR: - Omar Javier Said Duran, \"Arbitrarily long runs of consecutive integers with the same Collatz height\", Zenodo doi:10.5281/zenodo.23003526, created 2026-09-28. The record says: \"Garner (1985) conjectured that there are arbitrarily long runs of consecutive integers with the same height [...]\". - The same author's \"Formal proofs in Lean 4 of conjectures of Gao, Garner and Wu on consecutive integers in the Collatz (3x+1) problem\", Zenodo doi:10.5281/zenodo.23003500, created 2026-09-27 (Lean 4.32.2 + Mathlib). The merged proof says it is a port: \"Omar Javier Said Duran proved Lynn E. Garner's conjecture in Arbitrarily long runs of consecutive integers with the same Collatz height, Theorem 1.1 and Corollary 1.2, doi:10.5281/zenodo.23003526. The following development adapts the author's Lean software, version 1.0.0, doi:10.5281/zenodo.23003500.\" The solve here was recorded on 2026-11-28. Suggested outcome: **known** (an earl…",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 111112
+  },
+  "mo-296181": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/111174"
+   ],
+   "reason": "Community review (issue 111174): `main`: `(ℵ₁ 2^ℵ₀) ↔ AlephZeroRegular 4 ![1, 1, -1, -1]`. The statement docstring says: \"Claim (Erdős–Kakutani, Theorem 1): 2^aleph_0 aleph_1 holds if and only if the equation x1 + x2 - x3 - x4 = 0 is aleph_0-regular\". The MathOverflow question (296181, 2018-03-25, \"On Erdős–Kakutani like Equivalents of the Failure of Continuum Hypothesis\") quotes this as a known theorem: \"there is an algebraic combinatorial equivalent of ¬CH in Erdös and Kakutani - On non-denumerable graphs (MR0008136) [...] Theorem 1. (Erdös – Kakutani) The followings are equivalent: (a) 2^ℵ₀ ℵ₁. (b) The equation x₁+x₂−x₃−x₄=0 is ℵ₀-regular.\" It then recalls Fox's generalization (Theorem 2, MR2360680). The open questions of the post are about further equivalents, not about Theorem 1. So `main` is a 1943 theorem (Erdős–Kakutani, Bull. AMS 49), which the source itself presents as background. Suggested outcome: **known** (a formalization of a classical result, which is valuable, but no open problem was settled).",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 111174
+  },
+  "mo-401842": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/401972.",
+    "https://github.com/lefttosolve2/open-math-agents/issues/113940"
+   ],
+   "reason": "Community review (issue 113940): The question already had an answer on MathOverflow that settles `main` in the same direction as the accepted proof: Tony Huynh, 2021-08-18 (score 1), https://mathoverflow.net/a/401972. The answer predates the PR (2026-11-28/29). `main` asks for infinitely many d-regular bipartite multigraphs with exactly d² perfect matchings. The answer: \"here is a way to construct an infinite number of counterexamples for all d\", via the half graph construction. The accepted result is therefore a formal verification of an answer already on MathOverflow, not a new solution. It should be recorded as settled elsewhere. (Same pattern as #110967, #111044 and #111132.)",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 113940
+  },
+  "mo-425238": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/425343.",
+    "https://github.com/lefttosolve2/open-math-agents/issues/113953"
+   ],
+   "reason": "Community review (issue 113953): The question already had an answer on MathOverflow that settles `main` in the same direction as the accepted proof: Alexander Kalmynin, 2022-06-23 (score 1), https://mathoverflow.net/a/425343. The answer predates the PR (2026-11-28/29). `main` is the Gauss-sum orthogonality identity. The answer proves both cases: h' = h gives |det Q|⁻¹|L*/L| = 1, and h ≠ h' gives a nontrivial character that sums to 0. The accepted result is therefore a formal verification of an answer already on MathOverflow, not a new solution. It should be recorded as settled elsewhere. (Same pattern as #110967, #111044 and #111132.)",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 113953
+  },
+  "mo-426239": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/426260.",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114062"
+   ],
+   "reason": "Community review (issue 114062): Accepted result: **proof** of `main`, which begins `theorem main : ∃ a₁ b₁ a₂ b₂ a' b' d₂ d' : Sample → Bool, let t := fun w = (a₁ w, b₁ w) != (a₂ w, b₂ w) let d₁ := fun w = (if t w then d' w else d₂ w, t w) (∀ w, t w = true → (a₁ w, b₁ w) = (a' w, b' w)) ∧ chain a₂ d₂ b₂ ∧ chain a' d' b' ∧ …`. The question already had an answer on MathOverflow that settles `main` in the same direction, with a proof or an explicit (counter)example: **James Martin, 2022-07-08** (score 1), https://mathoverflow.net/a/426260. It predates the PR (2026-11-28/29). The answer begins: No, in general you don't have the Markov property for $A_1 \\to (D_1, T) \\to B_1$ . For example, suppose $(A_2, B_2)$ is uniform on $\\{0,1\\}^2$ , and $(A',B')$ is uniform on $\\{0,1\\}\\times\\{2,3\\}$ . Note that $A_2$ and $B_2$ are independent, and so are $A'$ and $B'$ . So if we let $D_2$ and $D'$ be trivial (i.e. taking a single value), then $A'\\to D'\\to B'$ and $A_2\\to D_2\\to B_2$ both have the Markov property. Now de … I checked that the answer's conclusion has the same polarity as the accepted result and addresses the formal `main`. The accepted result is therefore a formalization of an existing answer and should be recorded…",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 114062
+  },
+  "mo-481348": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114555"
+   ],
+   "reason": "Community review (issue 114555): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-481348**, #62029, proof (`main` is ¬∀): Anthony Quas, 2024-10-29, an explicit 4-symbol matrix with eigenvalues 2,0,0,0 that is not conjugate to the full 2-shift. Ville Salo's answer notes that \"the question was solved by Quas\". This is split out of the multi-problem report #111044 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114555
+  },
+  "mo-355016": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114560"
+   ],
+   "reason": "Community review (issue 114560): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-355016, #69784, proof (¬∀): Jens Franke, 2022-07-03: \"every homogeneous polynomial which is not a sum of squares… restricted to any ball… gives such a counterexample\". The lowest-degree parts in σ0+σ1(r²−|x|²) cannot cancel. This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114560
+  },
+  "mo-265143": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114567"
+   ],
+   "reason": "Community review (issue 114567): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-265143, #52588, disproof: kodlu, 2018-10-16, an explicit set with r=4 and |Z|=4 2.5. Checked. This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114567
+  },
+  "mo-508521": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114569"
+   ],
+   "reason": "Community review (issue 114569): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-508521, #68294, proof: jvvk, 2026-10-14, the hand count 3+5+14+24+32+25+13+5+1 = 122. Brute force on the Lean definitions also gives 122. This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114569
+  },
+  "mo-513357": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114575"
+   ],
+   "reason": "Community review (issue 114575): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-513357, #49103, proof: Mantovanelli, 2026-07-19: \"(p,i)=(16843,8421), since 16843 is the smallest Wolstenholme prime\". Checked that H^(2)_8421 ≡ 0 mod 16843². This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114575
   }
  },
  "checked": {}
