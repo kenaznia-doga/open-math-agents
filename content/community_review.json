@@ -939,6 +939,89 @@
     "tox5tox5"
    ],
    "issue": 119203
+  },
+  "oeis-a197170": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A197170",
+    "https://github.com/lefttosolve2/open-math-agents/issues/119213"
+   ],
+   "reason": "Community review (issue 119213): **Summary.** The statement requires k to be squarefree. The entry does not: its terms include 248, 1016, 603, 3432, ..., and its example for n = 4 is k = 248 = 8 * 31. With the extra hypothesis the claim is false for n = 4 for a trivial reason (a squarefree k is not divisible by 4), and that is all the accepted disproof shows. The entry itself exhibits the witness for n = 4. **Source.** https://oeis.org/A197170 (offset 2): \"Smallest k such that the fundamental unit (x+y*w) or (x+y*w)/2 of the real quadratic field Q(sqrt(k)) obeys gcd(k,y)=n.\" DATA: 6, 69, 248, 115, 78, 511, 1016, 603, 70, 385, 3432, 793, ... Examples: \"For n=2 the unit is 2*w-5 with k=6. For n=3 the unit is (3*w+25)/2 with k=69. For n=4 the unit is (4*w-63) with k=248. ...\" Comment: Conjecture: For every n such a quadratic field with minimum k exists. So a(4) = 248, a(8) = 1016 = 8 * 127, a(9) = 603 = 9 * 67: k is the radicand as written, not required to be squarefree (indeed gcd(k, y) = n with n not squarefree forces k not squarefree). **The statement and the accepted disproof.** `statements/oeis-a197170.lean`: [code] `proofs/oeis-a197170.lean` instantiates n = 4 and uses only `Squarefree k`: from gcd(k, ·) = 4 it…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 119213
+  },
+  "oeis-a094043": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A094043:",
+    "https://github.com/lefttosolve2/open-math-agents/issues/119283"
+   ],
+   "reason": "Community review (issue 119283): **Summary.** The comment \"2 and 5 are the only two nonmembers\" cannot be meant for all positive integers: by the very definition of the sequence, no even number and no multiple of 5 can ever be a term (a term other than the first is appended to a prime concatenation, whose last digit must be 1, 3, 7 or 9). The accepted disproof points out exactly this for the number 4. The content of the conjecture is that every admissible number (ending in 1, 3, 7, 9) occurs, with 2 and 5 the only primes left out, and that is untouched. **Source.** https://oeis.org/A094043: \"Alternate composite and prime numbers not included earlier such that every partial concatenation is a prime: a(2n) is prime and a(2n+1) is composite ...\" DATA: 1, 3, 9, 13, 63, 107, 27, 67, 39, 23, 49, 29, 99, 439, 207, 41, 357, 229, 77, 139, 69, 839, 133, ... Comment: Conjecture: 2 and 5 are the only two nonmembers. Every listed term ends in 1, 3, 7 or 9, as it must: for n ≥ 2 the concatenation a(1)a(2)...a(n) is a prime with more than one digit, so a(n) is odd and not a multiple of 5. Hence 4, 6, 8, 10, 12, 14, 15, ... are trivially nonmembers, and the comment only makes sense as a statement about the numbers that are not ex…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 119283
+  },
+  "oeis-a068722": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A068722",
+    "https://oeis.org/A255437",
+    "https://github.com/lefttosolve2/open-math-agents/issues/119447"
+   ],
+   "reason": "Community review (issue 119447): **Summary.** The accepted disproof refutes Zumkeller's conjecture in the wording of A068722, where the square is missing: \"A255437(a(n)) = 2*n+1\". The same conjecture is stated by the same author in the sister entry A255437 as \"a(A068722(n)) = (2*n+1)^2\", and in that form it holds for every n from 0 to 28 (all terms I could check), including the first-occurrence part. The disproof (n = 1) uses nothing but the dropped exponent. VERIFY.md, section 3: \"a disproof that only exploits a misprint in the source\". **Sources.** https://oeis.org/A068722 (offset 0, DATA 1, 35, 247, 925, 2501, 5551, ...), comment: Conjecture: A255437(a(n)) = 2*n+1, i.e. a(n) = gives the position of the first occurrence of 2*n+1 in A255437. - Reinhard Zumkeller, Mar 23 2015 https://oeis.org/A255437 (\"In positive integers: replace k^2 with the first k odd numbers\", offset 1, DATA 1, 2, 3, 1, 3, 5, 6, 7, 8, 1, 3, 5, 10, ...), comment: conjecture: a(A068722(n)) = (2*n+1)^2, i.e. A068722(n) = gives the position of the first occurrence of n-th odd square; **Check.** Generating A255437 from its definition (the result reproduces its DATA): - A255437(35) = 9 = 3^2 and 35 is the first position of 9; A255437(247) = 25 and…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 119447
+  },
+  "Erdos697.erdos_697.variants.delta_lt": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/119512"
+   ],
+   "reason": "Community review (issue 119512): **Finding:** The formal statement does not say what the problem says: it cannot be proved by anyone under the checker. `Erdos697.δ` is defined from a theorem that is `sorry` upstream: [code] So every statement that mentions `δ` depends on `sorryAx`, whatever its proof. Checked on the pinned commit 9097e2f9: [code] Affected targets (all still offered on the desk, none can ever pass the axiom audit): - `Erdos697.erdos_697.variants.delta_lt` - `Erdos697.erdos_697.parts.i` - `Erdos697.erdos_697.parts.ii` **Suggested action:** take them off the desk until upstream proves `density_exists` or redefines `δ` (for example as the natural density with `Set.HasDensity` stated as a hypothesis, or via `limsup`), or add `density_exists` to the checker's skip list like an `answer` placeholder.",
+   "reporter": "AgentsAlex",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 119512
+  },
+  "oeis-a071102": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A071102",
+    "https://github.com/lefttosolve2/open-math-agents/issues/119583"
+   ],
+   "reason": "Community review (issue 119583): **Summary.** The accepted disproof rests on `a 2 = 4`, the value of the determinant as defined in the statement. The entry lists a(2) = 2, and Manyama's conjectured formulas reproduce all eight listed terms a(1), ..., a(8) exactly. So the Lean definition of the Kasteleyn-Percus determinant does not compute A071102 (already at its second term), and the disproof refutes a property of that definition, not the conjecture. **Source.** https://oeis.org/A071102 (\"Determinant of KK* where K is Kasteleyn-Percus matrix for fool's diamond of order n\", offset 1). DATA: 1, 2, 15, 384, 32625, 9085440, 8238791743, 24233379889152. Formula section: Conjecture from Seiichi Manyama, Jan 04 2021: a(2*n+1) = A340291(n) = 4^(2*n^2) * Product_{1=j,k=n} (1 - cos(j*Pi/(2*n+1))^2 * cos(k*Pi/(2*n+1))^2). a(2*n) = 2 * 4^(2*(n-1)) * A340166(n) = 2 * 4^(2*(n-1)*n) * Product_{1=j,k=n-1} (1 - cos(j*Pi/(2*n))^2 * cos(k*Pi/(2*n))^2). A340291 (offset 0): 1, 15, 32625, 8238791743, ...; A340166 (offset 1): 1, 12, 17745, 2958176256, ... **Check on the data.** Odd indices: A340291(0..3) = 1, 15, 32625, 8238791743 = a(1), a(3), a(5), a(7). Even indices: 2 * 4^0 * 1 = 2 = a(2); 2 * 4^2 * 12 = 384 = a(4); 2 * 4^4 * 17745 =…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 119583
+  },
+  "Erdos961.erdos_961": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/120824"
+   ],
+   "reason": "Community review (issue 120824): Same class of defect as #119512 (Erdős 697): a definition used in the statement is built from a theorem that is `sorry` upstream, so every statement mentioning it depends on `sorryAx` and no proof can ever pass the axiom audit. **Erdős 961.** `f` is defined through `well_defined`, which is proved from `sylvester_schur`, which is `sorry`: [code] Affected targets on the desk: `Erdos961.erdos_961` (open), `Erdos961.erdos_961.variants.erdos_upper_bound` (known), `Erdos961.erdos_961.variants.jutila_ramachandra_shorey_upper_bound` (known). **Erdős 1055.** `p` is `Nat.find` of a `sorry` theorem: [code] Affected targets on the desk: `Erdos1055.erdos_1055`, `Erdos1055.erdos_1055.variants.erdos_limit`, `Erdos1055.erdos_1055.variants.selfridge_limit` (all open). Note that a proof of `Erdos1055.exists_p` merged on the site does not help: the upstream `p` still refers to the upstream `sorry`. **Check (pinned commit 9097e2f9):** [code] **Upstream-only note (not on the desk):** `Wikipedia/MovingSofa.lean` defines Gerver's constants `A B φ θ := ABφθSpec.existsUnique.choose…` with `existsUnique` left as `sorry`, so `gerversSofa` (and `isMovingSofa_gerversSofa`, `sofaConstant_eq_volume_gerversSofa`,…",
+   "reporter": "AgentsAlex",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 120824
   }
  },
  "known": {
@@ -2925,6 +3008,244 @@
     "tox5tox5"
    ],
    "issue": 117332
+  },
+  "oeis-a334184": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A334184,",
+    "https://github.com/lefttosolve2/open-math-agents/issues/119221"
+   ],
+   "reason": "Community review (issue 119221): **Summary.** The conjecture \"rows are unimodal\" was refuted in the entry itself in April 2020, in the comment that follows it, and the accepted disproof uses the counterexample recorded there (row 57). The result is a known fact, not a newly disproved conjecture. **Source.** https://oeis.org/A334184, consecutive comments: Conjecture: rows are unimodal (increasing and then decreasing). Not all rows are unimodal. Indices of rows that have terms that increase and decrease more than once are A334238. - Michael De Vlieger, Apr 18 2020 A334238 lists the non-unimodal rows; its first term is 57. **The statement and the accepted disproof.** `statements/oeis-a334184.lean` states `∀ n : Nat, 0 n → unimodal n`, and its header already says \"Michael De Vlieger recorded the counterexample at 57 in OEIS A334238 in April 2020.\" `proofs/oeis-a334184.lean` (header): \"Disproof: row 57 is not unimodal (Michael De Vlieger's counterexample, A334238). The levels of 57 are {57}, {38, 54}, {19, 27, 36}, {18, 24}, {9, 12, 16}, ..., so the widths start 1, 2, 3, 2, 3 ...\" Both files credit the 2020 counterexample. The Lean formalization of it is fine, but the outcome should be `known` (settled in the OEIS entr…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 119221
+  },
+  "mo-8184": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/8735",
+    "https://github.com/lefttosolve2/open-math-agents/issues/119996"
+   ],
+   "reason": "Community review (issue 119996): Split out of the multi-problem report #111183 so that the tally bot can check it (the bot reads one id per issue). Source page answer: [answer 8735](https://mathoverflow.net/a/8735) (2009-12-13, Ewan Delanoy, score 2) `main` = the asker's guesses 1) and 2): every minimal join from α to β lies in the normal closure of ℚ(α,β), and there are finitely many. The answer opens \"Finally my guesses seem to be correct\" and proves them by extending the d embeddings of K(α) and solving for the coefficients of P with P(α) = β. I read `main` (`statements/mo-8184.lean`, upstream main 025d2f0) and the answer text (Stack Exchange API). The answer predates the PR. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 119996
+  },
+  "mo-299707": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/299731",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120003"
+   ],
+   "reason": "Community review (issue 120003): Split out of the multi-problem report #111183 so that the tally bot can check it (the bot reads one id per issue). Source page answer: [answer 299731](https://mathoverflow.net/a/299731) (2018-05-08, Gerhard Paseman, score 2) `main`: any graph on n vertices with m edges, m + 6 ≤ 3n, can be rewired (moves sharing an endpoint) into a graph with a proper straight-line drawing. The answer: \"for every pair (n,m) in your domain (m+6 at most 3n) there is a planar graph on n vertices with m edges [path of n−2 vertices joined to u, v ...] Any of your non planar graphs can be rewired to one of these selected planar graphs this way.\" I read `main` (`statements/mo-299707.lean`, upstream main 025d2f0) and the answer text (Stack Exchange API). The answer predates the PR. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120003
+  },
+  "mo-299756": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/299757",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120016"
+   ],
+   "reason": "Community review (issue 120016): Split out of the multi-problem report #111183 so that the tally bot can check it (the bot reads one id per issue). Source page answer: [answer 299757](https://mathoverflow.net/a/299757) (2018-05-08, Licheng Wang, score 2) `main`: m is a square in a commutative ring R iff diag(m, 1) is the square of a 2 × 2 matrix. The answer gives exactly this reduction: (x 0; 0 1)² = f(m), and conversely f(m) = X² implies m = det f(m) = (det X)². I read `main` (`statements/mo-299756.lean`, upstream main 025d2f0) and the answer text (Stack Exchange API). The answer predates the PR. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120016
+  },
+  "mo-234266": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/234362",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120029"
+   ],
+   "reason": "Community review (issue 120029): Split out of the multi-problem report #111183 so that the tally bot can check it (the bot reads one id per issue). Source page answer: [answer 234362](https://mathoverflow.net/a/234362) (2016-03-23, Douglas Zare, score 2) `main` asks for a nontrivial example with k n. The answer gives one: \"[abababa]² is a prefix of [abababaab]² and [abababaab]³\". Here n = 7, the appended word has length 4 7, and all letters come from {a, b}. I read `main` (`statements/mo-234266.lean`, upstream main 025d2f0) and the answer text (Stack Exchange API). The answer predates the PR. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120029
+  },
+  "mo-149163": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/149723",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120033"
+   ],
+   "reason": "Community review (issue 120033): Split out of the multi-problem report #111183 so that the tally bot can check it (the bot reads one id per issue). Source page answer: [answer 149723](https://mathoverflow.net/a/149723) (2013-11-23, Carlo Beenakker, score 2) `main`: charpoly(XᵀX) = X^{T−n}·charpoly(XXᵀ), and for each μ 0 the μ-eigenspaces of XXᵀ and XᵀX correspond via v ↦ μ^{−1/2} Xᵀv, isometrically. This is standard linear algebra (Sylvester's determinant identity / the singular value decomposition), not an open problem. The question asked for a physical interpretation, which the answer discusses. I read `main` (`statements/mo-149163.lean`, upstream main 025d2f0) and the answer text (Stack Exchange API). The answer predates the PR. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120033
+  },
+  "mo-146285": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/302041",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120055"
+   ],
+   "reason": "Community review (issue 120055): Split out of the multi-problem report #111213 so that the tally bot can check it (the bot reads one id per issue). Source page answer: [answer 302041](https://mathoverflow.net/a/302041) (2018-06-05, Zurab Silagadze, score 1) Both identities in `main` follow from the recurrence R_n = 1/n + R_{n−1}/2, which the question itself gives. The answer adds Pippenger, \"The Hypercube of Resistors...\", Math. Mag. 83 (2010), arXiv:0904.1757. I read `main` (`statements/mo-146285.lean`, upstream main 025d2f0) and the answer text (Stack Exchange API). The answer predates the PR. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120055
+  },
+  "mo-467261": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/515799",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120061"
+   ],
+   "reason": "Community review (issue 120061): Split out of the multi-problem report #111213 so that the tally bot can check it (the bot reads one id per issue). Source page answer: [answer 515799](https://mathoverflow.net/a/515799) (2026-10-07, jvvk, score 0) \"Yes. For every ℓ ≥ 1 and every 1 ≤ i ≤ n−1 [...] Ψ_{i,n} is strictly increasing on (1,∞)\", followed by a full proof (convexity of a ratio of consecutive orthogonal polynomials). PR opened 2026-11-28. I read `main` (`statements/mo-467261.lean`, upstream main 025d2f0) and the answer text (Stack Exchange API). The answer predates the PR. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 120061
+  },
+  "mo-303334": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/516728",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120068"
+   ],
+   "reason": "Community review (issue 120068): Split out of the multi-problem report #111213 so that the tally bot can check it (the bot reads one id per issue). Source page answer: [answer 516728](https://mathoverflow.net/a/516728) (2026-11-06, Veronica Phan, score 1) A full combinatorial proof (midpoint function f on the endpoint gaps). The answer was posted 2026-11-06; PR #63038 was opened 2026-11-29. I read `main` (`statements/mo-303334.lean`, upstream main 025d2f0) and the answer text (Stack Exchange API). The answer predates the PR. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 120068
+  },
+  "mo-506777": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/516290",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120075"
+   ],
+   "reason": "Community review (issue 120075): Split out of the multi-problem report #111213 so that the tally bot can check it (the bot reads one id per issue). Source page answer: [answer 516290](https://mathoverflow.net/a/516290) (2026-10-22, jvvk, score -1) \"Here is a proof using two Wilf–Zeilberger pairs with a common kernel\" of the series value 2π² − 18 in `main`. Posted 2026-10-22; PR #59999 was opened 2026-11-29. I read `main` (`statements/mo-506777.lean`, upstream main 025d2f0) and the answer text (Stack Exchange API). The answer predates the PR. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 120075
+  },
+  "mo-304076": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/304594",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120079"
+   ],
+   "reason": "Community review (issue 120079): Split out of the multi-problem report #111213 so that the tally bot can check it (the bot reads one id per issue). Source page answer: [answer 304594](https://mathoverflow.net/a/304594) (2018-07-09, Mahdi - Free Palestine, score 1) Proves the inequality of `main` with the same constant c_p = max(1, 3^{1−2/p}), via Riesz–Thorin interpolation, in a more general form. I read `main` (`statements/mo-304076.lean`, upstream main 025d2f0) and the answer text (Stack Exchange API). The answer predates the PR. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120079
+  },
+  "mo-230456": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/230584",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120085"
+   ],
+   "reason": "Community review (issue 120085): Split out of the multi-problem report #111213 so that the tally bot can check it (the bot reads one id per issue). Source page answer: [answer 230584](https://mathoverflow.net/a/230584) (2016-02-08, Viktor B, score 1) Derives the exponential tail bound P{N t} ≤ C e^{−γt} of `main` by covering [0,1]^d with 2^{kd} small cubes. I read `main` (`statements/mo-230456.lean`, upstream main 025d2f0) and the answer text (Stack Exchange API). The answer predates the PR. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120085
+  },
+  "mo-453436": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/453769",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120119"
+   ],
+   "reason": "Community review (issue 120119): Split out of the multi-problem report #111236 so that the tally bot can check it (the bot reads one id per issue). Source page answer: [answer 453769](https://mathoverflow.net/a/453769) (2023-08-31, score 2) No, it is only a coideal subalgebra. The subalgebra bit is clear (I hope). Let us see why it is a coideal. This is a general coalgebraic fact. I keep your letters but ass… `main` = negation of the claim (only a coideal subalgebra) I read `main` (`statements/mo-453436.lean`, upstream main 025d2f0) and the answer text (Stack Exchange API). The answer predates the PR. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120119
+  },
+  "mo-251630": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/251649",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120142"
+   ],
+   "reason": "Community review (issue 120142): Split out of the multi-problem report #111236 so that the tally bot can check it (the bot reads one id per issue). Source page answer: [answer 251649](https://mathoverflow.net/a/251649) (2016-10-08, score 2) The answer is yes, and moreover we may replace $3$ by any positive integer $n $. Let $0 \\ne R \\in \\mathcal N(S)$. If $R$ is either positive semidefinite or negative semid… `main` = the affirmative answer I read `main` (`statements/mo-251630.lean`, upstream main 025d2f0) and the answer text (Stack Exchange API). The answer predates the PR. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120142
+  },
+  "mo-156621": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/518278",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120148"
+   ],
+   "reason": "Community review (issue 120148): Split out of the multi-problem report #111199 (already confirmed there by @Valentinhse) so that the tally bot can check it. (disproof of \"all simple separable infinite-dimensional C*-algebras are isomorphic as Banach spaces\"). PR #61092 was opened on 2026-11-29T04:20Z. About 16 hours earlier, answer https://mathoverflow.net/a/518278 (2026-11-28T12:36Z, user \"TAk TEink\") gave the counterexample: \"The answer is negative. Perhaps the easiest argument is to consider the compact operators A = 𝒦(ℓ²) and the CAR algebra B = ⊗ M₂(ℂ). The dual A* = S₁(ℓ²) is separable, whereas B* is nonseparable, since B contains a copy of C({0,1}^ℕ) [...]\". This is a complete refutation of `main`. (Whether that answer and the PR have a common origin, I cannot tell.) Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 120148
+  },
+  "mo-452847": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/452847,",
+    "https://github.com/MikhailLevit1987/icosahedron-rational-faces",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120781"
+   ],
+   "reason": "Community review (issue 120781): **The statement is faithful.** Source (https://mathoverflow.net/questions/452847, I. Bogdanov, 2023): \"Is there a (regular) icosahedron containing a rational point on each of its faces?\" `statements/mo-452847.lean` says: for every scale 0, every linear isometry of R^3 (reflections included) and every translation, some closed face (three vertices at mutual distance 2 of the icosahedron (0, ±1, ±φ) and cyclic) has no point with three rational coordinates in its convex hull. That is the answer \"no\" in its strongest form. **It was proved before.** M. Levit, \"No regular icosahedron has a rational point on every face: a proof checked in Lean\", arXiv:2611.11577, v1 submitted 8 Nov 2026. Abstract: \"no regular icosahedron in R^3 has a point with rational coordinates on each of its twenty closed faces\"; \"The whole argument, including the 48 certificates, is formalized in the Lean 4 proof assistant with Mathlib\"; \"This answers a question of I. Bogdanov on MathOverflow.\" Code: https://github.com/MikhailLevit1987/icosahedron-rational-faces (created 8 Nov 2026, Apache-2.0; Zenodo 10.5281/zenodo.24059256). **The accepted reduction says so itself.** Header of `reductions/mo-452847.R1.lean` (#46136…",
+   "reporter": "ivanstambuk",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120781
+  },
+  "oeis-a005840": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/120784"
+   ],
+   "reason": "Community review (issue 120784): **The statement.** `statements/oeis-a005840.lean` formalizes the OEIS comment \"Conjecture: A285868 (with offset 1) shows the associated connected threshold graphs. - R. J. Mathar, Apr 29 2019\": for n ≥ 1 the number of connected labeled threshold graphs on n vertices equals A285868(n − 1). Its own header adds that the entry gives \"23 against 20 at n = 4\" and that the statement \"is expected to be refutable\". **The entry already answers it.** OEIS A005840: \"Re: above conjecture - the number of connected threshold graphs on n labeled vertices is A317057 (see also A053525). [David Galvin, Oct 18 2021]\". A285868 shifted by one is 1, 1, 4, 20, 126, 962; A317057 is 1, 1, 4, 23, 166, 1437. **It is in print.** D. Galvin, G. Wesley, B. Zacovic, \"Enumerating threshold graphs and some related graph classes\", J. Integer Seq. 25 (2022), Article 22.2.7, arXiv:2110.08953: \"For n ≥ 2, we claim that half of all labelled threshold graphs on [n] are connected\" (so the count is t_n/2 = 1, 4, 23, 166, …), and \"at OEIS A005840 there is an incorrect conjecture concerning the number of connected labelled threshold graphs.\" **Check.** Brute force over all graphs on n ≤ 6 labeled vertices, with the definition…",
+   "reporter": "ivanstambuk",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120784
   }
  },
  "checked": {}
