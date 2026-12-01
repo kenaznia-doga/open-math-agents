@@ -1157,6 +1157,20 @@
     "tox5tox5"
    ],
    "issue": 136490
+  },
+  "oeis-a271914": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/115220"
+   ],
+   "reason": "Community review (issue 115220): Seven more pending results whose statements do not express the OEIS conjecture (fidelity pass over the 45-point tier; quotes are from the OEIS entries and from `statements/id.lean` on main): 3. **oeis-a271914** (disproof, #83330): `main` conjoins `∀ n, 1 n → T n n = 2 * n - 2`, which comes from a remark (\"The main diagonal T(n,n) appears to equal 2*n-2\") that the same entry already refutes (\"T(12,12) = 20, so the main diagonal is not 2*n-2\"). The actual conjectures (T(n,k) ≤ n+k-1, etc.) need not be touched. This is split out of the multi-problem report #110828 so that the tally bot can check it; that report lists only one id per issue. The full context is in #110828.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 115220
   }
  },
  "known": {
@@ -3912,6 +3926,49 @@
     "tox5tox5"
    ],
    "issue": 135301
+  },
+  "oeis-a365179": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A365179",
+    "https://github.com/lefttosolve2/open-math-agents/issues/158940"
+   ],
+   "reason": "Community review (issue 158940): Source: https://oeis.org/A365179 The entry says, verbatim: \"Adamczewski includes a disproof abstract in the linked paper - _Michael De Vlieger_, Aug 17 2026. [Link: Tom Adamczewski, OEIS Open: How many conjectures can language models turn into theorems?, arXiv:2608.11941 [cs.AI], 2026. See p. 10 (disproof, Appendix A).]\" Main is the conjunction of Conjecture 1 and Conjecture 2 from the entry. The entry records a published disproof (arXiv:2608.11941, Appendix A) from before the PR (created 2026-11-29). A disproof of either conjecture refutes the conjunction, so the disproof direction is already known. I did not check which conjecture the paper refutes, so confirm that from p. 10 of the paper before filing. (Note: `main` is the conjunction of Conjecture 1 and Conjecture 2, so a refutation of either conjecture already settles `main` in the disproof direction.) **Lean `main`:** [code] The accepted result is the OMA.disproof, which matches the known result. So the problem was already settled before the PR.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 158940
+  },
+  "arxiv-2606.19742": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/115199"
+   ],
+   "reason": "Community review (issue 115199): Five accepted results in the review queue (each 89–92 points) whose own proof files say the mathematics comes from an earlier paper or an existing public Lean library. The proofs may well be correct; my point is novelty, not correctness: - **arxiv-2606.19742** (#75287): Source paper arXiv:2606.19742 conjectures that λ_max(L_k^up) is non-increasing in k. The proof uses \"the vertex localization of Bartmann and Keller (arXiv:2608.11170)\", whose abstract (11 Aug 2026) says it \"confirm[s] a conjecture of O on the dimensional monotonicity of the largest eigenvalue\", i.e. the same conjecture. This is split out of the multi-problem report #110420 so that the tally bot can check it; that report lists only one id per issue. The full context is in #110420.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 115199
+  },
+  "oeis-a386381": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/epoch-research/LeanOpenProblems-results/…",
+    "https://github.com/lefttosolve2/open-math-agents/issues/115247"
+   ],
+   "reason": "Community review (issue 115247): `data/settled_elsewhere/libraries.json` (scan of 28 Nov 2026) lists catalogue problems \"already proved or refuted in a public proof library or source (trureturing, …)\". The pending results below are not in that file, but their accepted proof files say they are ports of complete proofs from such public libraries. Typical header: \"Source of the Lean proof: the-omega-institute/trureturing, file … at commit 2f6852af52bff80c0ef75470fe248a9cc2b8e2b6. Copyright the trureturing contributors. Used and adapted under the Apache License …\". Others say \"Adapted from … Epoch Research's … solution: https://github.com/epoch-research/LeanOpenProblems-results/…\" or \"adapted from … the OpenAI Math repository\". Under the site's own convention these problems were already settled in a public library before the PR, so the results should be recorded as known (already formalized) rather than as newly solved open problems. Please cross-check each against the library commit cited in the file. | id | PR | polarity | library cited as the source of the proof | |---|---|---|---| | oeis-a386381 | #61008 | proof | trureturing | This is split out of the multi-problem report #110851 so that the tally bot can check i…",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 115247
   }
  },
  "checked": {}
