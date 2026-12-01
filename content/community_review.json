@@ -607,6 +607,94 @@
     "tox5tox5"
    ],
    "issue": 122286
+  },
+  "mo-408863": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/408863",
+    "https://github.com/lefttosolve2/open-math-agents/issues/137137"
+   ],
+   "reason": "Community review (issue 137137): Source: https://mathoverflow.net/questions/408863 The docstring says the question \"gives the discriminant D(g) = (u^2 - t w)^2 - 4 u^2 (u - t)(u - w) and states that ... one has D(g) = 1 mod 4 or D(g) = 0, 4 mod 16 ... This file formalizes exactly that stated congruence claim ... It does not address the open part of the question (the converse when D(f) = 1 mod 4 or 0, 4 mod 16).\" The main line is `∀ t u w : ℤ, ((u^2 - t*w) % 2 = 1 → D t u w % 4 = 1) ∧ ... ∧ D t u w % 16 ≠ 8 ∧ D t u w % 16 ≠ 12`. PR #86542 (opened 2026-11-29) proves this elementary congruence check. What the question asks is not stated.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 137137
+  },
+  "oeis-a019335": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/oeis/oeisdata/blob/847798eafedfc5f486a00619e2926cfdb6bf73f9/seq/A019/A019335.seq#L9-L17",
+    "https://github.com/lefttosolve2/open-math-agents/blob/ade81a1a24acb6005d0893778d3dc96d9a6aad6a/statements/oeis-a019335.lean#L34-L41",
+    "https://arxiv.org/abs/0707.3062",
+    "https://github.com/lefttosolve2/open-math-agents/issues/141890"
+   ],
+   "reason": "Community review (issue 141890): **The issue originates in the source, not in the translation of the two final constants.** The [April 2019 OEIS comment](https://github.com/oeis/oeisdata/blob/847798eafedfc5f486a00619e2926cfdb6bf73f9/seq/A019/A019335.seq#L9-L17) gives the expected total `Q ~ (40/19) C (Pi(2)+Pi(3))`. Its final lines instead give each class `Q(b) ~ (20/19) C Pi(b)` for `b=2,3`. [The merged Lean target](https://github.com/lefttosolve2/open-math-agents/blob/ade81a1a24acb6005d0893778d3dc96d9a6aad6a/statements/oeis-a019335.lean#L34-L41) copies those final lines. Here `Pi(b)` counts primes in the specified residue class, not all primes. **Checked incompatibility.** Quadratic reciprocity gives the exact identity `Q = Q(2)+Q(3)`, including the small primes. If the merged Lean proposition holds, the ratio of `Q` to the OEIS total normalization tends to **1/2**, not 1: the two class ratios enter as a weighted average. The proof below checks both statements against the merged definitions, with only `propext`, `Classical.choice` and `Quot.sound`. It does not assume GRH or import the admitted conjecture as a proof. It does **not** unconditionally refute the isolated Lean target: the total-density formula is its…",
+   "reporter": "ordinarybob",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo"
+   ],
+   "issue": 141890
+  },
+  "oeis-a215719": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A215719",
+    "https://github.com/lefttosolve2/open-math-agents/issues/145524"
+   ],
+   "reason": "Community review (issue 145524): **Summary.** The accepted disproof uses the quadruple of consecutive primes 3, 5, 7, 11 (gaps 2, 2, 4). That quadruple starts below the range in which the period (4, 2, 4, 2, 4, 6, 2, 6) describes anything: the period is the sequence of gaps between the numbers coprime to 30 (7, 11, 13, 17, 19, 23, 29, 31, 37, ...), so it can only concern primes larger than 5. The statement fails exactly for the two quadruples starting at p = 2 and p = 3 and is true for every quadruple with p 3. I have a Lean proof of that (it will follow in a comment). VERIFY.md, section 3: a degenerate case. **Source.** https://oeis.org/A215719 (V.J. Pohjola, Aug 22 2012). The conjecture in the entry speaks of \"any feasible prime gap triple {a,b,c}\" forming a quadruple of consecutive primes, and says its terms are sums of three consecutive blocks of the sequence with period (4, 2, 4, 2, 4, 6, 2, 6). The entry itself is about the triple {10, 18, 2}; its example writes it as {4,2,4}, {6,2,6,4}, {2}. **Why 3, 5, 7, 11 is outside the conjecture.** The triple (2, 2, 4) is not a feasible gap triple in the sense the entry uses the word: p, p + 2, p + 4 always contains a multiple of 3, so the triple occurs once, for p =…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo"
+   ],
+   "issue": 145524
+  },
+  "mo-59956": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/111272"
+   ],
+   "reason": "Community review (issue 111272): The question: for P ∈ ℤ[X] of degree d, every window of C(d,l) consecutive integers contains l consecutive a with P − a irreducible. It opens with \"If P ∈ ℤ[X] is a polynomial of degree 2, then it is easy to see that for any integer m, at least one of P−(m+1), …, P−(m+4) is irreducible\". `main` uses Mathlib's `Irreducible (P - C a)` in ℤ[X], where a non-unit constant factor makes a polynomial reducible. The accepted disproof takes **P = 2X²**. Every even a gives `P - C a = C 2 * (X^2 - C (a/2))`, which is reducible only because of the content 2, so no two consecutive a work. The same P also falsifies the asker's own \"easy\" degree-2 remark, whenever two of the four values P − a are even and the other two factor. That shows the asker means irreducibility of the polynomial over ℚ, or primitive P. The question as intended is not addressed. A faithful statement would require `P.IsPrimitive`, or use irreducibility in ℚ[X].",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "ivanstambuk",
+    "jwiedeman"
+   ],
+   "issue": 111272
+  },
+  "mo-214873": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/214873",
+    "https://arxiv.org/pdf/1807.08899#page=23",
+    "https://github.com/lefttosolve2/open-math-agents/blob/b3a6693570c685a9f067ed5baab9f1257b05ecbc/statements/mo-214873.lean",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114233"
+   ],
+   "reason": "Community review (issue 114233): The source asks for convergence of the Bateman–Horn constant and for an estimate of its convergence speed. Its own follow-up points to the original paper for a convergence argument. The Lean statement asserts only existence of a positive limit of the finite Euler products. [Original question and follow-up](https://mathoverflow.net/questions/214873) Theorem 5.4.3 proves convergence, and the proof via a convergent log series gives a positive limit when each local factor is positive, as required by the submitted admissibility assumption. Its local factors agree with the submitted root-count formula. The rate is absent from the Lean type. [Theorem 5.4.3](https://arxiv.org/pdf/1807.08899#page=23) [Lean statement at the checked revision](https://github.com/lefttosolve2/open-math-agents/blob/b3a6693570c685a9f067ed5baab9f1257b05ecbc/statements/mo-214873.lean)",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 114233
+  },
+  "oeis-a190646": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/115502"
+   ],
+   "reason": "Community review (issue 115502): Verdict: MISTRANSLATED / degenerate instance (the conjecture as written contradicts the entry's own data). Confidence: high. Core: A190646 DATA begins 4, 7, 19, ... so a(3) = 19, which is odd. Also d(18) = d(20) = 6, and no k 19 has d(k-1) = d(k+1) = 6. - Source comment (Chai Wah Wu, Mar 13 2019): \"Conjecture: if p is an odd prime, then a(p) is even.\" When he wrote it, a(3) = 19 was already in the data (the entry dates from May 2011). - Every other odd-prime term in the entry and b-file is even: a(5) = 127252, a(7) = 26890624, a(11) = 25269208984376, a(13) = 3900566650390624, a(17) = ...374, a(19) = ...374, a(23) = ...626, a(29) = ...374, a(31) = ...374, a(37) = ...626. So the meaningful claim is for primes p = 5. \"Odd prime\" is a slip for \"prime 3\". - Lean `main`: for prime p != 2, any least k = 1 with d(k-1) = d(k+1) = 2p is even. The proof plugs in p = 3, k = 19 and nothing else. The statement file's own note says the same thing: \"As written the conjecture fails at p = 3 ... the intended claim may have been for primes p = 5\". - The disproof says nothing about the intended conjecture (p = 5), which remains open. Reviewed with Claude Code (subagent reviewer; the checkable core and…",
+   "reporter": "matthewalbert-tech",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 115502
   }
  },
  "known": {
@@ -2201,6 +2289,118 @@
     "tox5tox5"
    ],
    "issue": 127682
+  },
+  "mo-266957": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/266962",
+    "https://github.com/lefttosolve2/open-math-agents/issues/156574"
+   ],
+   "reason": "Community review (issue 156574): **Statement (faithful).** `statements/mo-266957.lean`, `main`: for every `n ≥ 1`, `2 · n! · (n-1)! · Σ_{rn-2} (r+2)(r+1) / ((n+r+2)! (n-r-2)!) = 2 (4^(n-1) + 1 - C(2n-1, n-1) - n) / C(2n, n)` in `ℚ`. The question (2017-04-12) derives that sum as the expected number of diagonal crossings of a random lattice path and asks \"Is a closed form possible for this expression?\" **The closed form is in the thread.** https://mathoverflow.net/a/266962 (T. Amdeberhan). As it stands since its second revision (2017-04-12 19:57 UTC, \"Edited according to your request\"): \"2·n!(n−1)! Σ_{r=0}^{n−3} (r+2)(r+1)/((n+r+2)!(n−r−2)!) = (2/C(2n,n)) (2^{2n−2} + 1 − C(2n−1,n−1) − n)\". The opening sentence \"Yes, it has a closed form.\" was added on 2017-04-23. The first revision (05:22 UTC the same day) gave `n!(2^{2n−2} + 1 − C(2n−1,n−1) − n)` for the sum as the question then wrote it, with `2 n!` unbracketed; read as `(2n)!`, that is the same identity. The asker then bracketed the expression and added the rescaled form to the question itself (revision 6, 2017-04-12 07:04 UTC): \"Re-scaling T. Amdeberhan's solution to the corrected version of the problem we get expected crossings equal to 2 (2^{2n−2} + 1 − C(2n−1…",
+   "reporter": "dchaplinsky",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 156574
+  },
+  "arxiv-2504.01364": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/113445"
+   ],
+   "reason": "Community review (issue 113445): **Checkable core.** arXiv:2607.00770, Yuxuan Liu, Jia-Bao Yang, Leilei Zhang, \"Further Results on the Maximum Number of Stars in Graphs with Forbidden Properties\" (submitted 1 Jul 2026). Abstract: \"We show that the conjecture fails at the critical value\". Body: \"We first show that the conjecture fails at the critical value t = ⌊(n+ℓ)/2⌋\", and for n, ℓ of the same parity: f(n,ℓ,(n+ℓ)/2) = (n − ℓ(n−3−ℓ))/(2(n−1)) · C(n−1,(n+ℓ)/2) − 2, with \"If 2 ≤ ℓ n−4, then f(n,ℓ,(n+ℓ)/2) 0\", where f = s_t(G(1)) − s_t(G(i₀)). PR #63720 was merged 29 Nov 2026, five months later. **The instance the Lean disproof uses is exactly that case.** ℓ = 2, n = 2N+10 (even, same parity as ℓ), t = N+6 = (n+ℓ)/2. For n = 10, t = 6: the paper's formula gives f = (10 − 2·5)/18 · C(9,6) − 2 = −2; my direct count gives s_6(G(3)) = 5·C(9,6) + 3·C(5,6) + 2·C(6,6) = 422 and s_6(G(1)) = 3·C(9,6) + C(3,6) + 6·C(8,6) = 420. Same −2. **Statement check (faithful).** - Source, Conjecture 10 (TeX of v1, the only version): \"In Corollary 8, if t (n+ℓ+1)/2, then s_t(G^ℓ_n(i₀)) s_t(G^ℓ_n(1)) for sufficiently large n.\" Lean: `∀ ℓ ≥ -1, ∃ N, ∀ n ≥ N, ℓ ≤ n-3 → ∀ t, 1 ≤ t ≤ n-1 → 2t n+ℓ+1 → st t (G n ℓ (i0 n ℓ)) st t (G n ℓ 1)`. Sam…",
+   "reporter": "matthewalbert-tech",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 113445
+  },
+  "arxiv-2105.09797": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114793"
+   ],
+   "reason": "Community review (issue 114793): The source paper's own abstract (arXiv API) announces as proved, exhibited or answered exactly what `main` states, and in most cases the `main` docstring names it as the paper's theorem. This row is therefore the paper's own result, not an open problem of the paper. Format: abstract quote / `main` or docstring: \"We prove that if a strong product…\" / two results on strong products This is split out of the multi-problem report #111377 so that the tally bot can check it; that report lists only one id per issue. It should be recorded as a known result, formally verified.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 114793
+  },
+  "arxiv-2512.22761": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114880"
+   ],
+   "reason": "Community review (issue 114880): The source paper's own abstract (arXiv API) announces as proved, exhibited or answered exactly what `main` states, and in most cases the `main` docstring names it as the paper's theorem. This row is therefore the paper's own result, not an open problem of the paper. Format: abstract quote / `main` or docstring: \"In this paper we confirm this conjecture\" / main conjunct is that bound This is split out of the multi-problem report #111377 so that the tally bot can check it; that report lists only one id per issue. It should be recorded as a known result, formally verified.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 114880
+  },
+  "arxiv-2607.17547": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114919"
+   ],
+   "reason": "Community review (issue 114919): The source paper's own abstract (arXiv API) announces as proved, exhibited or answered exactly what `main` states, and in most cases the `main` docstring names it as the paper's theorem. This row is therefore the paper's own result, not an open problem of the paper. Format: abstract quote / `main` or docstring: \"We show … dominant transversal\" / same This is split out of the multi-problem report #111377 so that the tally bot can check it; that report lists only one id per issue. It should be recorded as a known result, formally verified.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 114919
+  },
+  "oeis-a397591": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/the-omega-institute/trureturing/blob/dev/D5/S1/Recurrence/LinearRows/LinearExponentDyadicSupport.lean",
+    "https://github.com/lefttosolve2/open-math-agents/issues/115437"
+   ],
+   "reason": "Community review (issue 115437): The accepted proof is a port of a complete formal proof that was public before the PR: the-omega-institute/trureturing, commit 687878c (2026-09-10), https://github.com/the-omega-institute/trureturing/blob/dev/D5/S1/Recurrence/LinearRows/LinearExponentDyadicSupport.lean External theorem: `hanna_conjecture … : Odd (coeff n A) ↔ ∃ k, 1 k ∧ (n = 2^k-1 ∨ n = 2^k+1)`. This is exactly `main`. I checked the external file: it contains no `sorry`/`admit`, and its commit predates the PR. Under the site's convention (data/settled_elsewhere/libraries.json), this result should be recorded as already formalized elsewhere, not as a newly solved open problem.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ],
+   "issue": 115437
+  },
+  "oeis-a141459": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/bmendonca3/open-math-agents/blob/feb8870/proofs/oeis-a211163.lean",
+    "https://github.com/lefttosolve2/open-math-agents/issues/115444"
+   ],
+   "reason": "Community review (issue 115444): The accepted proof is a port of a complete formal proof that was public before the PR: bmendonca3's public fork, commit feb8870 (2026-11-28T15:46), https://github.com/bmendonca3/open-math-agents/blob/feb8870/proofs/oeis-a211163.lean External theorem: `OMA.solution for the companion A211163, which records the same conjecture`. This is the accepted file is 95% line-identical, and the statement links it as \"Lean proof of this statement\". I checked the external file: it contains no `sorry`/`admit`, and its commit predates the PR. Under the site's convention (data/settled_elsewhere/libraries.json), this result should be recorded as already formalized elsewhere, not as a newly solved open problem.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 115444
+  },
+  "mo-352752": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/352752",
+    "https://github.com/lefttosolve2/open-math-agents/issues/115609"
+   ],
+   "reason": "Community review (issue 115609): **Checkable core.** Comments under https://mathoverflow.net/questions/352752 (all dated 15 Feb 2020): - Dongyang Chen (the asker): \"Indeed, Q*_M B_(X/M)* is equal to the closed unit ball of the annilator of M. If we take A with nonempty interior, then M=0.\" - Nate Eldredge: \"What happens when X = R^n? Suppose A is any closed convex balanced set with nonempty interior, other than the ball itself. If M ≠ 0 then Q_M^* has rank less than n and so its image cannot cover A, and if M = 0 then Q_M^* is the identity map and it maps the ball to itself.\" **Which instance the proof uses.** X = ℝ, A = closedBall 0 (1/2) in the dual. That is Eldredge's example with n = 1: A has nonempty interior and is not the unit ball. The Lean lemma `halfBall_counterexample` runs the same two steps: (1) if the image equals the half ball then M = ⊥ (a functional of norm 1/2 that does not vanish on x ∈ M cannot factor through X/M), (2) for M = ⊥ the image contains a norm-1 functional, which is not in the half ball. **Line by line (statement vs source).** - Source: X Banach, A closed, convex, balanced subset of B_X*; is there a closed subspace M with Q_M^*(B_(X/M)*) = A? - Lean: `X` real Banach, `A : Set (Strong…",
+   "reporter": "matthewalbert-tech",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 115609
   }
  },
  "checked": {}
