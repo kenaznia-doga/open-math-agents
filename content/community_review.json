@@ -504,6 +504,49 @@
     "tox5tox5"
    ],
    "issue": 114224
+  },
+  "oeis-a221077": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A221077",
+    "https://github.com/lefttosolve2/open-math-agents/issues/115694"
+   ],
+   "reason": "Community review (issue 115694): **Summary.** The accepted disproof refutes Bala's periodicity conjecture only for the prime `p = 2` (at n = 1). For the odd primes p = 3, 5, 7, 11, 13 the conjectured period p - 1 is confirmed by every listed term. Only the degenerate prime 2 is used, which is the degenerate-case loophole of VERIFY.md, section 3. **Source.** https://oeis.org/A221077 (offset 0), comment: Conjecture: Let p be prime. The sequence obtained by reducing a(n) modulo p for n = 1 is purely periodic with period p - 1. For example, modulo 7 the sequence becomes [1, 1, 6, 1, 0, 4, 1, 1, 6, 1, 0, 4, 1, 1, 6, 1, 0, 4 ...], with an apparent period of 6. - Peter Bala, Jun 01 2022 DATA: 1, 1, 8, 160, 5888, 345856, 29677568, 3502489600, ... (17 terms). **Check on the data.** For p = 2 the claim would be that a(n) mod 2 is constant for n ≥ 1; it is 1, 0, 0, 0, ... (a(1) = 1, all later listed terms are even), so it fails at n = 1 and only there. For p = 3, 5, 7, 11, 13 the congruence a(n + p - 1) ≡ a(n) (mod p) holds for every n ≥ 1 for which both terms are listed. **The statement and the accepted disproof.** `statements/oeis-a221077.lean`: [code] `proofs/oeis-a221077.lean` uses `p = 2`, `n = 1` only: [code] The Lean…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 115694
+  },
+  "oeis-a126691": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A126691:",
+    "https://github.com/lefttosolve2/open-math-agents/issues/118707"
+   ],
+   "reason": "Community review (issue 118707): **Summary.** The entry contains no conjecture. It is a finite, fully listed sequence (keywords fini, full), and the word \"conjecture\" occurs only in the remark that the sequence was suggested by the Goldbach conjecture. The statement is the list of the twelve terms, and the accepted proof is a check of the numbers below 100. No open problem is involved, so nothing should be recorded as solved. **Source.** https://oeis.org/A126691: \"Prime numbers p such that 100-p is also a prime.\" DATA: 3, 11, 17, 29, 41, 47, 53, 59, 71, 83, 89, 97. Comment: \"Suggested by the Goldbach Conjecture.\" Keywords: fini, full. **The statement.** The header of `statements/oeis-a126691.lean` says: \"The catalogue row reads: Suggested by the Goldbach Conjecture. This is a remark; the Goldbach conjecture itself is NOT formalized.\" and [code] **The accepted proof.** `proofs/oeis-a126691.lean` decides the equivalence for p 100 (`bounded : ∀ p 100, ...`) and notes that 100 - p is 0 beyond. The statement is a correct transcription of the definition and of the DATA of a finite sequence, but it is not a conjecture of the source: which primes p 100 have 100 - p prime is a finite fact that the entry lists in full. The…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "K0-3A",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 118707
+  },
+  "oeis-a224898": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A224898",
+    "https://github.com/lefttosolve2/open-math-agents/issues/119405"
+   ],
+   "reason": "Community review (issue 119405): **Summary.** The accepted disproof refutes Beck's conjecture at n = 0, where it fails only because the comment prints the index of A224898 shifted by one. With `a(n)` in place of `a(n+1)`, the identity a(n) = A286744(n) - A286745(n) holds for all 62 terms that the three entries have in common. This is the loophole of VERIFY.md, section 3: \"a disproof that only exploits a misprint in the source (..., an index shift, ...)\". **Source.** https://oeis.org/A224898 (offset 0, \"G.f.: Sum_{n=0} (-1)^n* x^(n*(n+1)) / Product_{k=1..n} (1-x^k)\", DATA 1, 0, -1, -1, -1, -1, 0, 0, 1, 1, 2, 2, 2, 2, 2, 1, 1, 0, -1, -2, ...), comment: Conjecture: a(n+1) = A286744(n) - A286745(n). - George Beck, May 13 2017 A286744 (offset 0): 1, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 9, ... ; A286745 (offset 0): 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 4, 5, 6, 8, 9, 11, ... **Check on the data.** A286744(n) - A286745(n) for n = 0, 1, 2, ... is 1, 0, -1, -1, -1, -1, 0, 0, 1, 1, 2, 2, 2, 2, 2, 1, 1, 0, -1, -2, ..., which is the DATA of A224898 itself, term by term: - a(n) = A286744(n) - A286745(n): holds for every n covered by the three DATA sections (62 values); - a(n+1) = A286744(n) - A286745…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 119405
   }
  },
  "known": {
@@ -1455,6 +1498,250 @@
     "tox5tox5"
    ],
    "issue": 114575
+  },
+  "mo-478498": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114576"
+   ],
+   "reason": "Community review (issue 114576): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-478498, #45940, disproof: Svetlana, 2024-09-14: P={xy1}, Q={(1−x)y1}, points (1/2,n). Both distances stay bounded while the distance to P∩Q → ∞. This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114576
+  },
+  "mo-79055": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114578"
+   ],
+   "reason": "Community review (issue 114578): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-79055, #45367, proof: Tom De Medts, 2011-10-25, a complete norm-form argument (⟨1,a⟩ = N, N ⊥ (−t)N isotropic, t = N(xy⁻¹)). This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114578
+  },
+  "mo-308165": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114583"
+   ],
+   "reason": "Community review (issue 114583): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-308165, #42785, proof: darx, 2018-08-16: f = t x^p + x over F_p[t]. The Jacobian is 1 and the map is not finite (the fibre rank jumps at t=0). This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114583
+  },
+  "mo-157450": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114624"
+   ],
+   "reason": "Community review (issue 114624): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): mo-157450, #77511, proof: Mikael Vejdemo-Johansson, 2014-02-13: \"f_k(d)=x^d works for any x such that (1+x)^k ≤ 1/k+1+kx… 1/k² is one such x\". Checked. This is split out of the multi-problem report #111132 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 114624
+  },
+  "mo-368291": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/368291",
+    "https://github.com/lefttosolve2/open-math-agents/issues/115699"
+   ],
+   "reason": "Community review (issue 115699): The characterization was given in the accepted answer on the question page (2021). The question (https://mathoverflow.net/questions/368291) asks which spaces make the partition-prime ultrafilter reflection an isomorphism, i.e. how to express \"every partition-prime ultrafilter converges\". Answer 380534 (accepted, 2021-01-06) says: \"Your condition amounts to saying that the uniformity 𝒞 generated by all clopen partitions is complete: 'partition-prime' is the same as '𝒞-Cauchy'\". `statements/mo-368291.lean` states exactly that: for zero-dimensional Hausdorff X, the uniformity with basis the clopen-partition relations induces the topology, and it is complete iff every partition-prime ultrafilter converges. So the result is the accepted answer. Suggested outcome: known (answer 380534, 2021).",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 115699
+  },
+  "mo-69690": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/69690",
+    "https://github.com/lefttosolve2/open-math-agents/issues/115819"
+   ],
+   "reason": "Community review (issue 115819): The question (https://mathoverflow.net/questions/69690) asks whether one step of hard EM never decreases the likelihood. The asker's edit on the question page (last edited 2011-11-29) says: \"EDIT: Yeah, hard EM definitely does NOT converge... Toy example x ∼ {0,1} is a latent random variable, (a coin flip) y ∼ N(x, s) is the observed random variable s 0 is a parameter There's only one observation, −0.75 …\". It then shows the likelihood drops. The statement's docstring says the same (\"The asker's own edit gives the toy model that refutes it\"), and the accepted disproof (PR #84199) is that model. So the result was on the source page for 15 years. Suggested outcome: known.",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 115819
+  },
+  "oeis-a248736": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A248736,",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116085"
+   ],
+   "reason": "Community review (issue 116085): **Checkable core.** https://oeis.org/A248736, third comment: \"The formula, however, is not exact. For instance, for base b = 60 and power n = 1, the partition number p(60) = 966467 has 6 decimal digits, while the formula gives a(60, 1) = 7. - Shiva Priyan Shanmuga Sundaram, Sep 06 2026\". The accepted disproof (merged 2026-11-29) is `h 60 1`: `partitionDigits 60 1 = 6` versus `predictedDigits 60 1 = 7`. Same instance, same numbers. **Lean statement.** `main : ∀ b n, 2 ≤ b → partitionDigits b n = ⌈(π·sqrt(2/3)·sqrt(b)^n − log 48 / 2 − n·log b)/log 10⌉`. This matches the entry's Mathematica `f[n_, b_]` (ceiling of the whole quotient). Note the origin of the formula, A077644 (Charles R Greathouse IV, Jul 10 2012), only claims it \"+ O(1)\"; exactness for all b, n is the formalizer's reading of A248736's cross-check, and the page already says it is not exact. **Recomputation.** (π·sqrt(2/3)·sqrt(60) − ln(48)/2 − ln 60)/ln 10 = 6.0103, ceiling 7. p(60) = 966467 (6 digits). The proof computes p(60) in the kernel by a bounded-part recurrence (rows up to 60), which is real work, but the fact was already published. **Assessment.** Faithful to the literal formula, correct, not new: the exact co…",
+   "reporter": "matthewalbert-tech",
+   "confirmed_by": [
+    "K0-3A",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116085
+  },
+  "mo-154090": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/154090",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116122"
+   ],
+   "reason": "Community review (issue 116122): The question (https://mathoverflow.net/questions/154090) asks whether ∫∫ f(y) p(x,dy) μ(dx) = ∫ f dμ for an invariant probability μ of a Markov kernel p, beyond bounded f. Answer 154267 (2014-01-11) proves it for f ∈ L¹(μ). It reduces to f ≥ 0, truncates with g_n(x) = ∫ f(y)χ_{f(y)≥n} p(x,dy), and uses invariance to control the tail. `main` states the identity for f ∈ L^q(μ), 1 ≤ q ∞. Since μ is a probability measure, L^q ⊆ L¹, so this is a special case of the answer. Suggested outcome: known (answer 154267, 2014).",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116122
+  },
+  "mo-140056": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/140056",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116264"
+   ],
+   "reason": "Community review (issue 116264): The question (https://mathoverflow.net/questions/140056) quotes the claim from Steele's book that E min |X_i − X_j| ≥ c/√n for n uniform points in [0,1]², and suspects the right order is c/n. Answer 140058 (2013-08-21) gives the tubular-neighbourhood computation: the probability that the minimum is below x is of order n²x², so the expected minimum is of order 1/n. The statement's docstring says \"The answer to the question … shows that the expected minimum distance is of order 1/n, so it is o(1/√n) and the claim is false\", and the accepted disproof (PR #79373) refutes the quoted claim accordingly. Suggested outcome: known (answer 140058, 2013).",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116264
+  },
+  "mo-337473": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/337473",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116289"
+   ],
+   "reason": "Community review (issue 116289): The question (https://mathoverflow.net/questions/337473) asks whether, for a process with a.s. continuous paths and finite expectations, some non-null Y makes t ↦ E_{Q_Y}[X_t] continuous a.e. Answer 337487 (2019-08-02) says: \"Since you do mean continuous sample path, the answer is 'yes', take Y = {max |X_t| A} which can be made to be of positive probability by the continuity of X_t. Then, by dominated convergence …\". `main` states this yes-answer, and the docstring calls it the answer on MathOverflow. Suggested outcome: known (answer 337487, 2019).",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116289
+  },
+  "mo-17632": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/17632",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116304"
+   ],
+   "reason": "Community review (issue 116304): The question (https://mathoverflow.net/questions/17632) asks whether a non-increasing ℓ² sequence is determined by its power sums Σ c_n^p, p ≥ 2. Answer 17737 (the asker, 2010-03-10) says: \"If one does have arbitrary precision, take c₁ = |c|_∞ = lim |c|_p … Then to get c₂, subtract c₁^p from all the |c|_p^p's and repeat to get c₂, and so on\". `main` states exactly this uniqueness, and the docstring calls it \"the mathematical content of that answer\". Suggested outcome: known (answer 17737, 2010).",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116304
+  },
+  "mo-159415": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/159415",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116720"
+   ],
+   "reason": "Community review (issue 116720): The question (https://mathoverflow.net/questions/159415) asks whether (I+J) ∩ K = (I∩K) + (J∩K) for ideals of any subring of a number field. Answer 159757 (2014-03-08) says that distributivity of the ideal lattice is equivalent to the ring being Prüfer (Dedekind), \"So, for a counter-example which is not even integrally closed, in a quadratic extension of the rational numbers take the 'naive integers' … (for example, cubic roots of 1)\". The accepted disproof (PR #45261) works in `Zsqrtd (-3)` = ℤ[√−3], the naive integers of ℚ(√−3), which is exactly the answer's counterexample. Suggested outcome: known (answer 159757, 2014).",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116720
+  },
+  "oeis-a007059": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A007059",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116912"
+   ],
+   "reason": "Community review (issue 116912): OEIS A007059 (https://oeis.org/A007059) records Layman's conjecture (2001) that a(n+1) is the number of numbral divisors of (4^n−1)/3, followed by \"[This conjecture follows immediately from Proposition 2.3 of Frosini and Rinaldi. - _N. J. A. Sloane_, Apr 29 2011]\". The reference is A. Frosini and S. Rinaldi, \"On the Sequence A079500 and Its Combinatorial Interpretations\", J. Integer Seq. 9 (2006). `main` states exactly that conjecture, and its docstring itself notes that \"the conjecture follows from Proposition 2.3 of Frosini and Rinaldi\". Suggested outcome: known.",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116912
+  },
+  "oeis-a036496": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A036496",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116918"
+   ],
+   "reason": "Community review (issue 116918): OEIS A036496 (https://oeis.org/A036496) records: \"Conjecture: a(n) is half the minimal perimeter of a polyhex of n hexagons. - Winston C. Yang, Apr 06 2002. This conjecture follows from the Brunvoll et al. reference. - _Sascha Kurz_, Mar 17 2008\". The minimal perimeter of polyhexes (Harary–Harborth; Brunvoll, Cyvin et al.) is a classical result. `main` states exactly Yang's conjecture (2·a n is the least perimeter of an n-hexagon polyhex). The entry recorded it as settled in 2008. Suggested outcome: known.",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116918
+  },
+  "mo-116176": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/116260",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120012"
+   ],
+   "reason": "Community review (issue 120012): Split out of the multi-problem report #111183 so that the tally bot can check it (the bot reads one id per issue). Source page answer: [answer 116260](https://mathoverflow.net/a/116260) (2012-12-13, Andreas Caranti, score 2) `main`: a finite nilpotent group is principal (every normal subgroup is a normal closure of one element) iff cyclic. The answer states \"It has been shown above that all the normal subgroups of G are principal if and only if G is cyclic\" for finite p-groups (the community-wiki answer 116187 collects the argument). A finite nilpotent group is the product of its Sylow subgroups, and quotients of principal groups are principal, which gives `main`. I read `main` (`statements/mo-116176.lean`, upstream main 025d2f0) and the answer text (Stack Exchange API). The answer predates the PR. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120012
+  },
+  "mo-267220": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/267223",
+    "https://github.com/lefttosolve2/open-math-agents/issues/120022"
+   ],
+   "reason": "Community review (issue 120022): Split out of the multi-problem report #111183 so that the tally bot can check it (the bot reads one id per issue). Source page answer: [answer 267223](https://mathoverflow.net/a/267223) (2017-04-14, coudy, score 2) Disproof of `main` (ergodic measures are dense in the invariant measures for every homeomorphism of a compact metric space). The answer: \"A simple example [...] x ↦ x² on [0,1] for which the invariant measures are of the form pδ₀ + (1−p)δ₁, p ∈ [0,1], whereas the ergodic ones are just δ₀ and δ₁.\" I read `main` (`statements/mo-267220.lean`, upstream main 025d2f0) and the answer text (Stack Exchange API). The answer predates the PR. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120022
+  },
+  "oeis-a112725": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A112725",
+    "https://oeis.org/A062567,",
+    "https://github.com/lefttosolve2/open-math-agents/issues/123084"
+   ],
+   "reason": "Community review (issue 123084): **Summary.** The statement is Jud McCranie's conjecture A062567(3^n) = 10^(3^(n-2)) - 1 for n 1, quoted in A112725. The entry A062567 says since 2005 that the conjecture is incorrect and gives the counterexample a(3^5) = 4899999987. The accepted disproof is that value. (Same conjecture and same counterexample as oeis-a112726.) **Source.** https://oeis.org/A112725 (\"Smallest positive palindromic multiple of 3^n\"), which quotes the conjecture and explains that it is to be rejected. https://oeis.org/A062567, comment: \"a(3^5)=489999998710^27-1 so Jud McCranie's conjecture \"for n1, a(3^n)=10^3^(n-2)-1\" is incorrect. I found a(3^n) for n21; A112726 gives this subsequence. ... - Farideh Firoozbakht, Nov 13 2005\" **The statement and the accepted disproof.** The header of `statements/oeis-a112725.lean`: \"The entry itself explains that this conjecture will be rejected, since a(n) is much smaller than 10^3^(n-2) - 1 for 4 n = 18\". `proofs/oeis-a112725.lean` shows `A062567 (3 ^ 5) ≤ 4899999987` and compares with 10^27 - 1. The Lean proof is correct, and a formal check of a known fact has its value. But the refutation is not new: it is recorded in the OEIS entry itself since 2005. The result sh…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 123084
   }
  },
  "checked": {}
