@@ -547,6 +547,66 @@
     "tox5tox5"
    ],
    "issue": 119405
+  },
+  "oeis-a325629": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A325629",
+    "https://github.com/lefttosolve2/open-math-agents/issues/111267"
+   ],
+   "reason": "Community review (issue 111267): statements/oeis-a325629.lean defines `a` by a `match` listing 13 copied terms and `| _ = 0`, and states `theorem main : a 13 = 0`. It holds by `rfl` only because of the catch-all branch: #76972 and #98366 prove it with `rfl`. The file's own docstring says the entry conjectures that the peak value occurs at n = 20626 (near 64800/pi), and that the displayed terms do not define the sequence for general n. `a 13 = 0` is an artifact of the encoding, not of the sequence (the floor of the number of n-dimensional degrees in an n-sphere). A faithful statement would define that quantity for every n, and state that its maximum is attained at n = 20626. Source: https://oeis.org/A325629",
+   "reporter": "Alexander39t51",
+   "confirmed_by": [
+    "Valentinhse",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 111267
+  },
+  "oeis-a147672": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A147672:",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116170"
+   ],
+   "reason": "Community review (issue 116170): **Source.** https://oeis.org/A147672: \"a(n) = a(n-2) + 2^(n-1) + 5 for n3, a(0..3) = (0,1,2,7).\" The sequence is defined by this recurrence. The conjectural content of the entry is in the comment about the puzzle \"Crossing the bridge\": the sequence is an upper bound for the optimal solution of the generalized puzzle, \"conjectured to be optimal\". **The statement.** `statements/oeis-a147672.lean` defines `a` by the recurrence and the initial values of the name, and then states exactly that recurrence and those initial values: [code] **The accepted proof.** `proofs/oeis-a147672.lean` unfolds the definition (`refine ⟨rfl, rfl, rfl, rfl, ?_⟩`, then `n = m + 4`). This is the loophole of VERIFY.md, section 3, \"a sequence defined by the very formula the statement claims to prove\": the conjecture of the entry (optimality for the bridge-crossing puzzle) is neither stated nor proved, so no open problem has been solved and the result should not be recorded as one. Report prepared with the help of Claude Code.",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "K0-3A",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116170
+  },
+  "oeis-a195350": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A195350",
+    "https://oeis.org/A303647",
+    "https://github.com/lefttosolve2/open-math-agents/issues/121465"
+   ],
+   "reason": "Community review (issue 121465): **Summary.** The accepted disproof refutes the conjectured identity with the index n - 4 in its last term, as the line of A195350 prints it. The same relation stands in the sister entry A303647 with the index corrected (in the indexing of A195350: n - 5), and in that form it holds for every n = 5, ..., 39 that I computed, while the printed form holds for no n at all. The header of the statement file records this itself. VERIFY.md, section 3: a disproof that only exploits a misprint or an index shift in the source. **Sources.** https://oeis.org/A195350 (\"Expansion of (1 - 3*x - x^2)/(1 - 4*x + 2*x^3 + x^4)\", offset 0: 1, 1, 3, 10, 37, 141, 541, 2080, ...), formula section: a(n) = A301483(n) - A303647(n-2) + A195339(n-4) (conjectured). - Gregory Gerard Wojnar, Apr 27 2018 https://oeis.org/A303647 (\"a(n) = ceiling(a(n-1)/(2^(1/3)-1)+1), a(1)=1\"), formula section: a(n) = A301483(n+2) - A195350(n+2) + A195339(n-3) for n 2 (conjectured). [Corrected by Qiyuan Gu, Sep 18 2026] Replacing n by n - 2 in the second line gives A195350(n) = A301483(n) - A303647(n-2) + A195339(n-5) for n 4: the same relation, with n - 5 where the line of A195350 still has n - 4. **Check.** With A301483 and A30364…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 121465
+  },
+  "oeis-a288308": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/122286"
+   ],
+   "reason": "Community review (issue 122286): **Scope.** This report is for `oeis-a288308` (accepted pull request #43108). The evidence below is common to a family of problems with the same pattern (Kimberling's a(n)/n bounds); the other members (`oeis-a289012`, `oeis-a289036`, `oeis-a289072`, `oeis-a288998`, `oeis-a288934`, `oeis-a288931`, `oeis-a289129`, `oeis-a289105`, `oeis-a289130`, `oeis-a288930`, `oeis-a288625`, `oeis-a288307`, `oeis-a288169`) are reported one problem per issue, because the tally accepts a single problem id. The first report of the family is #116842. **Summary.** Fourteen conjectures of Clark Kimberling of the form \"a(n)/n - m, and lower (expression in a(n)/n) upper for n = 1\" have accepted disproofs that use only the instance n = 1 (two of them n = 2). On the DATA of each entry the printed bounds fail only at the first one to three terms and hold for every later listed term (55 to 66 terms per entry). The bounds are asymptotic observations whose printed range \"n = 1\" starts too early; none of the disproofs touches the limit statement or the bounds beyond the initial terms. This is the loophole of VERIFY.md, section 3 (a disproof that only exploits a misprinted starting index), the same pattern as in #1…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 122286
   }
  },
  "known": {
@@ -1742,6 +1802,405 @@
     "tox5tox5"
    ],
    "issue": 123084
+  },
+  "mo-281675": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114502"
+   ],
+   "reason": "Community review (issue 114502): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-281675** (#77815, disproof; every irreducible nonnegative matrix similar to a positive one): Surb, 2017-09-21: \"A positive matrix is primitive … An irreducible which is not primitive has … strictly more than one eigenvalue with maximum modulus. As basis change leave eigenvalues invariant …\". This is split out of the multi-problem report #110967 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114502
+  },
+  "mo-300661": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114506"
+   ],
+   "reason": "Community review (issue 114506): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-300661** (#76198, proof; a Świątkowski function with closed graph is continuous): Taras Banakh, 2018-05-20: \"this problem has been answered affirmatively in this paper of T. Banakh, M. Filipczak and J. Wodka\". This is split out of the multi-problem report #110967 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114506
+  },
+  "mo-134017": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114509"
+   ],
+   "reason": "Community review (issue 114509): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-134017** (#74913, proof; the series is ≤ C·N·log N): Pierrot, 2013-07-01: \"Here is the full answer … ≤ D(ε) N log N\". This is split out of the multi-problem report #110967 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114509
+  },
+  "mo-351148": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114515"
+   ],
+   "reason": "Community review (issue 114515): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-351148** (#73624, proof; S_{d,j}/j! → d): Iosif Pinelis, 2020-01-26, a full proof via the recursion (\"S_{d,j} ∼ j! d\"). This is split out of the multi-problem report #110967 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114515
+  },
+  "mo-156971": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114518"
+   ],
+   "reason": "Community review (issue 114518): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-156971** (#74490, disproof): Lev Borisov, 2014-02-10: \"For k=4 the sets {1,2,3},{1,2,4},{1,3,4},{2,3,4} are linearly independent … However, the chain of Y_i can not be strictly increasing.\" This is split out of the multi-problem report #110967 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114518
+  },
+  "mo-82623": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114527"
+   ],
+   "reason": "Community review (issue 114527): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-82623**, #75422, disproof: Yulia Kuznetsova, 2011-12-05: Y = Sierpiński space, X=[0,1], X_i = [0,1]∖{2^-k : ki}, f(0)=1, f(2^-k)=0, else 1. f is continuous on each X_i but not on X, which is the counterexample to `main`. This is split out of the multi-problem report #111044 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114527
+  },
+  "mo-228187": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114529"
+   ],
+   "reason": "Community review (issue 114529): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-228187**, #81819, proof: Jesse Elliott, 2016-02-20: R = ℤ+εℚ[ε]. \"Every regular ideal of R is principal … R is non-Noetherian, and yet the total quotient ring ℚ[ε] … is Noetherian\". This covers every clause of the `∃ R`. This is split out of the multi-problem report #111044 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114529
+  },
+  "mo-414194": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114531"
+   ],
+   "reason": "Community review (issue 114531): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-414194**, #73929, proof: NameNo, 2022-01-22: in a pre-Hilbert space of countable Hamel dimension, a non-closed hyperplane \"is isometrically isomorphic to the given space\". This gives an injective, bounded-below T with dense range that is not surjective. This is split out of the multi-problem report #111044 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114531
+  },
+  "mo-307711": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114533"
+   ],
+   "reason": "Community review (issue 114533): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-307711**, #62871, disproof: domotorp, 2018-08-07: \"No. In Böröczky's construction, there are 2m points and m ordinary lines … form a perfect matching\". This refutes the claimed line with exactly two points of one set and none of the other. This is split out of the multi-problem report #111044 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114533
+  },
+  "mo-242802": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114535"
+   ],
+   "reason": "Community review (issue 114535): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-242802**, #59313, proof: Denis Serre, 2016-06-24: \"The answer is already No for n=1 … It is still No for n=2\". `main` is exactly the n ∈ {1,2} case. This is split out of the multi-problem report #111044 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114535
+  },
+  "mo-206554": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114537"
+   ],
+   "reason": "Community review (issue 114537): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-206554**, #58946, proof: Louis D, 2020-08-11: \"Here is a 3-regular 3-partite 3-uniform hypergraph with 3 vertices in each part having no perfect matching.\" This is split out of the multi-problem report #111044 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114537
+  },
+  "mo-195433": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114542"
+   ],
+   "reason": "Community review (issue 114542): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-195433**, #69591, proof (`main` is ¬∀): Pace Nielsen, 2015-02-02, explicit example: A=k, B=k[s,t]/(s²,t²,st) (not Gorenstein), with the contradiction derived. This is split out of the multi-problem report #111044 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114542
+  },
+  "mo-490089": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114547"
+   ],
+   "reason": "Community review (issue 114547): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-490089**, #58315, proof: Qiaochu Yuan, 2025-03-29: \"Yes, this is true, and we can give a proof …\" This is split out of the multi-problem report #111044 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114547
+  },
+  "mo-337227": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/114550"
+   ],
+   "reason": "Community review (issue 114550): The question already had a MathOverflow answer that settles the Lean `main` in the same direction as the accepted result, posted well before the PR (2026-11-28/29): **mo-337227**, #50341, proof: domotorp, 2026-11-08: \"The answer is yes. The proof below uses Theorem 4 of Averkov, Krümpelmann and Weltge …\" This is split out of the multi-problem report #111044 so that the tally bot can check it; that report lists only one id per issue. The accepted result formalizes an existing answer and should be recorded as settled elsewhere.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114550
+  },
+  "oeis-a078334": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A078334,",
+    "https://github.com/lefttosolve2/open-math-agents/issues/115714"
+   ],
+   "reason": "Community review (issue 115714): **Summary.** The statement is not a conjecture of the source: it is a pattern that the OEIS entry itself quotes as a classical example of a false extrapolation, together with its counterexample. The accepted disproof reproduces exactly the counterexample printed in the entry, so the result is not new. **Source.** https://oeis.org/A078334, comment: Guy, in his Example 8, citing Leo Moser as his source, noted that the first 9 values of A005728(n) = 1 + Sum_{i=1..n} phi(i) = 1 + Sum_{i=1..n} A000010(i) are all primes, but that the pattern breaks down at A005728(10) = 33 = 3*11. As Guy warns, in several paraphrases of the same law, \"Capricious coincidences cause careless conjectures.\" ... (The reference to Guy's paper is given in the entry.) A005728(1..11) = 2, 3, 5, 7, 11, 13, 19, 23, 29, 33, 43. **The statement and the accepted disproof.** `statements/oeis-a078334.lean`: [code] `proofs/oeis-a078334.lean`: [code] The counterexample n = 10, A005728(10) = 33 = 3*11 is the one stated in the entry, attributed there to Guy and Moser. The result is a known fact (outcome `known`, not a newly disproved conjecture). Report prepared with the help of Claude Code.",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "K0-3A",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 115714
+  },
+  "mo-365386": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/365386",
+    "https://github.com/lefttosolve2/open-math-agents/issues/115804"
+   ],
+   "reason": "Community review (issue 115804): The question (https://mathoverflow.net/questions/365386) asks how to construct, in a ring of infinite uniform dimension, an ideal I and r ∉ I such that (R/I)_r has infinitely many idempotents. Answer 365638 (2020-07-14) shows this is impossible in general: \"An apparent obstacle is the class of rings of infinite uniform dimension having exactly one prime ideal … You can just adjoin an infinite number of mutually orthogonal nilpotents to a field\". The accepted disproof (PR #74742) uses `TrivSqZeroExt ℚ (ℕ → ℚ)`, a field with infinitely many mutually orthogonal square-zero elements adjoined. That is exactly the answer's counterexample. Suggested outcome: known (answer 365638, 2020).",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 115804
+  },
+  "mo-343345": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/343345",
+    "https://github.com/wilberdk/sixy",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116006"
+   ],
+   "reason": "Community review (issue 116006): The question (https://mathoverflow.net/questions/343345) asks how many Sixy Sudoku grids there are (up to digit relabelling). Answer 343629 (2019-10-11) says: \"a backtracking algorithm, see sixy.c at https://github.com/wilberdk/sixy shows there are 1936 completions\" of a fixed first row 1 2 3 4 5 6. `statements/mo-343345.lean` states K = 1936, and its docstring says this is the number reported in that answer. The formal proof re-verifies a count already published on the page. Suggested outcome: known.",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116006
+  },
+  "mo-202981": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/202981",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116117"
+   ],
+   "reason": "Community review (issue 116117): The question (https://mathoverflow.net/questions/202981) asks whether exterior powers of a primitive matrix are primitive. Answer 203042 (2015-04-15) explains that this \"hardly ever happens\". For Λ²M to be primitive, M must have a unique eigenvalue of second-largest modulus, positive and simple (Perron–Frobenius applied to the eigenvalues λ_iλ_j). The answer also excludes the case where the exterior product is zero. The accepted disproof (PR #71490) takes the 3×3 all-ones matrix. It is primitive, but it has rank 1, so Λ²M = 0, which is trivially not primitive. The general answer (no) was already on the page, and the witness is the degenerate case the answer sets aside. Suggested outcome: known.",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116117
+  },
+  "mo-453387": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/453387",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116137"
+   ],
+   "reason": "Community review (issue 116137): The question (https://mathoverflow.net/questions/453387) asks for all f on positive integers with f(f(n)) = an. Answer 453415 (YCor, 2023-08-25) gives the complete classification. For a 1, the solutions are in canonical bijection with the pairs (M, u), where M ⊆ X_a (the integers not divisible by a) and u is a bijection M → X_a ∖ M, via \"f(a^m x) = a^m u(x) for x ∈ M, f(a^m x) = a^{m+1} u^{−1}(x) for x ∈ X_a ∖ M\". For a = 1 the solutions are the involutions. `statements/mo-453387.lean` states exactly this classification, and its docstring credits it to YCor. Suggested outcome: known (answer 453415, 2023).",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116137
+  },
+  "mo-466107": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/466107",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116142"
+   ],
+   "reason": "Community review (issue 116142): The question (https://mathoverflow.net/questions/466107) asks whether |Span(S)| ≥ m·(2/3)^{3n} when S ⊆ 𝔽₂^{3n} consists of weight-n vectors and contains m disjoint-support pairs. Answer 470468 (2024) gives \"a sketch of a proof\". The inequality is equivalent to 2^k m ≤ 3^{3n}, where k is the codimension of the span. The m pairs inject into pairs of disjoint subsets of [3n], of which there are 3^{3n}, and positive codimension cuts this down by 2^k. `main` states the affirmative answer, which is the result sketched on the page. Suggested outcome: known (answer 470468, 2024).",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "PRabahy",
+    "jswiergo"
+   ],
+   "issue": 116142
+  },
+  "mo-192279": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/192279",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116252"
+   ],
+   "reason": "Community review (issue 116252): The question (https://mathoverflow.net/questions/192279) asks whether the independence number of the Hamming graph H(d,q) is known. Answer 203152 (2015-04-17) says: \"the answer to (1) is discussed in http://en.wikipedia.org/wiki/Singleton_bound: There is a straightforward bound to the independence number of q^{d−1} and it is attained by the set of codewords of 'MDS codes'\". `main` states α(H(d,q)) = q^{d−1}. The statement's docstring itself cites the answers at the source for both directions: two words of an independent set must differ in the first d−1 coordinates, and the parity-check code (c₁, …, c_{d−1}, Σc_i) over ℤ/q attains the bound. This is the classical Singleton bound together with the trivial MDS code. Suggested outcome: known.",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116252
+  },
+  "mo-88793": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/88793",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116275"
+   ],
+   "reason": "Community review (issue 116275): The question (https://mathoverflow.net/questions/88793) asks whether for all n, m and a₁, …, a_n there are distinct polynomials f_i with f_i(0) = a_i and every intersection multiplicity of f_i − f_j away from 0 divisible by m. Answer 89029 (Ed Formanek, 2012-02-20) says: \"There are no solutions for n,m ≥ 3 via the Mason-Stothers Theorem, which is also called the polynomial abc-theorem. Only the hypothesis that all roots of f_i − f_j have multiplicity ≥ m is needed.\" `main` is the negation of the universal claim, and the docstring cites that answer. The accepted disproof (PR #74959) refutes the universal claim, as the answer already did. Suggested outcome: known (answer 89029, 2012).",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116275
+  },
+  "oeis-a128440": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/120829"
+   ],
+   "reason": "Community review (issue 120829): `main` is Kimberling's 2022 conjecture in A128440: rows 2n−1 and 2n of T(n,k) = ⌊kφ^n⌋ are disjoint. It was settled before the PR, in A. Ashburn, \"On three conjectures of Kimberling concerning the array ⌊kφ^n⌋\" (submitted 2026-10-05), arXiv:2610.05776. The abstract says: \"In 2022 Kimberling conjectured that the rows R_{2n−1} and R_{2n} are disjoint [...] We show that the first two conjectures follow quickly from the Skolem-Bang theorem, which also yields the exact rule for when two rows are disjoint: R_i ∩ R_j = ∅ (i j) if and only if j − i is odd and divides i.\" The PR was opened on 2026-11-28/29, after the preprint. Checked against `main` in `statements/oeis-a128440.lean` (upstream main 025d2f0) and the arXiv abstract. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120829
+  },
+  "oeis-a335340": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/120834"
+   ],
+   "reason": "Community review (issue 120834): `main` is the real-rootedness conjecture of A335340: for every n ≥ 1, Σ_k T(n,k) t^k (cyclic descents of North-East lattice paths) has only real roots. It was settled before the PR, in P. Alexandersson, \"Real-rooted Eulerian polynomials from permutations, words, and paths\" (submitted 2026-09-07), arXiv:2609.07325. The abstract says: \"We also resolve the real-rootedness conjecture in OEIS A335340\". The PR was opened on 2026-11-28/29, after the preprint. Checked against `main` in `statements/oeis-a335340.lean` (upstream main 025d2f0) and the arXiv abstract. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120834
+  },
+  "oeis-a011553": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/120837"
+   ],
+   "reason": "Community review (issue 120837): `main` is R. J. Mathar's 2023 conjecture in A011553: the order-3 polynomial recurrence 6(n+2)(n+1)²a(n) − (n+1)(164n²−179n+51)a(n−1) + ... = 0. It was settled before the PR, in T. Niu, \"The first descent in a standard Young tableau of shape (n,n,n)\" (submitted 2026-10-02), arXiv:2610.03038. The abstract says: \"A creative telescoping certificate shows that a satisfies a linear recurrence of order two with polynomial coefficients; the order-three recurrence conjectured by R. J. Mathar in 2023 is a left multiple of it, with explicit cofactor (4S^{−1}−3)/(7n−9).\" The abstract also says the paper settles \"both of the conjectures the entry records\". The PR was opened on 2026-11-28/29, after the preprint. Checked against `main` in `statements/oeis-a011553.lean` (upstream main 025d2f0) and the arXiv abstract. Suggested outcome: **known**.",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 120837
+  },
+  "mo-386858": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/386858,",
+    "https://github.com/lefttosolve2/open-math-agents/issues/125803"
+   ],
+   "reason": "Community review (issue 125803): **The counterexample is the posted answer on the source page.** https://mathoverflow.net/questions/386858, answer 387297 by gmvh (2021): Consider the trivial case d=1, k=1, f(x)=x^2; then x=0 is certainly a fixed point. But for the constant step size function t(x)=1 with v(x) normalized to v∈{-1,0,1}, and x_0∉ℤ, the system enters a limit cycle oscillating between two points on either side of zero. So without some condition on t, the set of fixed points is not necessarily an attractor **The statement file says the same.** `statements/mo-386858.lean`, header: \"The claim is false (answer by gmvh: `d = k = 1`, `f(x) = x²`, `t ≡ 1`, `v(x) = −sign x`; orbits fall into 2-cycles on both sides of `0`), so `main` states its negation.\" The accepted proof uses this example (step size 1, a 2-cycle through `ε • e`). **Fidelity (checked, no objection).** The definitions of descent direction, Pareto critical point and the iteration `x + t x • v x` match the question. The source does not define \"attractor\"; `main` negates the weakest common reading (an open `U ⊇ C` all of whose orbits approach `C`), so the negation covers the usual definitions, as the header explains. `k = 0` is allowed but only ma…",
+   "reporter": "ArneBewersdorff",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 125803
+  },
+  "mo-365681": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/365681",
+    "https://github.com/lefttosolve2/open-math-agents/issues/126825"
+   ],
+   "reason": "Community review (issue 126825): **Both halves of the answer are in the comments on the source page.** https://mathoverflow.net/questions/365681 asks whether every classical solution of (∂_x∂_yφ)·φ = ∂_xφ ∂_yφ is of the form ℓ(x)·r(y). Comment by Igor Khavkine (2020): This equation is equivalent to ∂_x ∂_y log(φ) = 0. This is the 2-dimensional wave equation for log(φ) in \"null\" coordinates. Comment by Martin Hairer (2020), after the asker wrote \"That settles it\": Not completely: it shows that it is true for positive solutions, but since the equation has compactly supported solutions, you can combine them to form solutions that aren't (globally) separable. The asker replies that positive solutions are all that was needed. **What the accepted result is.** `statements/mo-365681.lean` states the claim that every `C²` solution on every open `Ω` is separable, and the accepted file is a disproof (`OMA.disproof`), that is, a non-separable solution. That is the negative answer Hairer's comment gives. The accepted file builds its example from a function that vanishes on part of the line (its key lemma is `G' x * G (-x) = 0`), which is the kind of construction the comment indicates. **Fidelity (checked, no objection).** `dx`…",
+   "reporter": "ArneBewersdorff",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 126825
+  },
+  "oeis-a006255": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A006255",
+    "https://github.com/kolinhuang0427/open-math-results/blob/8c1bb3ab2f2fa87735d4e5db802d3c4ede8532a5/targets/oeis-A006255/PROOF.md.",
+    "https://arxiv.org/abs/2504.19196.",
+    "https://github.com/lefttosolve2/open-math-agents/issues/127682"
+   ],
+   "reason": "Community review (issue 127682): **Statement: faithful.** I compared `statements/oeis-a006255.lean` with https://oeis.org/A006255 (revision #106). - Name: \"a(n) = smallest m for which there is a sequence n = b_1 b_2 ... b_t = m such that b_1*b_2*...*b_t is a perfect square\". Lean: `grahamSeq n = sInf {m | ∃ s : Finset ℕ, n ∈ s ∧ m ∈ s ∧ (∀ x ∈ s, n ≤ x ∧ x ≤ m) ∧ IsSquare (∏ x ∈ s, x)}`. A finite set containing n and m, with everything between them, is the same as a strictly increasing sequence from n to m. The set is nonempty for n ≥ 1 (take {n, 4n}), so the `sInf` is never the default 0. - `squarefreePart` is the product of the primes with odd exponent (A007913). `greatestPrimeFactor m = max 1 (sup of primeFactors)` gives A006530 with A006530(1) = 1. `b n` is their composite, as in the comment. - Source (David A. Corneth, 2016, with exceptions corrected by Jaideep Padhi, Jun 15 2026): \"If b(n)^2 = 2 * n then a(n) = n + b(n) except for n = 2, 3, 10, and 171\". Lean: `∀ n, 0 n → 2 * n ≤ (b n)^2 → n ≠ 2 → n ≠ 3 → n ≠ 10 → n ≠ 171 → grahamSeq n = n + b n`. This is the same statement. n = 1 is vacuous on both sides, since b(1) = 1. - Data check with the b-file (n ≤ 10000): 6566 values of n satisfy b(n)^2 ≥ 2n. The onl…",
+   "reporter": "dereksix",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 127682
   }
  },
  "checked": {}
