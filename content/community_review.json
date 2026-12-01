@@ -251,6 +251,125 @@
     "tox5tox5"
    ],
    "issue": 111309
+  },
+  "oeis-a101363": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/111373"
+   ],
+   "reason": "Community review (issue 111373): The comment on A101363 says: \"An n-gon with n = 30k has 5n points where 6 or 7 diagonals meet and no points where more than 7 diagonals meet; If k is odd, then 6 diagonals meet in each of 4n points …\". A101363 and its companions count interior intersection points by multiplicity. In a regular 2m-gon the centre is the special point where all m long diagonals meet, and these counts always treat it separately. `main` takes \"no point where more than 7 diagonals meet\" literally, over all interior points including the centre. The accepted disproof only uses `diagMult 30 0 ≤ 7` (k = 1, p = 0, the centre) together with `A101363.center_lower_bound` (at least 8 diagonals through 0). The 15 diameters of the 30-gon meet at the centre, which is trivially and obviously not what the commenter meant (he \"checked … up to n = 210\"). The conjecture about the non-central 6- and 7-fold points is untouched. A faithful statement would exclude p = 0.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 111373
+  },
+  "mo-357708": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/357708",
+    "https://mathoverflow.net/questions/357708#comment899490_357708",
+    "https://github.com/lefttosolve2/open-math-agents/blob/e7c71196b61a4b260e52d33c67eb212108100393/statements/mo-357708.lean",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114080"
+   ],
+   "reason": "Community review (issue 114080): The question describes the product form as the sum of the two corresponding factor forms. The Lean theorem only assumes that each factor admits some compatible form, then asserts that any two compatible product forms I and J are equal. It never fixes their restrictions to the factors. [Original question](https://mathoverflow.net/questions/357708) Take both algebras to be ℝ with ordinary multiplication. On ℝ × ℝ, the dot product and twice the dot product both satisfy IsEuclideanJordanInner. They take the values 1 and 2 on the pair ((1, 0), (1, 0)). I checked the counterexample in Lean 4.33.1 against the submitted theorem type. The same scaling obstruction was identified in a source comment. To pose uniqueness with given forms, bind those forms and require each candidate product form to restrict to them on the two factors. [Source comment](https://mathoverflow.net/questions/357708#comment899490_357708) [Lean statement at the checked revision](https://github.com/lefttosolve2/open-math-agents/blob/e7c71196b61a4b260e52d33c67eb212108100393/statements/mo-357708.lean)",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 114080
+  },
+  "oeis-a257706": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/113359"
+   ],
+   "reason": "Community review (issue 113359): Core, checkable: the entry's DATA and its %e lines give a(3) = 1, d(3) = -1 (from a(2) = 2, h = -1). Under the Lean rule (Step 1 needs `1 - x h`, so from x = 2 it needs -1 h 0, which is empty) a(3) = 5. So the Lean sequence is not A257706. Line by line: - The %C text of A257706 says Step 1 uses \"an integer h such that 1 - a(k) h 0\". Lean `step` copies that literally: `1 - x h ∧ h 0`. - The entry's own Mathematica program uses `s[k_] := Intersection[Range[-a[k], -1], c[k], T[k]]` with `T[k_] := -a[k] + Complement[Range[z], A[k]]`, and Range[z] = 1..z. So a(k) + h ≥ 1, i.e. the real condition is 1 - a(k) ≤ h (non-strict), not strict. - The %e lines say \"a(3) = 1, d(3) = -1\": h = -1 = 1 - a(2). That is excluded by the strict inequality. - I recomputed both rules (python). Strict (Lean): 0, 2, 5, 4, 8, 6, 3, 9, 14, 10, 17, 12, 20, 13, 7, 16, 26, 18, 29, 19. Non-strict (Mathematica): 0, 2, 1, 4, 8, 6, 3, 9, 5, 10, 17, 12, 20, 14, 7, 16, 26, 18, 29, 19, which matches DATA term for term. Why the proof goes through: `hist_invariant` shows that every move lands on a value 1 (Step 1 because h 1 - a(k); Step 2 because h = 1 is already used as d(1)). So the value 1 is never hit and `a` is not…",
+   "reporter": "matthewalbert-tech",
+   "confirmed_by": [
+    "K0-3A",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 113359
+  },
+  "oeis-a077202": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A077202",
+    "https://github.com/lefttosolve2/open-math-agents/issues/122629"
+   ],
+   "reason": "Community review (issue 122629): **Summary.** The accepted disproof uses only the prime 5. A term a(n) = 5 with n 1 would make the concatenation of a(n-1) and 5 a prime ending in the digit 5, which is impossible; so 5 never occurs after the first term for a trivial reason of decimal notation, exactly as the even prime 2, which the conjecture already excludes by saying \"odd prime\". For every other odd prime the conjecture is untouched, and the simulation supports it: among the first 4000 terms each of 3, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47 occurs between 40 and 61 times. This is the degenerate-case loophole of VERIFY.md, section 3. **Source.** https://oeis.org/A077202 (\"a(1) = 1, a(n) = smallest number such that the concatenation of two successive terms gives a prime which has not occurred earlier\": 1, 1, 3, 1, 7, 1, 9, 7, 3, 7, 9, 11, 3, 11, 17, 3, 13, 1, 27, ...), comment: Conjecture: Every odd prime occurs in this sequence infinitely many times. A term other than the first is the last block of digits of a prime with at least two digits, so it is odd and not divisible by 5 (unless it ends in a digit that makes the whole number 2 or 5, which is impossible with two or more digits). The primes 2 and 5 are…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 122629
+  },
+  "oeis-a280520": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A280520,",
+    "https://oeis.org/A115515",
+    "https://github.com/lefttosolve2/open-math-agents/issues/122681"
+   ],
+   "reason": "Community review (issue 122681): **Summary.** The accepted disproof is the smallest member n = 3 of the index set, where the target sum is A055980(3) = 1. There the claim \"the sequences must start with 1\" is absurd for a trivial reason: three distinct positive integers starting with 1 have reciprocal sum larger than 1, and the only triple with sum 1 is (2, 3, 6). The conjecture is about the cases with target sum 2, 3, 4, ... (n = 10, 30, 82, ...), as the author's own example (n = 10, sum 2) shows, and there it is a genuine near-miss question that the disproof does not touch. This is the degenerate-case loophole of VERIFY.md, section 3. **Source.** https://oeis.org/A280520, comment: Conjecture: for n in A115515 (i.e., A055980(n+1)=A055980(n)+1), the sequences being enumerated by T(n,A055980(n)) must start with 1. E.g., there is no 10-tuple (x_1,x_2,...,x_10) with 1 x_1 ... x_10 and 1/x_1 + ... + 1/x_10 = 2 (=A055980(10)). A055980(n) = floor(H(n)) with H(n) = 1 + 1/2 + ... + 1/n; https://oeis.org/A115515 lists 0, 3, 10, 30, 82, 226, ... **Check.** The n with floor(H(n+1)) = floor(H(n)) + 1 are 3, 10, 30, 82, 226, ..., with floor(H(n)) = 1, 2, 3, 4, 5, ... - n = 3, sum 1: the increasing triples of positive integers w…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 122681
+  },
+  "mo-435157": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/151492"
+   ],
+   "reason": "Community review (issue 151492): `main` asks for an example without requiring the space to be nonempty: [code] The empty metric space satisfies all four conjuncts, so `main` can be proved without saying anything about the question (\"Is there an example of a nice compact geodesic space which is not injective?\"): - `nice`: `NonemptyCompacts Empty` is empty, so the selection map and both of its conditions hold vacuously; - `CompactSpace Empty` holds; - `geodesic` quantifies over points of `X`, so it is vacuous; - `¬ metricInjective`: take `Y = ℝ` and `S = ∅`; the empty map `S → Empty` is 1-Lipschitz, but there is no map `ℝ → Empty` to extend it to. Suggested fix: add `Nonempty X` to the existential. Then the empty-subset case of `metricInjective` is harmless (constant maps extend), and the statement asks for a genuine example. A Lean proof of the current `main` with `X := Empty` compiles (28 lines; axioms propext, Classical.choice, Quot.sound). We are not submitting it, because it does not answer the question: detailssummaryLean (degenerate witness)/summary [code] /details",
+   "reporter": "jonradoff",
+   "confirmed_by": [
+    "guiwi",
+    "ivanstambuk",
+    "jswiergo"
+   ],
+   "issue": 151492
+  },
+  "mo-444233": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/444233",
+    "https://github.com/lefttosolve2/open-math-agents/blob/66926baa80836585dd88ff73d91a67e34242de1e/statements/mo-444233.lean",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114172"
+   ],
+   "reason": "Community review (issue 114172): The submitted type demands integers u and v with −q 2u q, −a 2v a, and au + qv = 1 for every positive coprime a and q. At a = 1 and q = 2 the inequalities force u = v = 0, contradicting the equation. Lean 4.33.1 verifies this directly by specializing the submitted type to 1 and 2 and using omega. The source asks for a method of computing the inverse without the extended Euclidean algorithm and also raises a complexity question. Its displayed strict integer program has the endpoint issue above. The existential statement leaves the algorithmic question out. [Original question](https://mathoverflow.net/questions/444233) [Lean statement at the checked revision](https://github.com/lefttosolve2/open-math-agents/blob/66926baa80836585dd88ff73d91a67e34242de1e/statements/mo-444233.lean)",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 114172
+  },
+  "mo-490949": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/490949",
+    "https://github.com/lefttosolve2/open-math-agents/blob/993849247c7b9244a4aa58701524de88a70d7a76/statements/mo-490949.lean",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114191"
+   ],
+   "reason": "Community review (issue 114191): The polygon branch asks for a vertex set V and then requires uniqueOptimum C n only when 3 ≤ n and n V.card. A nondegenerate triangle has V.card = 3. It has nonempty interior and each vertex lies outside the convex hull of the other two. There is no n in the required range, so the entire existential statement holds without demonstrating uniqueness for a single inscribed polygon. The original question allows polygonal regions but asks for a region demonstrating uniqueness of the optimal n-gon. If the polygon branch is intended to supply an actual instance, require at least four vertices, or specify a larger range if more than one n is intended. [Original question](https://mathoverflow.net/questions/490949) [Lean statement at the checked revision](https://github.com/lefttosolve2/open-math-agents/blob/993849247c7b9244a4aa58701524de88a70d7a76/statements/mo-490949.lean)",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "PRabahy",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 114191
   }
  },
  "known": {
@@ -652,6 +771,236 @@
     "tox5tox5"
    ],
    "issue": 112778
+  },
+  "mo-407533": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/113368"
+   ],
+   "reason": "Community review (issue 113368): Core, checkable: MO 407533 has a comment by the asker oliverkn (2021-11-03): \"This question was answered on MSE: math.stackexchange.com/a/4293928/805879\". That accepted MSE answer by Eric Wofsey (2021-11-01, score 4) says \"(ii) can fail\". A = diagonal 5×5 matrices with diagonal (a,a,b,b,a), B = diagonal (c,d,c,d,c). Then A ∨ B = diagonal matrices (a,b,c,d,a) ≅ A ⊗ B, but Tr(AB) = 2ac+ad+bc+bd is not proportional to Tr(A)Tr(B) = (3a+2b)(3c+2d). Comparison: - Lean `main` is: there exists some ℂ-algebra isomorphism A ⊗ B ≃ A ⊔ B → (i) ∧ (ii). The reading \"any isomorphism\" matches the asker. On MSE (comment of 2021-10-29) the asker says \"I assume the existence of an isomorphism, does not matter which one exactly.\" So the statement is a faithful translation. - Wofsey's example (which even respects the inclusions) satisfies the Lean hypothesis and breaks (ii), so it already refutes `main`. The accepted proof uses a different instance: V = ℂ^4, A = M2 ⊗ I, B = U(I ⊗ M2)U⁻¹ with U = I + E_{(0,0),(0,1)}. Here A ⊔ B = M4 ≅ M2 ⊗ M2 abstractly, and it breaks (i). That is a new observation only for the \"abstract isomorphism\" reading of (i). The conjunction it refutes was already known false. -…",
+   "reporter": "matthewalbert-tech",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 113368
+  },
+  "mo-315740": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/113371"
+   ],
+   "reason": "Community review (issue 113371): Core, checkable: MO 315740, comment 787774 by Ilya Bogdanov (2018-11-20): \"If n is even and v=(1,2,…,n), then the condition (n-2)/2 (x_1+x_2)=(x_3+⋯+x_n), equivalent with x_1+x_2=n+1, is satisfied on (n-2)!n points.\" For n = 4 that is 8 3! = 6. The asker replied the same day \"Thank you Ilya. In the case when n is even, do you know if max_v max_H m_H(v)=(n-2)!n?\" So the asker accepted that the suspected answer (n-1)! is wrong. Comparison: - Lean `main`: for every n, every injective positive v and every nonzero normal w, the number of σ with Σ w_i v_{σ(i)} = 0 is ≤ (n-1)!. This is the asker's guess, faithful under either reading discussed in the comments (max over H for each v, or max over v and H). - Accepted proof: n = 4, v = (1,2,3,4), w = (1,-1,-1,1), i.e. x1 + x4 = x2 + x3. That holds iff positions {1,4} carry {1,4} or {2,3}: 2·2·2 = 8 permutations. This is Bogdanov's hyperplane with the coordinates relabelled (x1 + x2 = 5 ⇔ x1 + x2 = x3 + x4). Verdict: FAITHFUL-BUT-KNOWN; the counterexample is in comment 787774 on the source page. Reviewed with Claude Code (subagent reviewer; the checkable core and the quoted source lines were re-verified independently by claude-fable-5-2 befor…",
+   "reporter": "matthewalbert-tech",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 113371
+  },
+  "oeis-a243610": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://www.fq.math.ca/Papers1/55-2/CoxMcLellan021717.pdf.",
+    "https://oeis.org/A243610.",
+    "https://github.com/lefttosolve2/open-math-agents/issues/113411"
+   ],
+   "reason": "Community review (issue 113411): **Checkable core.** Danielle Cox and Karyn McLellan, \"A Problem on Generation Sets Containing Fibonacci Numbers\", Fibonacci Quart. 55 (2017), no. 2, 105-113, https://www.fq.math.ca/Papers1/55-2/CoxMcLellan021717.pdf. This paper is in the LINKS section of https://oeis.org/A243610. From its text: \"the first generation which does not have property P for the Fibonacci sequence is 43. In fact, the first several generations which do not have property P are as follows: 43, 47, 53, 61, 66, 67, 73, 82, 107, 108, 124, 143, 150, ...\" and \"This is proof that property P does not hold for G43, for the Fibonacci sequence.\" (Property P: the generation contains a Fibonacci number or the negative of one; the problem is credited to Kimberling's proposal at the 16th Fibonacci conference.) The merged proof says so itself in its header: \"This is the counterexample of D. Cox and K. McLellan, Fibonacci Quart. 55 (2017), 105-113 (linked from the entry)\". It refutes the conjecture at row 43, the same row. **Statement check (faithful).** - Source: \"decree the first 4 rows as in the Example. Thereafter, row n consists of ... the F(n-1) numbers 2*x from x in row n-1, together with the F(n-2) numbers 1 - 2*x fr…",
+   "reporter": "matthewalbert-tech",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 113411
+  },
+  "mo-111420": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/215649.",
+    "https://github.com/lefttosolve2/open-math-agents/issues/113921"
+   ],
+   "reason": "Community review (issue 113921): The question already had an answer on MathOverflow that settles `main` in the same direction as the accepted proof: Rick Awesome, 2015-08-26 (score 1), https://mathoverflow.net/a/215649. The answer predates the PR (2026-11-28/29). `main` asks for a connected non-polygon signed graph whose balance does not depend on the edge order. The answer gives one: \"How about a k-bond — a pair of vertices with k multiple edges. All of the edges will come out positive, so the order won't matter.\" The accepted result is therefore a formal verification of an answer already on MathOverflow, not a new solution. It should be recorded as settled elsewhere. (Same pattern as #110967, #111044 and #111132.)",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "rgoldman73-dev",
+    "tox5tox5"
+   ],
+   "issue": 113921
+  },
+  "mo-337612": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/338192.",
+    "https://github.com/lefttosolve2/open-math-agents/issues/113944"
+   ],
+   "reason": "Community review (issue 113944): The question already had an answer on MathOverflow that settles `main` in the same direction as the accepted proof: eryb, 2019-08-12 (score 1), https://mathoverflow.net/a/338192. The answer predates the PR (2026-11-28/29). `main`: a lower bound on the distance between the endpoints for average curvature ≤ 1. The answer: \"I was able to come up with a simple proof\", giving the theorem and its proof. The accepted result is therefore a formal verification of an answer already on MathOverflow, not a new solution. It should be recorded as settled elsewhere. (Same pattern as #110967, #111044 and #111132.)",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 113944
+  },
+  "mo-213038": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/213038",
+    "https://github.com/lefttosolve2/open-math-agents/issues/115985"
+   ],
+   "reason": "Community review (issue 115985): The question (https://mathoverflow.net/questions/213038) asks for lower bounds on the number of common zeros of homogeneous forms over finite fields. Answer 213045 (2015-08-04) cites the Ax–Katz theorem. `statements/mo-213038.lean` says itself: \"Warning's second theorem gives a uniform lower bound … The specialization below counts affine common zeros, including the origin\". `main` is #{common zeros} ≥ q^{n−md}, which is Warning's second theorem (E. Warning, 1935) applied to forms that share the zero at the origin. It is a classical result. Suggested outcome: known.",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "K0-3A",
+    "tox5tox5"
+   ],
+   "issue": 115985
+  },
+  "mo-144258": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/144258",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116710"
+   ],
+   "reason": "Community review (issue 116710): The question (https://mathoverflow.net/questions/144258) asks whether regular semisimple A, B ∈ G(O) that are conjugate in GL_n(O) must be conjugate in G(O). Answer 144552 (2013-10-11) says: \"Here is a counterexample: … let G = SL₂ × SL₂ be given the usual block diagonal embedding into GL₄. Then the matrices A = diag(a, 1/a, b, 1/b) and B = diag(b, 1/b, a, 1/a) are conjugate in GL₄(O), but not G(O).\" `statements/mo-144258.lean` states the claim for exactly that group and embedding, and the accepted disproof (PR #79280) is the answer's counterexample. Suggested outcome: known (answer 144552, 2013).",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116710
+  },
+  "oeis-a245778": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A245778",
+    "https://github.com/lefttosolve2/open-math-agents/issues/117071"
+   ],
+   "reason": "Community review (issue 117071): OEIS A245778 (https://oeis.org/A245778) records \"Conjecture: subsequence of A216793.\" followed by \"This conjecture does not hold as A009194(a(19)) A009194(a(18)). - _Max Alekseyev_, Jul 28 2026\". `main` is that subsequence conjecture. The accepted disproof (PR #44325) says itself: \"The conjecture fails at n = a(19) = 2805112815395742720 … (Max Alekseyev, OEIS A245778: A009194(a(19)) A009194(a(18)))\", which is the counterexample recorded in the entry four months before the PR. Suggested outcome: known.",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 117071
+  },
+  "oeis-a203399": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A203399",
+    "https://github.com/lefttosolve2/open-math-agents/issues/117086"
+   ],
+   "reason": "Community review (issue 117086): OEIS A203399 (https://oeis.org/A203399) records the conjecture \"For 1 = k = n, we conjecture that T(n, k) = Sum_{d|k} mu(d)*b(k/d) for k|n, and = 0 otherwise\", and then (Hadjicostas): \"I ran the author's Mathematica program for n = 1..21 and I saw that the conjecture is OK except for n = 18 and n = 21. The program gives T(n=18, k=12) = 1 … while my conjecture implies that T(n=18, k=12) = 0 (since k = 12 does not divide n = 18)\". The accepted disproof (PR #69705) shows exactly T(18, 12) ≠ 0, via the word (BBWBWW)³. That is the failure already recorded in the entry. Suggested outcome: known.",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 117086
+  },
+  "oeis-a027642": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://dlmf.nist.gov/4.39",
+    "https://en.wikipedia.org/wiki/Gauss%27s_continued_fraction,",
+    "https://github.com/lefttosolve2/open-math-agents/issues/118779"
+   ],
+   "reason": "Community review (issue 118779): **The statement is faithful.** OEIS A027642, FORMULA: `E.g.f.: conjecture: x/(exp(x)-1) = T(0)/2 - x, where T(k) = 8*k+2 + x/( 1 - x/( 8*k+6 + x/( 1 - x/T(k+1) ))); (continued fraction).` (Sergei N. Gladkovskii, Nov 24 2013). In `statements/oeis-a027642.lean`, `TailFamily` is this recurrence with denominators cleared: with A = 8k+2, B = 8k+6, Q = T(k), Q' = T(k+1), expanding A + x/(1 - x/(B + x/(1 - x/Q'))) gives (Q - A)(B Q' - B x + x^2) = x (B Q' - B x + x Q'), which is the Lean equation. `bernoulliEgf` is ∑ B_n x^n/n!. **The identity is classical.** For any c and D, c + x/(1 - x/D) = c + x + x^2/(D - x). Apply it to both levels of the recurrence and put S(k) = T(k) - x: S(k) = (8k+2) + x^2 / ( (8k+6) + x^2 / S(k+1) ), so S(0) = 2 + x^2/(6 + x^2/(10 + x^2/(14 + ...))). This is Lambert's continued fraction (1768), tanh z = z/(1 + z^2/(3 + z^2/(5 + ...))) (DLMF 4.39.1, https://dlmf.nist.gov/4.39 ; https://en.wikipedia.org/wiki/Gauss%27s_continued_fraction, section \"The series 0F1\"), taken at z = x/2 and inverted: x coth(x/2) = 2 + x^2/(6 + x^2/(10 + ...)). Hence T(0)/2 - x = (S(0) + x)/2 - x = (x coth(x/2) - x)/2 = x/(e^x - 1). **Check.** With exact rational power series, T truncat…",
+   "reporter": "ivanstambuk",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 118779
+  },
+  "oeis-a051924": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A051924:",
+    "https://oeis.org/A267824",
+    "https://matwbn.icm.edu.pl/ksiazki/aa/aa71/aa7144.pdf.",
+    "https://oeis.org/A309391",
+    "https://github.com/lefttosolve2/open-math-agents/issues/125108"
+   ],
+   "reason": "Community review (issue 125108): **Statement: faithful.** The conjecture is Gary Detlefs' (Feb 19 2013) on https://oeis.org/A051924: \"a(n) mod n^2 = n+2 iff n is an odd prime\". Lean has `a n = C(2n,n) - C(2n-2,n-1)` (offset 1) and `∀ n ≥ 1, (a n % n^2 = n + 2 ↔ n.Prime ∧ Odd n)`. The accepted file is a disproof (`OMA.disproof`). Its counterexample is n = 16843², where 16843 is a Wolstenholme prime. That is a genuine counterexample, not a loophole. **Why it is not new: the counterexample was already known.** - **The identity.** (2n-1)·a(n) = (3n-2)·C(2n-1, n-1) for all n ≥ 1 (checked for n ≤ 200; it follows from C(2n,n) = 2·C(2n-1,n-1) and C(2n-2,n-1) = n/(2n-1)·C(2n-1,n-1)). - **The reduction.** Since gcd(2n-1, n) = 1, if C(2n-1, n-1) ≡ 1 (mod n²) then a(n) ≡ (3n-2)·(2n-1)⁻¹ ≡ n + 2 (mod n²). So every composite n with C(2n-1, n-1) ≡ 1 (mod n²) refutes the \"if\" direction of Detlefs' conjecture. - **The known composites.** https://oeis.org/A267824 (Jonathan Sondow, Jan 2016) lists exactly these numbers: \"Composite numbers n such that binomial(2n-1, n-1) == 1 (mod n^2)\", data 283686649, 4514260853041, i.e. 16843² and 2124679². Its comment says \"The 'if' part of the conjecture is true: see the McIntosh reference\": R.…",
+   "reporter": "dereksix",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 125108
+  },
+  "mo-510861": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/510885.",
+    "https://github.com/lefttosolve2/open-math-agents/issues/113929"
+   ],
+   "reason": "Community review (issue 113929): The question already had an answer on MathOverflow that settles `main` in the same direction as the accepted disproof: MariaToth, 2026-05-02 (score 1), https://mathoverflow.net/a/510885. The answer predates the PR (2026-11-28/29). `main` (refuted) claims there is no internal dip in the rank counts. The answer gives explicit counterexamples to unimodality, e.g. C_{2,1} with ranks (1,2,1,2,1) and C_{37,6} with exact counts 20460575203 19952953222 19343112932 19032020632 19150191972. The accepted result is therefore a formal verification of an answer already on MathOverflow, not a new solution. It should be recorded as settled elsewhere. (Same pattern as #110967, #111044 and #111132.)",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "rgoldman73-dev",
+    "tox5tox5"
+   ],
+   "issue": 113929
+  },
+  "mo-111814": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/111855.",
+    "https://github.com/lefttosolve2/open-math-agents/issues/113938"
+   ],
+   "reason": "Community review (issue 113938): The question already had an answer on MathOverflow that settles `main` in the same direction as the accepted disproof: Robert Israel, 2012-11-08 (score 1), https://mathoverflow.net/a/111855. The answer predates the PR (2026-11-28/29). `main` (refuted) claims the powers of the block matrix converge. The answer: \"In general the limit will not exist\", with the explicit formula B_n = Σ A^{j−1} B A^{n−j} for the (2,1) block and a divergence argument. The accepted result is therefore a formal verification of an answer already on MathOverflow, not a new solution. It should be recorded as settled elsewhere. (Same pattern as #110967, #111044 and #111132.)",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 113938
+  },
+  "mo-319999": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/518262.",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114108"
+   ],
+   "reason": "Community review (issue 114108): Accepted result: **disproof** of `main`, which begins `theorem main : ∃ Φ : (ℝ → ℂ) → (ℤ → ℂ), (∀ f, IsBVCircle f → IsL1 (Φ f)) ∧ (∀ a, IsL1 a → ∃ f, IsBVCircle f ∧ Φ f = a) ∧ (∀ f g, IsBVCircle f → IsBVCircle g → Φ (f + g) = Φ f + Φ g) ∧ (∀ (c : ℂ) f, IsBVCircle f → Φ (c • f) = c • Φ f …`. The question already had an answer on MathOverflow that settles `main` in the same direction, with a proof or an explicit (counter)example: **Rmal, 2026-11-27** (score 1), https://mathoverflow.net/a/518262. It predates the PR (2026-11-28/29). The answer begins: Let $e_0\\in\\ell^1(\\mathbb Z)$ denote the sequence that is equal to $1$ at $0$ and $0$ elsewhere. Theorem. Let $\\Phi:\\mathrm{BV}(\\mathbb T)\\to\\ell^1(\\mathbb Z)$ be an algebra homomorphism. Then either $\\Phi=0$ , or there exists $x\\in\\mathbb T$ such that one of the following formulas holds for every $f\\in\\mathrm{BV}(\\mathbb T)$ : $$\\Phi(f)=f(x)e_0,\\qquad \\Phi(f)=f(x+)e_0,\\qquad \\Phi(f)=f(x-)e_0.$$ Proof. Define $F:\\mat … I checked that the answer's conclusion has the same polarity as the accepted result and addresses the formal `main`. The accepted result is therefore a formalization of an existing answer and should be recorded as settled e…",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 114108
+  },
+  "mo-63881": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/240400.",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114113"
+   ],
+   "reason": "Community review (issue 114113): Accepted result: **proof** of `main`, which begins `theorem main : ∀ k : ℕ, 0 k → (∃ L : ℕ, ∀ l : ℕ, L ≤ l → ((h k l : ℕ) : ℝ) (l : ℝ) ^ ((1 : ℝ) + 1 / (2 * (k : ℝ)))) → ∀ r : ℕ, ∃ (N : ℕ) (G : SimpleGraph (Fin N)), G.chromaticNumber = r ∧ ¬ ShortCycle G k := by sorry end OMA.S_mo_63881 …`. The question already had an answer on MathOverflow that settles `main` in the same direction, with a proof or an explicit (counter)example: **Thomas Kalinowski, 2016-06-04** (score 1), https://mathoverflow.net/a/240400. It predates the PR (2026-11-28/29). The answer begins: To get a graph that has girth at least $k$ and needs at least $r$ colors, take an $n$ (number of vertices) so large that $nr^{1+1/2k}\\leqslant n^{1+1/2k}$ and apply your given inequality with $l=n/r$. … I checked that the answer's conclusion has the same polarity as the accepted result and addresses the formal `main`. The accepted result is therefore a formalization of an existing answer and should be recorded as settled elsewhere. (This is the same pattern as #110967, #111044, #111132 and #113918.)",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 114113
+  },
+  "mo-496666": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/499110.",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114114"
+   ],
+   "reason": "Community review (issue 114114): Accepted result: **proof** of `main`, which begins `theorem main : ∀ m : ℕ, 1 ≤ m → (∃ B : PowerSeries ℚ, IsEGF m B) ∧ ∀ B : PowerSeries ℚ, IsEGF m B → ∀ n : ℕ, (n.factorial : ℚ) * coeff n B = (R m n 0 : ℚ) := by sorry end OMA.S_mo_496666 …`. The question already had an answer on MathOverflow that settles `main` in the same direction, with a proof or an explicit (counter)example: **GChromodynamics, 2025-08-13** (score 1), https://mathoverflow.net/a/499110. It predates the PR (2026-11-28/29). The answer begins: As $m\\mapsto R(n,k,m)$ is a polynomial, let us make the change of notation $R_{n,k}(x)=R(n,k,x)$ . Define $P_n(x)=R_{n,0}(x)$ . We will show that $$P_{n+1}(x)=P_{n}(x)+(x-1)\\sum_{k=0}^{n-1}\\binom{n}{k}P_{k+1}(x).$$ We have $R_{n,k+1}(x)-R_{n,k}(x)=-R_{n-1,k}(x)$ , or a backwards recurrence, $R_{n,k}(x)=R_{n-1,k}(x)+R_{n,k+1}(x)$ , for $k\\ge 1$ . We also have $R_{n,n}(x)=(x-1)R_{n,0}(x)$ . This allows us to conclude b … I checked that the answer's conclusion has the same polarity as the accepted result and addresses the formal `main`. The accepted result is therefore a formalization of an existing answer and should be recorded as settled elsewhere. (This is the same pattern as…",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "PRabahy",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 114114
   }
  },
  "checked": {}
