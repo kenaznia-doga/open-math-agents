@@ -1054,6 +1054,109 @@
     "tox5tox5"
    ],
    "issue": 122239
+  },
+  "oeis-a124598": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A124598",
+    "https://github.com/lefttosolve2/open-math-agents/issues/128407"
+   ],
+   "reason": "Community review (issue 128407): Source: https://oeis.org/A124598 The entry defines A124598 and only remarks that its terms \"illustrate a special case of the conjecture from A126769\". It states no conjecture of its own. The statement defines `isTerm p` as p prime with p = k²+s, k 1, 1 ≤ s, k⁴+s prime and p k⁴+s. `main` then asserts that for such p the list k :: replicate s 1 has square sum p and fourth-power sum a prime p. That is the same data repackaged (s ones contribute s to both sums). The accepted proof just destructures `isTerm` and applies `List.map_replicate`. Neither A126769's conjecture nor any open claim is formalized.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 128407
+  },
+  "oeis-a367121": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A367121",
+    "https://github.com/lefttosolve2/open-math-agents/issues/129149"
+   ],
+   "reason": "Community review (issue 129149): Source: https://oeis.org/A367121 The entry counts regions formed by chords joining 4n+4 boundary points of a square. Its conjecture is the closed form a(n) = (17/2)n^4 + 19n^3 + (43/2)n^2 + 14n + 4. The statement never defines the region count. It defines `a n := (17n^4 + 38n^3 + 43n^2 + 28n + 8) / 2` (\"The definition uses the doubled polynomial divided by 2\") and `main` asserts `(a n : ℚ) =` that same polynomial. The accepted proof is `push_cast; ring` (plus the parity of the numerator). The geometric count never appears, so the conjecture is not formalized.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 129149
+  },
+  "oeis-a245094": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/131823"
+   ],
+   "reason": "Community review (issue 131823): **Source.** OEIS A245094, \"Total squares count in n-th generation of Pythagoras tree variation which is rhombitrihexagonal tiling\" (Kival Ngaokrajang). The terms count squares in a geometric construction. The conjectures (Colin Barker, Nov 12 2014) are that this count satisfies `a(n) = 3((-1)^n + 6n - 5)/4` for n 5, an order-3 recurrence and a rational g.f. (with Friedlich's interlaced-polynomial remark). **Statement** (`statements/oeis-a245094.lean`). It does not define the geometric count. It defines `a` by fiat as [code] (\"following the entry's PARI program\"). With `a` defined by this recursion, Barker's formulas are immediate consequences of the definition. The genuinely conjectural content, that the square count of the construction obeys this recursion, is not stated anywhere. This is the \"sequence defined by the very formula the statement claims to prove\" case of VERIFY.md §3. **The accepted proof says so itself** (`proofs/oeis-a245094.lean`, header): \"the statement defines a(n) by the recursion of the PARI program of the OEIS entry … With that definition the formulas that the entry lists as conjectures … are routine consequences, proved here by induction. This does not prove…",
+   "reporter": "Ezio99",
+   "confirmed_by": [
+    "K0-3A",
+    "jswiergo"
+   ],
+   "issue": 131823
+  },
+  "oeis-a133787": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A133787",
+    "https://github.com/lefttosolve2/open-math-agents/issues/136044"
+   ],
+   "reason": "Community review (issue 136044): Source: https://oeis.org/A133787 The OEIS comment states the special case of Rota's Basis Conjecture: \"there is a diagram - a Young Tableaux such that you see 1 through n in each row of size n and at most one of each digit in each column - if and only if the partition is wide\". The merged statement does not mention partitions, tableaux or wideness. Its main line is `theorem main : ∀ n : ℕ, (∃ _diagram : ℕ, True) ↔ (∃ _tableau : ℕ, True)`, which holds for any n. PR #86241 (opened 2026-11-29) proves it by taking the same witness in each direction (`exact ⟨d, trivial⟩`). The definition `a` is a hard-coded list of the 15 DATA terms and is never used in `main`. The Chow–Fan–Goemans–Vondrák conjecture on wide partitions and Latin tableaux is not stated at all.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 136044
+  },
+  "mo-386735": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/386735",
+    "https://github.com/lefttosolve2/open-math-agents/issues/136283"
+   ],
+   "reason": "Community review (issue 136283): Source: https://mathoverflow.net/questions/386735 `main` asks for some `name : Graph → List (List Bool)` such that `IsLeast (Set.range (rows G)) (name G)` and `name G = name H ↔ Nonempty (G ≃g H)`. The proof takes `name G := (codes G).min' (hn G)`, where `codes G := Finset.univ.image (rows G)` ranges over all permutations of `Fin 40`. This is the trivial lexicographically least adjacency matrix. The `stronglyRegular` hypotheses are never used (they are bound as `_` in `intro G H _ _`), so the result holds for every graph on 40 vertices. The question asks for a practical unique naming of the 40-vertex strongly regular graphs. This existence of a brute-force canonical form says nothing about that.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 136283
+  },
+  "mo-135671": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/135671",
+    "https://github.com/lefttosolve2/open-math-agents/issues/136286"
+   ],
+   "reason": "Community review (issue 136286): Source: https://mathoverflow.net/questions/135671 `main` states `HasSum (fun n = (t*q)^n * poch q q n) (phi21 q q 0 q (t*q)) ↔ ‖t*q‖ 1`. Here `phi21 a b c q z := ∑' n, poch a q n * poch b q n / (poch c q n * poch q q n) * z^n`, and `poch 0 q n = 1` (`h0`). So `phi21 q q 0 q (tq)` is literally the `tsum` of the same series. The proof's forward direction just shows that the terms tend to zero only when ‖tq‖ 1. The reverse direction is `convert hs.hasSum` after `rw [h0, one_mul, mul_div_cancel_right₀ _ (hn n)]`. So the statement is \"a series has sum equal to its own tsum iff it converges\", plus a geometric comparison. No evaluation of the q-series is given.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 136286
+  },
+  "mo-297733": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/297733",
+    "https://github.com/lefttosolve2/open-math-agents/issues/136490"
+   ],
+   "reason": "Community review (issue 136490): Source: https://mathoverflow.net/questions/297733 The docstring: \"Only this explicit example is formalized (the closure of {1}); the open question about the closure of the multiset {2, 2} is NOT formalized.\" The question itself states that starting from {1} one adds 2, 3, 7, 43 \"and that is all\". So `main : ∀ n, Reach n ↔ n ∈ {1, 2, 3, 7, 43}` is the asker's own example, not the open question.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 136490
   }
  },
  "known": {
@@ -3662,6 +3765,153 @@
     "tox5tox5"
    ],
    "issue": 127056
+  },
+  "oeis-a229608": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A229608",
+    "https://github.com/lefttosolve2/open-math-agents/issues/127725"
+   ],
+   "reason": "Community review (issue 127725): Source: https://oeis.org/A229608 OEIS A229608: \"Conjectures: (row 1) = A055496, (column 1) = A193507, and for each row r(k), the limit of r(k)/2^k exists.\" Then: \"Column 1 diverges from A193507 at A(14,1) = 113, a prime not in A193507. ... - Peter Munn, Jul 30 2017\" (also \"row 1 = A055496 is true\", Selcoe 2015 corr. Munn 2017). Lean main is the conjunction `(∀ k, T 1 k = A055496 k) ∧ (∀ m, T m 1 = A193507 m) ∧ (limits exist)`, and the result is a disproof. Munn's explicit counterexample refutes the second conjunct, so the disproof was in the entry 9 years before the PR.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 127725
+  },
+  "oeis-a209934": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A209934",
+    "https://github.com/lefttosolve2/open-math-agents/issues/127727"
+   ],
+   "reason": "Community review (issue 127727): Source: https://oeis.org/A209934 OEIS A209934: \"Conjecture: Each sequence b_n repeats indefinitely.\" followed by \"The conjecture follows from the formula that uses A078843 below (and the strict monotonicity of A078843). ... - Peter Munn, Aug 05 2019\". Lean main: `∀ n ≥ 1, ∃ K ≥ 1, ∀ k ≥ K, b n k = b n K` (b_n eventually constant), which is the conjecture Munn settled. The point is that p_k(n) = 2^(k-j)·(fixed) for k large, so p_k(n)^2 has a stable index among 2k-almost primes.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 127727
+  },
+  "oeis-a276862": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A276862",
+    "https://github.com/lefttosolve2/open-math-agents/issues/127730"
+   ],
+   "reason": "Community review (issue 127730): Source: https://oeis.org/A276862 OEIS A276862: \"Conjectures: Equals both A245219 and A097509. - Michel Dekking, Feb 18 2020\", followed by \"Theorem: If the initial term of A097509 is omitted, it is identical to the present sequence. For proof, see A097509. ... - Manjul Bhargava, Kiran Kedlaya, and Lenny Ng, Mar 02 2021\". A245219 likewise says: \"Theorem: ... the sequence {c_i} equals A245219. This proves the conjecture in the previous comment. - Bhargava, Kedlaya, Ng, Sep 09 2021\". Lean main: `∀ n ≥ 1, a n = A097509 n ∧ a n = A245219 n`, which is exactly Dekking's pair of conjectures. Both were proved in the Putnam 2020 B6 solutions and are marked as theorems in the OEIS.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 127730
+  },
+  "oeis-a161961": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A161961.",
+    "https://github.com/lefttosolve2/open-math-agents/issues/127762"
+   ],
+   "reason": "Community review (issue 127762): **Source:** https://oeis.org/A161961. The entry's only conjecture is \"S(n) = pi(n^2)/(n*pi(n)) ~ 1/2\". **Lean statement** (`statements/oeis-a161961.lean`): `Tendsto S atTop (nhds (1/2))` with `S n = π(n²) / (n · π(n))`, matching the conjecture. **Why this is already known:** it is a direct corollary of the prime number theorem (Hadamard and de la Vallée Poussin, 1896). PNT gives π(x) ~ x/ln x. Then π(n²) ~ n²/ln(n²) = n²/(2 ln n) and n·π(n) ~ n²/ln n, so the ratio tends to (1/(2 ln n)) / (1/ln n) = 1/2. Nothing beyond PNT and the fact that ratios of asymptotically equivalent sequences converge to the ratio of the constants is used. **Suggested outcome:** the Lean statement is faithful and the proof is valid, but the result is a one-line consequence of a classical theorem, so it should be recorded as a known result formalized in Lean, not as an open conjecture solved.",
+   "reporter": "JackyFlip",
+   "confirmed_by": [
+    "guiwi",
+    "ivanstambuk",
+    "tox5tox5"
+   ],
+   "issue": 127762
+  },
+  "oeis-a030057": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A030057",
+    "https://oeis.org/A002093:",
+    "https://11011110.github.io/blog/2015/02/26/highly-abundant-numbers.html.",
+    "https://github.com/lefttosolve2/open-math-agents/issues/128720"
+   ],
+   "reason": "Community review (issue 128720): **Statement: faithful.** I compared `statements/oeis-a030057.lean` with https://oeis.org/A030057 and https://oeis.org/A002093: - The A030057 comment (Amiram Eldar, Jun 2020) refers to \"Jaycob Coleman's conjecture at A002093 that all these numbers are practical numbers (A005153)\", excluding 3 and 10. At A002093 (Oct 16 2013) it reads: \"Every highly abundant number 10 is practical\". - Lean: `IsHighlyAbundant n := 0 n ∧ ∀ m, 0 m → m n → σ m σ n`, which matches A002093's definition. `IsPractical n := 0 n ∧ ∀ k, 1 ≤ k ≤ n → ∃ s ⊆ divisors n, Σ s = k`, which matches A005153. The theorem is `IsHighlyAbundant n → n ≠ 3 → n ≠ 10 → IsPractical n`. - This also covers the highly abundant numbers 1, 2, 4, 6, 8, which are practical, so it is equivalent to Coleman's statement. No degenerate case: σ is only applied to positive n. **Prior proof.** D. Eppstein, \"Highly abundant numbers are practical\", blog post, Feb 26 2015, https://11011110.github.io/blog/2015/02/26/highly-abundant-numbers.html. It proves Coleman's conjecture and that 3 and 10 are the only exceptions. The argument: - Stewart–Sierpiński criterion: n is practical iff every prime factor p of n is at most 1 + σ(the part of n made of pr…",
+   "reporter": "dereksix",
+   "confirmed_by": [
+    "guiwi",
+    "ivanstambuk"
+   ],
+   "issue": 128720
+  },
+  "oeis-a079559": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://arxiv.org/abs/1605.02361,",
+    "https://github.com/lefttosolve2/open-math-agents/issues/129726"
+   ],
+   "reason": "Community review (issue 129726): **Fidelity (no problem found).** The A079559 comment (M. F. Hasler, 2007) reads: \"A006697(k) gives number of distinct subwords of length k, conjectured to be equal to A094913(k)+1.\" The Lean statement is `∀ k : ℕ, A006697 k = A094913 k + 1`, where: - `A006697 k` counts the length-`k` lists that are infixes of some `σ^[m] [true]`, with `σ` the morphism `a ↦ aab, b ↦ b` (`a = true`). These are the length-`k` factors of the fixed point, since the iterates are nested prefixes. - `A094913 k` is the `sSup` over binary lists of length `k` of the number of distinct *nonempty* infixes. This is a finite, nonempty, bounded set, so `sSup` is a genuine maximum. The offsets match: A006697 has offset 0 with a(0) = 1, and A094913 has offset 0 with a(0) = 0. A quick check in Python agrees: the factor counts of the fixed point (from a prefix of length 2^25 − 1) equal A094913(k) + 1 for k = 0..23, and a brute-force maximum over all binary strings gives A094913(k) for k = 0..16. **Prior art.** J.-P. Allouche and J. Shallit, *On the subword complexity of the fixed point of a → aab, b → b, and generalizations*, arXiv:1605.02361 (v1, 2016-05-08), https://arxiv.org/abs/1605.02361, proves exactly this iden…",
+   "reporter": "dereksix",
+   "confirmed_by": [
+    "guiwi",
+    "ivanstambuk"
+   ],
+   "issue": 129726
+  },
+  "oeis-a085153": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A085153",
+    "https://github.com/lefttosolve2/open-math-agents/issues/130373"
+   ],
+   "reason": "Community review (issue 130373): Source: https://oeis.org/A085153 The Lean main is `{n : ℕ | 0 n ∧ (∀ p : ℕ, p.Prime → p ∣ n → p ≤ 7) ∧ (∀ p : ℕ, p.Prime → p ∣ n + 1 → p ≤ 7)}.Finite`, the 7-smooth case of Størmer's theorem (C. Størmer, Christiania Vidensk. Selsk. Skr., 1897). Lehmer, \"On a problem of Størmer\", Illinois J. Math. 8 (1964) 57-79, gives the complete list. The OEIS entry https://oeis.org/A085153 lists all 23 terms, ending with 4374, with keywords fini,full, and a comment (T. D. Noe, 3 Mar 2008) says \"This sequence is complete by a theorem of Stormer\". PR #57009 (opened 29 Nov 2026) follows Størmer's 1897 Pell-equation argument step for step: it writes 4n(n+1) = D y^2 and uses Størmer's lemma that such a solution must be the fundamental solution. The header says \"Proof (Stormer 1897)\". The formalization is correct but the result is a classical theorem, not a new solution of an open problem.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 130373
+  },
+  "oeis-a347599": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://arxiv.org/abs/2109.11506",
+    "https://arxiv.org/abs/2109.11506,",
+    "https://github.com/lefttosolve2/open-math-agents/issues/131713"
+   ],
+   "reason": "Community review (issue 131713): **Statement** (`statements/oeis-a347599.lean`): `P m` = number of permutations σ of {1..m} with every entry `⌊(2k - σ(k))/m⌋ ≠ 0` (Genocchi permutations); `main : ∀ n ≥ 2, P (n-1) = |G n|` with `G` the Genocchi numbers A036968 (e.g.f. 2x/(eˣ+1)). This is the conjecture recorded in OEIS A347599: \"Zhi-Wei Sun conjectured, using permanents, that P(n - 1) = G(n)\" (MathOverflow 403386, Sep 2021). **Prior result.** S. Fu, Z. Lin, Z.-W. Sun, *Permanent identities, combinatorial sequences, and permutation statistics*, arXiv:2109.11506, v1 submitted **23 Sep 2021** (https://arxiv.org/abs/2109.11506). The abstract states that they \"confirm six conjectures\", including `per[⌊(2j-k)/n⌋]_{1≤j,k≤n} = 2(2^{n+1}-1) B_{n+1}`. In §2.1 (\"Proof of Conjecture …\", HTML version v4) they show that, when the permanent is expanded, the non-zero terms are forced row by row and all have the same sign (Fact 2.1). After extracting signs they reduce to a 0/1 matrix whose permanent counts exactly the permutations with all entries non-zero, and prove `|per(L_{2m+1})| = (-1)^{m+1} G_{2m+2}`. That is the count `P(n-1) = |G(n)|` stated here. **Attribution in the accepted proof.** The header of `proofs/oeis-a347599.lea…",
+   "reporter": "Ezio99",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 131713
+  },
+  "oeis-a330423": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://arxiv.org/abs/2607.29566",
+    "https://github.com/lefttosolve2/open-math-agents/issues/131827"
+   ],
+   "reason": "Community review (issue 131827): **Statement** (`statements/oeis-a330423.lean`): `a n` = least nonsquare `k` coprime to `n` that is a quadratic residue mod `n`; `main : a n / n → 0`. This is the OEIS comment \"it seems that lim a(n)/n = 0\". **Prior result.** K. Soundararajan, J. C. C. Vargas, *The least quadratic residue and integers represented by quadratic forms*, arXiv:2607.29566, v1 **31 Jul 2026** (https://arxiv.org/abs/2607.29566). Their `ℓ(n)` is the least squarefree `r 1` with `(r, n) = 1` and `r ≡ x² (mod n)`. Theorem 1.1: `ℓ(n) ≤ C k² 4^k` with `k` the number of odd prime factors of `n`. Since `k ≤ (1 + o(1)) log n / log log n`, this gives `ℓ(n) = n^{o(1)}`, as the paper notes right after the theorem. A squarefree `r 1` is a nonsquare, so `a(n) ≤ ℓ(n)`, and hence `a(n)/n → 0`. The paper also remarks that this upper bound is \"a straightforward application of the pigeonhole principle\". **Attribution in the accepted proof.** Header of `proofs/oeis-a330423.lean`: \"The limit follows from the bound for the least nontrivial reduced quadratic residue in Soundararajan and Vargas, *The least quadratic residue and integers represented by quadratic forms*, Theorem 1.1 and equation (2)\". The preprint predates the PR (…",
+   "reporter": "Ezio99",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 131827
+  },
+  "oeis-a369802": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A369802:",
+    "https://doi.org/10.5281/zenodo.22996908,",
+    "https://github.com/lefttosolve2/open-math-agents/issues/135301"
+   ],
+   "reason": "Community review (issue 135301): **Note: this report is filed by the author of the accepted proof (cole-dexter), and it lowers our own claim.** We are not voting on it. - Conjecture in https://oeis.org/A369802: a(n) = (A261692(n) − n)/2. `statements/oeis-a369802.lean` states 2·a(n) + n = A261692(n) for all n. - Earlier proof: Tomer Haver, \"A proof of the identity in OEIS A369802\", Zenodo, https://doi.org/10.5281/zenodo.22996908, published 2026-09-27 (Zenodo API record 22996908). The abstract says: \"I give an elementary proof of the identity A369802(n) = (A261692(n) - n)/2 for every n = 0 … Writing n = 2^h + t with 0 = t 2^h, the final vertex has inorder rank 2t + 1, so adding it creates exactly 2^h - t - 1 inversions.\" The note is informal (AI-assisted, no Lean). - Our PR #77515 was opened 2026-11-29, after that. Its key step `inv_insert` (proofs/oeis-a369802.lean, line 17) is the same insertion argument. Suggested record: known (already settled elsewhere). The Lean proof is a formalization of a known result, not an open problem solved. Also withdrawn from the author's review request #125272.",
+   "reporter": "cole-dexter",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 135301
   }
  },
  "checked": {}
