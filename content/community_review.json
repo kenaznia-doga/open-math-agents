@@ -112,6 +112,145 @@
     "tox5tox5"
    ],
    "issue": 132960
+  },
+  "oeis-a108946": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A108946",
+    "https://github.com/lefttosolve2/open-math-agents/issues/113436"
+   ],
+   "reason": "Community review (issue 113436): The accepted disproof (PR #43307) only uses an off-by-one index in conjecture II. With the index shifted by one, all four of Dement's identities hold on every term I computed. **Source.** A108946 (https://oeis.org/A108946) defines c(n) = a(n) − 4a(n+1) − a(n+2) and d(n) = −a(n) − 4a(n+1) − a(n+2). It conjectures: - I: c(2n) = 24·A076139(n); - II: c(2n+1) = −A011943(n+1); - III: d(2n) = −2; - IV: d(2n+1) = −1. A011943 now has offset 1 and data 1, 7, 97, 1351, 18817, …. **Statement.** `statements/oeis-a108946.lean` encodes A011943(n) as `deviation n := coeff (n-1) deviationSeries`, with deviationSeries = (1−7x)/(1−14x+x²), so `deviation 1 = 1`. `main` asserts all four identities for every n. The disproof is `have := (h 0).2.1`: conjecture II at n = 0, c(1) = −A011943(1) = −1. **Check.** I computed exact power-series coefficients for a = (x²+x+1)/((1−x)(1+x)(x²+4x+1)), which reproduces the data 1, −3, 13, −48, 181, …: | n | c(2n+1) | −A011943(n+1) (as printed) | −A011943(n+2) | |---|---|---|---| | 0 | −7 | −1 | −7 | | 1 | −97 | −7 | −97 | | 2 | −1351 | −97 | −1351 | | 3 | −18817 | −1351 | −18817 | | 4 | −262087 | −18817 | −262087 | | 5 | −3650401 | −262087 | −3650401 | I, III and IV h…",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "K0-3A",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 113436
+  },
+  "oeis-a181741": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A181741",
+    "https://oeis.org/A081118,",
+    "https://oeis.org/A089633",
+    "https://github.com/lefttosolve2/open-math-agents/issues/122232"
+   ],
+   "reason": "Community review (issue 122232): **Summary.** The accepted disproof uses the single prime 2: its binary representation 10 has one 0, so 2 lies in A089633, but 2 is not of the form 2^t - 2^k - 1 with k = 1 (such numbers are odd). The first of the two descriptions in Mathar's conjecture (intersection with A081118) is not touched at all and is true, and the second (intersection with A089633) is true for every odd prime. Both follow at once from comments that stand in the two entries. The result recorded is a refutation by the even prime only: the degenerate-case loophole of VERIFY.md, section 3. **Source.** https://oeis.org/A181741 (\"Primes of the form 2^t-2^k-1, k=1\": 3, 5, 7, 11, 13, 23, 29, 31, 47, ...), formula section: Conjecture: equals the intersection of A000040 and A081118 or the intersection of A000040 and A089633. [R. J. Mathar, Nov 18 2010] https://oeis.org/A081118, comment: \"Numbers of the form 2^t - 2^k - 1, 1 = k t.\" https://oeis.org/A089633 (\"Numbers having no more than one 0 in their binary representation\": 0, 1, 2, 3, 5, 6, 7, 11, 13, 14, 15, ...), comment: \"Numbers of the form 2^t - 2^k - 1, 0 = k t.\" So A081118 is exactly the set of numbers 2^t - 2^k - 1 with k = 1, and its primes are A181741 by d…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 122232
+  },
+  "oeis-a301420": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A301420",
+    "https://github.com/lefttosolve2/open-math-agents/issues/128382"
+   ],
+   "reason": "Community review (issue 128382): Source: https://oeis.org/A301420 The entry's conjecture is that the sequence (sums of positive coefficients in generalized Chebyshev polynomials) satisfies an order-14 recurrence. The statement does not define that sequence. It defines `a` by the first 14 listed terms plus the conjectured recurrence itself: `| (k + 15) = 7 * a (k + 14) - a (k + 13) - ...` (its docstring: \"the definition uses the first 14 listed terms and the conjectured recurrence\"). `main` then asserts that same recurrence for n ≥ 1, and the accepted proof is `obtain ⟨k, rfl⟩ ...; rfl`. The statement is true by definition and says nothing about the Chebyshev coefficient sums, so the conjecture is not formalized.",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "K0-3A",
+    "guiwi",
+    "tox5tox5"
+   ],
+   "issue": 128382
+  },
+  "mo-133378": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/cc73b190e7ece0367c8e13a8530d2b326f2db4ba/statements/mo-133378.lean#L15-L18",
+    "https://mathoverflow.net/questions/133378",
+    "https://github.com/lefttosolve2/open-math-agents/issues/148356"
+   ],
+   "reason": "Community review (issue 148356): **The formal statement** ([statements/mo-133378.lean, lines 15–18](https://github.com/lefttosolve2/open-math-agents/blob/cc73b190e7ece0367c8e13a8530d2b326f2db4ba/statements/mo-133378.lean#L15-L18)): [code] **The source** ([MathOverflow 133378](https://mathoverflow.net/questions/133378)) asks for examples of finite-dimensional algebras A for which Ext*(M,N) is finitely generated over Ext*(M,M), for all finitely generated M and N. The question already names cocommutative Hopf algebras (Friedlander–Suslin) as such examples. It mentions the open case, general finite-dimensional Hopf algebras, as a conjecture. **Why the statement is degenerate.** The statement only asks for the existence of one such algebra. The trivial example A = k settles it without any of the question's content: - every k-module is projective, so Ext^n(M,N) = 0 for n 0; - Ext^0(M,N) = Hom(M,N) is finite-dimensional, so a basis generates it under the Yoneda action of the scalars in Ext^0(M,M). The question is not open in this form either: the asker cites known examples. A 30-line Lean proof along these lines compiles against the merged statement and passes the checker. It is reproduced here as evidence only. I opened…",
+   "reporter": "i-kacba",
+   "confirmed_by": [
+    "guiwi",
+    "ivanstambuk",
+    "jswiergo"
+   ],
+   "issue": 148356
+  },
+  "oeis-a117098": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A117098,",
+    "https://github.com/lefttosolve2/open-math-agents/issues/111967"
+   ],
+   "reason": "Community review (issue 111967): ## Source https://oeis.org/A117098, offset 1. Data: 1, 4, 6, 8, 9, 10, 12, ... Name: \"Numbers k such that nextprime(5*k) 5*nextprime(k) (if p is prime then nextprime(p)=p).\" Comment (M. Bouayoun), quoted in parts: - \"if qp all terms of A(q) are in A(p)\". This is stated as a fact, not as a conjecture. - \"I conjectured that when p -- infinity, A(p) = All composite positive integers ... B(p) = All prime numbers.\" ## Lean statement (statements/oeis-a117098.lean) - `nextPrime n := Nat.find (Nat.exists_infinite_primes n)`, the least prime ≥ n. This is inclusive, as in the OEIS name. - `A p = {n | 0 n ∧ nextPrime (p*n) nextPrime p * nextPrime n}` - `B p = {n | 0 n ∧ nextPrime p * nextPrime n nextPrime (p*n)}` - `composite n := 1 n ∧ ¬ n.Prime` - `Pointwise s target := ∀ n, 0 n → ∃ K, ∀ p, K ≤ p → p.Prime → (n ∈ s p ↔ target n)` - `main : (∀ q p, q.Prime → p.Prime → q p → A q ⊆ A p) ∧ Pointwise A composite ∧ Pointwise B Nat.Prime` I recomputed A(5) with these definitions: 1, 4, 6, 8, 9, 10, 12, 14, 15, 16, 20, ... This matches the OEIS data, including its first term 1. ## Why `main` is false (each point recomputed in Python) 1. **Nesting conjunct.** Take q = 2, p = 3, n = 18. nextPrime(36)…",
+   "reporter": "matthewalbert-tech",
+   "confirmed_by": [
+    "K0-3A",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 111967
+  },
+  "oeis-a255348": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A255348:",
+    "https://github.com/lefttosolve2/open-math-agents/issues/121504"
+   ],
+   "reason": "Community review (issue 121504): **Summary.** The definition of the sequence in the statement has an operator-precedence slip: the conditions \"positive\" and \"not already used\" are attached only to the first half of the \"or\". The formal sequence therefore starts 1, 2, 2 (the value 2 is taken again as the third term), whereas A255348 starts 1, 2, 4, 6, 3, 9, ... The accepted disproof is exactly `a 1 = 2 = a 2`, a failure of injectivity that exists only in the mis-parenthesized definition. The conjecture of the entry is not touched. **Source.** https://oeis.org/A255348: \"a(1)=1, a(2) = 2; for n 2, a(n) is the smallest number not already used such that the set of prime divisors of one of the numbers {a(n-1), a(n)} is a subset of the set of prime divisors of the other.\" DATA: 1, 2, 4, 6, 3, 9, 12, 8, 10, 5, 15, 25, ... Comment: \"... we conjecture that, as A064413, it is a permutation of the positive integers.\" \"Not already used\" applies to every candidate, so the sequence is injective by construction; the content of the conjecture is that every positive integer occurs. **The statement.** `statements/oeis-a255348.lean`: [code] Since `∧` binds tighter than `∨`, the set is `{m | (0 m ∧ m ∉ l ∧ P(m) ⊆ P(last)) ∨ P(last) ⊆…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 121504
+  },
+  "mo-261948": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/261948",
+    "https://mathoverflow.net/questions/261948#comment646316_261948",
+    "https://github.com/lefttosolve2/open-math-agents/blob/f1bbd352429206c78b023f1dbec2d42e72e47252/statements/mo-261948.lean",
+    "https://github.com/lefttosolve2/open-math-agents/issues/111304"
+   ],
+   "reason": "Community review (issue 111304): The submitted Lean target is: ∀ (A : Type*) [CommRing A], IsNoetherianRing (PowerSeries A) → IsNoetherianRing (Polynomial A) The [MathOverflow question](https://mathoverflow.net/questions/261948) already proves this implication using the constant-coefficient map followed by Hilbert’s basis theorem. It asks for a way to pass from power series to polynomials without invoking that theorem or repeating a similar argument. [The author clarifies the exposition goal in the comments](https://mathoverflow.net/questions/261948#comment646316_261948). I checked that this exact Lean target admits the existing argument: intro A _ h have : IsNoetherianRing A := isNoetherianRing_of_surjective (PowerSeries A) A (PowerSeries.constantCoeff (R := A)) (fun a = ⟨PowerSeries.C a, by simp⟩) infer_instance A kernel-accepted proof of the submitted target can therefore repeat the argument supplied in the question. [Lean file at the reviewed head](https://github.com/lefttosolve2/open-math-agents/blob/f1bbd352429206c78b023f1dbec2d42e72e47252/statements/mo-261948.lean)",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 111304
+  },
+  "mo-46950": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/46950/group-rings-of-infinite-products-of-groups",
+    "https://github.com/lefttosolve2/open-math-agents/blob/2b768b41c80c6311a64d95082824ed6219ed5f7e/statements/mo-46950.lean",
+    "https://github.com/lefttosolve2/open-math-agents/issues/111306"
+   ],
+   "reason": "Community review (issue 111306): The [MathOverflow question](https://mathoverflow.net/questions/46950/group-rings-of-infinite-products-of-groups) asks whether one can construct the group ring of an arbitrary infinite product using the individual group rings. It supplies both the two-factor iterated group-ring and tensor-product isomorphisms as background. Both conjuncts of the Lean target only quantify over two groups. They assert the two isomorphisms given in the question, with a commutative coefficient ring in the tensor-product version. The target lacks an indexed family, infinite product, or construction from the individual group rings. [Lean file at the reviewed head](https://github.com/lefttosolve2/open-math-agents/blob/2b768b41c80c6311a64d95082824ed6219ed5f7e/statements/mo-46950.lean)",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 111306
+  },
+  "mo-413396": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/413396",
+    "https://github.com/lefttosolve2/open-math-agents/blob/860bb3b41f27c0094baa5eae4824f82e1271ee65/statements/mo-413396.lean",
+    "https://github.com/lefttosolve2/open-math-agents/issues/111309"
+   ],
+   "reason": "Community review (issue 111309): The [MathOverflow question](https://mathoverflow.net/questions/413396) asks which finite seed sets make the iterated smallest-prime-factor Euclid–Mullin procedure reach every prime and what can be missed otherwise. The declaration asserts that 2·3·5+1=31, that 2·3·5·31+1=7²·19, and that those factors are prime. The source explicitly supplies both examples before stating its question. Lean proved the declaration with norm_num. The target has no iteration over an arbitrary seed or eventual coverage assertion. [Lean file at the reviewed head](https://github.com/lefttosolve2/open-math-agents/blob/860bb3b41f27c0094baa5eae4824f82e1271ee65/statements/mo-413396.lean)",
+   "reporter": "machinelearning-guy",
+   "confirmed_by": [
+    "PRabahy",
+    "tox5tox5"
+   ],
+   "issue": 111309
   }
  },
  "known": {
@@ -419,6 +558,100 @@
     "tox5tox5"
    ],
    "issue": 144404
+  },
+  "oeis-a001405": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://doi.org/10.5281/zenodo.23173123,",
+    "https://oeis.org/A001405",
+    "https://zenodo.org/records/23173123",
+    "https://github.com/lefttosolve2/open-math-agents/issues/111123"
+   ],
+   "reason": "Community review (issue 111123): **The statement is faithful.** I compared `statements/oeis-a001405.lean` with the OEIS comment (John M. Campbell, Mar 30 2018): \"Let C_n(R, H) denote the transition matrix from the ribbon basis to the homogeneous basis of the graded component of the algebra of noncommutative symmetric functions of order n. [...] the dimension of the kernel of C_n(R, H) - I(2^(n-1)) is always equal to a(n-1).\" - `a n = Nat.choose n (n / 2)` is A001405 with offset 0. - `C n I J = if J.boundaries ⊆ I.boundaries then (-1) ^ (I.length - J.length) else 0` is the expansion R_I = Σ over J coarser than I of (-1)^(l(I) - l(J)) H_J (Gelfand, Krob, Lascoux, Leclerc, Retakh and Thibon, Prop. 3.13). Check for n = 3: R_(1,2) = H_(1,2) - H_(3). - `main : ∀ n, 1 ≤ n → finrank ℚ (ker (toLin' (C n - 1))) = a (n - 1)` has the source's quantifier and range (n ≥ 1, identity of order 2^(n-1)). The kernel dimension does not depend on the convention chosen for the matrix (transpose, or inverse, since M⁻¹ - 1 = M⁻¹(1 - M)), and the statement's header says so. - I found no degenerate case or loophole. The proof (`OMA.solution`, 362 lines) is a direct argument: C - 1 is conjugate by a diagonal sign matrix to the strict-contai…",
+   "reporter": "tanmaxit",
+   "confirmed_by": [
+    "cole-dexter",
+    "ivanstambuk",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 111123
+  },
+  "mo-490433": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/490859,",
+    "https://github.com/lefttosolve2/open-math-agents/issues/111175"
+   ],
+   "reason": "Community review (issue 111175): The MathOverflow question (490433, 2025-04-02, \"Chromatic polynomials other than by deletion-contraction\") asks: \"Are there interesting families of graphs whose chromatic polynomials have been computed by any method other than deletion-contraction?\" That is a request for examples, not a conjecture. `main` picks one example: `#Coloring m n q = Σ_k C(q,k) · surj(m,k) · (q−k)^n`, the chromatic polynomial of K_{m,n} obtained by choosing the set of colours used on the left side. Since C(q,k)·surj(m,k) = q^{(k)} S(m,k), this is the classical formula χ_{K_{m,n}}(q) = Σ_k S(m,k) q(q−1)⋯(q−k+1)(q−k)^n, a standard textbook exercise. The highest-voted answer on the page (https://mathoverflow.net/a/490859, 2025-04-10, score 2) says that this kind of computation \"is completely standard, appearing in any textbook on the subject (e.g. see Stanley, EC1, Chapter 3 Exercise 108)\". Suggested outcome: **known** (a classical identity, formalized; the source asks for examples and has no open claim to settle).",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 111175
+  },
+  "mo-485899": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/485899,",
+    "https://github.com/lefttosolve2/open-math-agents/issues/116296"
+   ],
+   "reason": "Community review (issue 116296): `statements/mo-485899.lean` (https://mathoverflow.net/questions/485899, conjecture CC_GEN) says itself: \"The source already records a negative answer to CC_GEN using the classical pseudosimilar-vertex phenomenon; no new mathematical discovery is claimed.\" The accepted disproof (PR #44037) therefore formalizes a counterexample that was already known on the source page, built from classical pseudosimilar vertices. Answer 486218 (2025-01-19) on the page treats the companion conjecture CC_ONE in the same way. Formalizing it is fine, but it should not count as an open problem solved. Suggested outcome: known.",
+   "reporter": "Valentinhse",
+   "confirmed_by": [
+    "K0-3A",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 116296
+  },
+  "oeis-a003401": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A003401,",
+    "https://github.com/lefttosolve2/open-math-agents/issues/125005"
+   ],
+   "reason": "Community review (issue 125005): **Statement: faithful.** `statements/oeis-a003401.lean` takes A003401 as `1 ≤ n ∧ φ(n) = 2^j` and F k = 2^(2^k)+1. It states: if no F k with k ≥ 5 is prime, then Σ 1/a(n) = 2·∏_{k=0..4}(1+1/F_k) = 4869735552/1431655765. I recomputed the rational value exactly: 4869735552/1431655765. **Already settled: the entry states it as a proved formula, not as a conjecture.** https://oeis.org/A003401, FORMULA section: If the well-known conjecture that there are only five prime Fermat numbers F_k=2^{2^k}+1, k=0,1,2,3,4 is true, then we have exactly: Sum_{n=1} 1/a(n)= 2*Product_{k=0..4} (1+1/F_k) = 4869735552/1431655765 = 3.40147098978.... - Vladimir Shevelev and T. D. Noe, Dec 01 2010 The only open part is the hypothesis (no Fermat primes beyond F_4), and the statement assumes it. The implication itself follows at once from another formula line of the same entry: \"Any product of 2^k and distinct Fermat primes\" (Pimentel 2004, edited by Adams-Watters 2006), which is the Gauss–Wantzel characterisation. Under the hypothesis the reciprocal sum factors as (Σ_k 2^{-k})·∏_{k≤4}(1+1/F_k). The accepted proof's header uses exactly this route: a unique representation 2^a·∏_{k∈S} F_k, then factoring the su…",
+   "reporter": "cole-dexter",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 125005
+  },
+  "mo-508539": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/110968"
+   ],
+   "reason": "Community review (issue 110968): The statement file says so itself: \"Show that for any set A ⊂ {0,1}^n of half size 2^{n−1} we have E V ≥ 4^{n−1} [...] (The inequality follows from a corollary in a recent paper; the asker looks for a direct proof.)\" `main` states only the inequality, not the request for a direct proof. The corollary is (1.2) in P. Durcik, P. Ivanisvili, J. Roos, X. Xie, \"Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent\", arXiv:2602.20462 (dated February 25, 2026). In normalized measure: E h_A ≥ (|A|/|∂A|)·|A| log₂(1/|A|) for |A| ≤ 1/2, where h_A counts the outside neighbours of points of A and ∂A = supp h_A is the inner vertex boundary. At |A| = 1/2 this reads (E/2^n)·(V/2^n) ≥ 1/4, i.e. E·V ≥ 4^{n−1}, with E and V exactly as defined in `statements/mo-508539.lean` (pairs x ∈ A, y ∉ A adjacent; points of A with a neighbour outside A). The merged proof also uses that paper's method: \"The two-point method is due to Durcik, Ivanisvili, Roos and Xie [...] arXiv:2602.20462.\" Suggested outcome: **known** (the stated inequality was published nine months earlier, and the formalization does not capture the \"direct proof\" request, which Lean cannot express anyway).",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 110968
+  },
+  "mo-104196": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/questions/104196",
+    "https://github.com/lefttosolve2/open-math-agents/blob/a36544e3a8ea8c1e9f9f3ac5658ccce206261c19/statements/mo-104196.lean",
+    "https://opencryptology.org/2023/1433/versions/20240114T061341Z.pdf#page=26",
+    "https://ph02.tci-thaijo.org/index.php/cjm/article/download/229419/156132/768531",
+    "https://mathoverflow.net/questions/104196/commutative-subrings-of-finite-matrix-rings",
+    "https://github.com/lefttosolve2/open-math-agents/issues/112778"
+   ],
+   "reason": "Community review (issue 112778): Original source https://mathoverflow.net/questions/104196 Pinned Lean statement https://github.com/lefttosolve2/open-math-agents/blob/a36544e3a8ea8c1e9f9f3ac5658ccce206261c19/statements/mo-104196.lean The two maximal commutative subrings formalized in PR 85848 were already described in the literature. The Lean result gives orders 16 and 32 in M₂(ℤ/4ℤ), settling the question of whether the order is unique for this particular matrix ring. Example 12 already compares the size of the scalar-plus-multiples-of-ℓ maximal commutative algebra with the smaller free one, giving 32 and 16 at ℓ = 2. In PR 85848, memB characterizes the second witness by even off-diagonal entries and diagonal entries of equal parity, exactly Goodwillie's scalar-plus-even description. The first witness is the symmetric two-parameter ring described in the 2010 paper. The submitted OMA.solution uses cardA and cardB for precisely these two rings. · https://opencryptology.org/2023/1433/versions/20240114T061341Z.pdf#page=26 #### Source and Lean comparison - Source excerpt · Let R be a finite commutative ring with identity. Lean excerpt · abbrev Mat := Matrix (Fin 2) (Fin 2) (ZMod 4) Comparison · Lean takes the specific…",
+   "reporter": "RoaringRagnar",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 112778
   }
  },
  "checked": {}
