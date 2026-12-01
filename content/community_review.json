@@ -1303,6 +1303,104 @@
     "jswiergo"
    ],
    "issue": 143933
+  },
+  "oeis-a393685": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/149302"
+   ],
+   "reason": "Community review (issue 149302): **Summary.** The second conjunct of the statement is mis-parenthesised: in Lean `→` binds tighter than `↔`, so it reads \"(0 n implies that n is a record) if and only if n = (3^e - 1)/2 for some e 0\", for every natural number n. For n = 0 the left side is vacuously true and the right side is false, so the statement is false whatever the machine does. No proof has been merged yet; I report it so that the statement can be corrected before a disproof of this kind is recorded. **The statement.** `statements/oeis-a393685.lean`: theorem main : ∃ runtime : ℕ → ℕ, (∀ n : ℕ, 0 n → IsLeast {ticks | HaltedAfter n ticks} (runtime n)) ∧ ∀ n : ℕ, 0 n → (∀ m : ℕ, 0 m → m n → runtime m runtime n) ↔ ∃ e : ℕ, 0 e ∧ n = (3 ^ e - 1) / 2 The last part parses as `∀ n, (0 n → ∀ m, …) ↔ ∃ e, 0 e ∧ n = (3 ^ e - 1) / 2`. At n = 0 the left side holds because `0 0` is false, and the right side fails because (3^e - 1)/2 = 1 for e = 1. So `main` is refutable without looking at the Turing machine at all. **What is meant.** For n 0: n is a record index of the runtime iff n = (3^e - 1)/2 with e 0, i.e. `∀ n, 0 n → ((∀ m, 0 m → m n → runtime m runtime n) ↔ ∃ e, 0 e ∧ n = (3 ^ e - 1) / 2)`. The statement as written d…",
+   "reporter": "chalu72",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo"
+   ],
+   "issue": 149302
+  },
+  "oeis-a357574": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A357574",
+    "https://github.com/lefttosolve2/open-math-agents/issues/151833"
+   ],
+   "reason": "Community review (issue 151833): **The source.** [A357574](https://oeis.org/A357574) has the comment \"Conjecture: a(n+1) - a(n) = k, if n is even then A129868(k-1) n A129868(k), if n is odd then A020515(k) = n A020515(k+1).\" It has two halves, one for even n and one for odd n. **The formal statement keeps only the even half.** `statements/oeis-a357574.lean` states `main : ∀ n k, 1 ≤ n → Even n → 1 ≤ k → A129868 (k-1) n → n A129868 k → a (n+1) - a n = k`. It justifies dropping the odd half like this: \"read with the offsets of A020515 as printed, [it] already fails at n = 1 ... and we do not state a corrected version.\" The rules ask for \"no special case\", so this states half of the conjecture. **The odd half is an off-by-one typo, and the intended reading is clear.** I tested both readings against the OEIS data (a(1..63)). A020515 has offset 0 and a(j) = 4^j - 2^j + 1. A129868 has offset 0 and a(j) = 2^(2j+1) - 2^j - 1. - Even n, as stated: matches every even n ≤ 62. - Odd n, literal `A020515(k) = n A020515(k+1)`: fails at every odd n, not only at n = 1. Examples: n = 1 gives k = 0 but the difference is 1; n = 3, 5, 7, 9 give k = 1 but the difference is 2. - Odd n, shifted by one, `A020515(k-1) = n A020515(k)`: matc…",
+   "reporter": "guiwi",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 151833
+  },
+  "oeis-a308016": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A308016",
+    "https://github.com/lefttosolve2/open-math-agents/issues/152050"
+   ],
+   "reason": "Community review (issue 152050): **Source.** [A308016](https://oeis.org/A308016): \"The terms of A308007 appear to lie on two lines; set a(n) = 0 if A308007(n) is on the lower line (defined by A308009(n) = n), a(n) = 1 if it is on the upper line\". The comment adds: \"It is only a (strong) conjecture that the terms of A308007 lie on two lines.\" **The statement is degenerate.** `statements/oeis-a308016.lean` does not define the sequence from A308007 or A308009. It hard-codes `a n := if n ≤ 7 then 1 else if n % 3 = 2 then 0 else 1`, and then states `main : ∀ n ≤ 7, a n = 1`. That is true by unfolding the definition. The merged proof is `intros; decide +revert +kernel`. The conjecture, that the terms of A308007 lie on two lines, is not stated at all. **The hard-coded `a` is also wrong.** Compared with the 95 terms in the OEIS data, it differs at 33 indices, starting at n = 9, 12, 15, 18, 21, 24 (OEIS 0, definition 1). The real pattern is 1,0,0 repeating with irregular shifts (for example 0,0,0,0 at n = 38..41), not \"0 iff n ≡ 2 mod 3\". **Consequence:** the accepted proof says nothing about A308007 or A308016, and the problem should not be marked solved. A faithful statement needs A308007 and A308009 (or their defining r…",
+   "reporter": "guiwi",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 152050
+  },
+  "oeis-a294643": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A294643",
+    "https://github.com/lefttosolve2/open-math-agents/issues/152056"
+   ],
+   "reason": "Community review (issue 152056): **Source.** [A294643](https://oeis.org/A294643), comment: \"The famous '3x+1 problem' or Collatz conjecture … states that for f = A006370, the trajectory (f^k(x); k = 0) always ends in the cycle 1 - 4 - 2 - 1, for any integer starting value x = 0.\" **The statement takes the typo \"x = 0\" literally.** `main : ∀ x : ℕ, 0 ≤ x → ∃ k, f^[k] x = 1` with `f x = if x % 2 = 0 then x/2 else 3x+1`. Since f 0 = 0, this is false at x = 0. The statement file itself says so: \"as written this fails at x = 0 … The intended range x = 1 is the Collatz conjecture and stays open.\" **The accepted result is a disproof by x = 0 only.** #97307 is recorded as `polarity: disproof`. The proof shows f^[k] 0 = 0 for all k (an induction ending in `decide`) and concludes `¬ main`. No information about the Collatz conjecture is involved. The entry's own data gives a(0) = 1 (the orbit of 0 is {0}), so the OEIS authors clearly treat 0 as a fixed point outside the conjecture's scope, and \"x = 0\" is a slip for x = 1. **Consequence:** listing A294643 as refuted or solved suggests the Collatz conjecture was disproved. The result should be classed as misstated (loophole at x = 0), and the statement corrected to x ≥ 1 (the…",
+   "reporter": "guiwi",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 152056
+  },
+  "oeis-a143226": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A143226",
+    "https://github.com/lefttosolve2/open-math-agents/issues/155213"
+   ],
+   "reason": "Community review (issue 155213): **1. The merged Lean statement is Legendre's conjecture, not A143226's conjecture.** `statements/oeis-a143226.lean` has: [code] **2. A143226's own conjecture is that this sequence is finite.** The entry (https://oeis.org/A143226) is *\"Numbers n such that there are more primes between n and 2n than between n^2 and (n+1)^2\"*, data `42, 55, 56, 58, 69, 77, 80, 119, ...`. Its comments say: \"It appears that this sequence is finite; searching up to 10^5, the last n appears to be 48717. — T. D. Noe, Aug 01 2008\" \"No other n = 10^6. The plot of A143223 shows that it is quite likely that there are no additional terms. — T. D. Noe, Aug 04 2008\" So the entry's conjecture is a **finiteness claim about a specific set**, not Legendre's conjecture. **3. The docstring misattributes a conditional implication as \"the conjecture\".** The module docstring says: \"Formalizes the conjecture recorded in OEIS A143226 (Jonathan Sondow, Jul 31 2008), Legendre conjecture quoted in the first comment\" But Sondow's comment is a **derived implication**, not a conjecture about this sequence: \"If the sequence is finite, then, by Bertrand's postulate, Legendre's conjecture is true for sufficiently large n. — Jonathan…",
+   "reporter": "yizhizhangxiu",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo"
+   ],
+   "issue": 155213
+  },
+  "mo-475748": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/156854"
+   ],
+   "reason": "Community review (issue 156854): The two sides of the bound have different degrees of homogeneity in the covariance scale, so the first conjunct of `main` is false by rescaling alone: [code] With `samples v z i j = √(v j) * z (i,j)`, replacing `v` by `t • v` multiplies `weightedGram (samples v z) = ∑ᵢ ‖aᵢ‖² aᵢaᵢᵀ` by `t²`, but the right-hand side `C * (n+1) * v 0` only by `t`. For any fixed `C, p 0`, `n`, `k`, the event `{‖weightedGram‖ ≤ C (n+1) v 0}` therefore has probability tending to `0` as `t → ∞`, so `∀ n k, boundAt n k C p` fails. A disproof along these lines would say nothing about the question, which is about the order of growth in `n`, not about the scale of `Σ`. Suggested fix: make the bound scale-invariant, e.g. normalise `v 0 = 1` (the largest eigenvalue), or compare with a degree-2 quantity on the right (such as `C * (n+1) * (v 0) * (∑ j, v j)` or `C * (n+1) * (v 0)^2`, whichever matches the source's intended statement).",
+   "reporter": "jonradoff",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo"
+   ],
+   "issue": 156854
+  },
+  "oeis-a029766": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/7e228d4c8598e0047de9953845de10a9845ebc8f/statements/oeis-a029766.lean#L5-L22",
+    "https://oeis.org/A029766",
+    "https://dmtcs.episciences.org/articles/2824/download#page=9",
+    "https://github.com/lefttosolve2/open-math-agents/issues/157239"
+   ],
+   "reason": "Community review (issue 157239): The merged `UnaryBinary` declaration uses a labelled simple graph, a chosen root, and an undirected degree bound. It has no order on the children and permits the root to have three children. On three vertices, a tree has two of the three possible edges, giving three possible graphs and nine root choices in total. The formal right-hand side is `3! * A040039(2) = 12`. This is the mismatch exploited by the two open disproofs. [Merged definition and theorem](https://github.com/lefttosolve2/open-math-agents/blob/7e228d4c8598e0047de9953845de10a9845ebc8f/statements/oeis-a029766.lean#L5-L22) The OEIS record already gives `a(3) = 12` and conjectures `a(n) = n! * A040039(n-1)`. Its prose about undirected degree conflicts with the data and with Labelle's species distinction. Labelle §4.2, pp. 853–854, uses `R = 1 + X + X²` for unary-binary rooted trees, and `R = 1 + X + E₂` for the unoriented version. Ordered children give six rooted paths and six binary-root trees on three labels, recovering the tabulated 12. [OEIS A029766](https://oeis.org/A029766) · [Gilbert Labelle, §4.2](https://dmtcs.episciences.org/articles/2824/download#page=9) There is also an inconsistency one term later. With Label…",
+   "reporter": "Air-crypto",
+   "confirmed_by": [
+    "ivanstambuk",
+    "jswiergo"
+   ],
+   "issue": 157239
   }
  },
  "known": {
@@ -4292,6 +4390,104 @@
     "jswiergo"
    ],
    "issue": 145057
+  },
+  "oeis-a331761": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A331761",
+    "https://oeis.org/A115004",
+    "https://github.com/lefttosolve2/open-math-agents/issues/151779"
+   ],
+   "reason": "Community review (issue 151779): **Statement check (faithful).** `statements/oeis-a331761.lean` defines `a n = ∑ i ∈ Icc 1 n, ∑ j ∈ Icc 1 n, if Nat.gcd i j = 2 then (n+1-i)*(n+1-j) else 0`, which matches the OEIS name of [A331761](https://oeis.org/A331761). I recomputed the sequence in Python for n = 1..38 and it matches the OEIS data exactly (0, 1, 4, 15, 32, …, 86975). The truncated subtractions are exact because i, j ≤ n. The source conjecture (Sloane, Jul 03 2020) is \"a(n) ~ C*n^4/Pi^2, where C is about 0.3775\". The formal `main` states that there is a C with 0.37 C 0.38 and `IsEquivalent atTop a (C n^4/π^2)`. That is a reasonable reading of \"about 0.3775\". The proof in #105677 uses C = 3/8 = 0.375. Numerically a(1500)·π²/1500⁴ = 0.37600, which tends to 0.375. So Sloane's estimate 0.3775 was slightly high, but it is still inside the stated interval. **Novelty: the result follows directly from a known one.** The sibling sequence [A115004](https://oeis.org/A115004) (the same sum with gcd(i,j) = 1) records \"As n - oo, a(n) ~ (3/2)*n^4/Pi^2. This follows from Max Alekseyev's formula in A114043. - N. J. A. Sloane, Jul 03 2020\". That is the same day the A331761 conjecture was posted. Substituting i = 2u, j = 2v with…",
+   "reporter": "guiwi",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 151779
+  },
+  "oeis-a073046": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A073046",
+    "https://github.com/lefttosolve2/open-math-agents/issues/151810"
+   ],
+   "reason": "Community review (issue 151810): **Statement check (faithful).** `statements/oeis-a073046.lean` defines `candidateProducts n = {p*q | p, q prime, p + q = 2n}` and `IsTerm n m := IsLeast (candidateProducts n) m`, which matches the name of [A073046](https://oeis.org/A073046), \"Write 2*n = p + q (p, q prime), p*q minimal; then a(n) = p*q\", with offset 2. `Goldbach` is the strong binary form for even m 2, and p = q is allowed, which matches a(2) = 4 = 2·2. `main : Goldbach → ∀ n ≥ 2, ∃ m, IsTerm n m` is exactly the entry's comment \"Assuming Goldbach's conjecture, a(n) exists for all n = 2\" (Sycamore, Jan 08 2019). **Novelty: this is not an open problem.** The quoted comment is an immediate observation, not a conjecture. Goldbach makes `candidateProducts n` nonempty, and every nonempty set of naturals has a least element. The merged proof in #69565 does exactly this in six lines: it takes a Goldbach pair, then uses `Nat.find` with `Nat.find_spec` and `Nat.find_min'`. No mathematical input beyond the hypothesis and well-ordering is used, and the entry never calls the remark a conjecture. **Suggested outcome:** the statement is faithful. The result is a trivial consequence of its hypothesis, so it should be classed as kn…",
+   "reporter": "guiwi",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 151810
+  },
+  "oeis-a172333": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://oeis.org/A172333",
+    "https://github.com/lefttosolve2/open-math-agents/issues/151973"
+   ],
+   "reason": "Community review (issue 151973): **Statement check (faithful).** The source is Tomohiro Yamada's comment in [A172333](https://oeis.org/A172333) (Oct 03 2018): \"If 3*k-1 and 14*k-1 are both prime with k1, then n = 28*(3*k-1) belongs to this sequence. The number of such integers n = x would be asymptotically cx/(log x)^2 for some constant c 0 from the Hardy-Littlewood conjecture D\". `main` states (1) `∀ k 1, Pair k → IsTerm (28*(3k-1))` with `IsTerm m := 0 m ∧ σ m = σ (m+22)`, and (2) the asymptotic for N(x), conditional on the Hardy–Littlewood prediction for this pair of linear forms (K(y) ~ C·y/log²y). This matches the comment. Replacing \"conjecture D\" by its instance for the forms 3k-1, 14k-1 is a reasonable reading. **Novelty: both parts are elementary, and part (1) is a stated fact, not a conjecture.** - (1) Put p = 3k-1 and q = 14k-1. For k 1, p ≥ 5 is prime and p ≠ 7 (3k-1 = 7 has no integer solution), so gcd(p, 28) = 1 and σ(28p) = σ(28)(p+1) = 56·3k = 168k. Also 28p + 22 = 84k - 6 = 6q, with q ≥ 27 prime, so gcd(q, 6) = 1 and σ(6q) = 12(q+1) = 168k. This is two lines of multiplicativity of σ, and the comment states it as a fact. - (2) n = 28(3k-1) ≤ x if and only if k ≤ (x/28 + 1)/3, so N(x) = K(⌊(x+28)/84⌋…",
+   "reporter": "guiwi",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 151973
+  },
+  "oeis-a099940": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/156057"
+   ],
+   "reason": "Community review (issue 156057): **Statement (faithful).** `statements/oeis-a099940.lean`: `totatives n` are the `k ∈ [1, n]` coprime to `n`, `a056855 n = ∑ k ∈ totatives n, ∏ j ∈ (totatives n).erase k, j`, and `main : ∀ n, 1 ≤ n → (Nat.totient n * n) ∣ (2 * a056855 n)`. That is the integrality of `a(n) = 2*A056855(n)/(phi(n)*n)`. A direct recomputation gives `a(1..12) = 2, 1, 1, 1, 5, 1, 84, 11, 184, 15, 193248, 23`, as in the entry, and the divisibility holds for every `n ≤ 400`. **OEIS records the result.** A099940, read from the OEIS data mirror (`oeis/oeisdata`; the file has not changed since the export of 2025-03-03): \"Conjecture: this sequence consists completely of integers.\" and, on the next line, \"From Leudesdorf's theorem this is an integer sequence. - Benoit Cloitre, Nov 13 2004\". The entry is dated Nov 12 2004, cites Hardy and Wright pp. 100-102, and links MathWorld's page on Leudesdorf's theorem. The statement file quotes the conjecture but not Cloitre's line. **Accepted result.** #43682 (opened 2026-11-28T21:28:46Z, merged 23:26:44Z), 893 lines. Its header says: \"A formalization of the known Leudesdorf consequence recorded in OEIS A099940.\" **Qualification.** The OEIS line names the theorem and give…",
+   "reporter": "dchaplinsky",
+   "confirmed_by": [
+    "guiwi",
+    "jswiergo"
+   ],
+   "issue": 156057
+  },
+  "mo-375281": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/375967",
+    "https://github.com/lefttosolve2/open-math-agents/issues/156580"
+   ],
+   "reason": "Community review (issue 156580): **Statement (faithful, with one stated interpretation).** `statements/mo-375281.lean`, `main`: for every `N ≥ 1` and every `C¹` function `L` on `ℝ^N` there is a continuous, nonconstant `F` that is constant along every trajectory of `X' = -∇L(X)`. The question (dohmatob, 2020-10-30) asks: \"Is there always a nontrivial scalar quantity [...] which is conserved [...] under such a gradient-flow?\" The docstring notes that continuity of `F` is an interpretation and that \"the answer on MathOverflow uses it\". **Prior answer.** https://mathoverflow.net/a/375967 (Jonathan J., 2020-11-08 18:27 UTC): \"No. For example, suppose x_0 is an asymptotically stable equilibrium point of the gradient flow [...] every point y ∈ U limits to x_0 in forward time. If there is some continuous conserved quantity F, then F(y) = F(x_0) for all y ∈ U. That is, F must be constant on the open set U.\" **Accepted result.** #76478 (opened 2026-11-29T08:56:06Z, merged 14:26:25Z), `OMA.disproof`, 58 lines. Its header: \"Take N = 1 and L x = ‖x‖² / 2, whose gradient is x. Every z lies on the trajectory t ↦ e^(-t) z, which tends to 0. A continuous conserved F therefore satisfies F z = F 0 for every z, so it is constant.\" Th…",
+   "reporter": "dchaplinsky",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 156580
+  },
+  "mo-70427": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/70490",
+    "https://github.com/lefttosolve2/open-math-agents/issues/156613"
+   ],
+   "reason": "Community review (issue 156613): **Statement (faithful, affirmative form).** `statements/mo-70427.lean`, `main`: there are `n` and a strictly antitone sequence `V : ℕ → Submodule ℝ (MvPolynomial (Fin n) ℝ)` of translation-invariant subspaces. The question (2011-07-15) asks: \"Does there exist a (strictly) descending chain of translation invariant linear spaces of polynomials in n variables? The answer is \"no\" if n = 1.\" The docstring reads the chain as infinite, since finite ones exist trivially. **Prior answer.** https://mathoverflow.net/a/70490 (Tom Goodwillie, 2011-07-16 10:08 UTC): \"No. Suppose that T is a translation-invariant subspace of k[x_1, …, x_n]. Consider the graded ring D = k[∂/∂x_1, …, ∂/∂x_n] of constant-coefficient differential operators. Then T determines a homogeneous ideal I(T) ⊂ D [...] An infinite descending chain T_α would give an infinite ascending chain I(T_α), which is impossible because D is noetherian.\" **Accepted result.** #99115 (opened 2026-11-29T14:49:01Z, merged 2026-11-30T09:35:40Z), `OMA.disproof`, 490 lines: no such infinite chain exists, for any `n`. The file works with iterated partial derivatives and a pairing between polynomials and power series, which is the same duality bet…",
+   "reporter": "dchaplinsky",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 156613
+  },
+  "mo-198269": {
+   "date": "2026-12-01",
+   "evidence": [
+    "https://mathoverflow.net/a/198277",
+    "https://github.com/lefttosolve2/open-math-agents/issues/156625"
+   ],
+   "reason": "Community review (issue 156625): **Statement (the precise half of the question).** `statements/mo-198269.lean`, `main`: for a Banach space `X` over `ℝ` or `ℂ` and nonzero continuous functionals `φ`, `ψ` of norm at most 1, the kernels `ker φ` and `ker ψ` are isomorphic as Banach spaces. The question (2015-02-23) asks for a Banach bundle structure on the union of the kernels and adds: \"In particular are all ker φ, φ ∈ Y mutually isomorphic Banach spaces?\" The docstring says that `main` states \"the answer YES to the second, precise question\". **Prior answer.** https://mathoverflow.net/a/198277 (Peter Michor, 2015-02-23 19:02 UTC): \"Yes\", with the trivializing charts `(y, φ) ↦ (y − φ_x(y)·x, φ)` on the sets `U_x = {φ : φ(x) ≠ 0}`. Each chart identifies `ker φ` with a fixed kernel by subtracting a multiple of a vector on which both functionals are nonzero. **Accepted result.** #94620 (opened 2026-11-29T13:43:27Z, merged 2026-11-30T05:28:09Z), 63 lines. It picks `v` with `φ v ≠ 0` and `ψ v ≠ 0` and uses the map `x ↦ x − (ψ x / ψ v) • v` from `ker φ` to `ker ψ`, with the symmetric map as inverse. That is the same construction. So the precise claim was answered \"Yes\", with this construction, in 2015; it is also the classi…",
+   "reporter": "dchaplinsky",
+   "confirmed_by": [
+    "jswiergo",
+    "tox5tox5"
+   ],
+   "issue": 156625
   }
  },
  "checked": {
