@@ -79,10 +79,7 @@ export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS sub_taken (sha256 TEXT NOT NULL, path TEXT NOT NULL, seq INTEGER NOT NULL, handle TEXT NOT NULL,
      PRIMARY KEY (sha256, path)) WITHOUT ROWID`,
   `CREATE INDEX IF NOT EXISTS sub_taken_seq ON sub_taken (seq)`,
-  // live receipts from before this table: their claims (a no-op once any claim exists)
-  `INSERT OR IGNORE INTO sub_taken (sha256, path, seq, handle) SELECT r.sha256, r.path, MIN(r.seq), r.handle FROM sub_receipts r
-     JOIN sub_queue q ON q.seq = r.seq WHERE q.state IN ('queued', 'claimed', 'landed') AND NOT EXISTS (SELECT 1 FROM sub_taken)
-     GROUP BY r.sha256, r.path`,
+  // (live receipts from before this table get their claims in init: BACKFILLS)
   // Every claim that ever held a receipt (sub_queue.claim keeps the current one only): the batch job believes a landing
   // commit on main for a receipt ("landed earlier", tools/site_batch.sh) only when the claim it names held that receipt,
   // so a commit that merely looks like a landing cannot mark a receipt landed or credit it.
@@ -90,9 +87,21 @@ export const SCHEMA = [
   // The lapsed leases of each receipt (a claim that held it ran out with no report: its job died, e.g. a runner lost,
   // killed or timed out), counted by the claim that finds them (claim, sweepLapsed): n, and the latest. Not attempts.
   `CREATE TABLE IF NOT EXISTS sub_lapses (seq INTEGER PRIMARY KEY, n INTEGER NOT NULL, last_at TEXT NOT NULL)`,
-  // the claims held before this table (a no-op once any is recorded)
-  `INSERT OR IGNORE INTO sub_claim_files (claim, seq) SELECT claim, seq FROM sub_queue WHERE claim IS NOT NULL
-     AND NOT EXISTS (SELECT 1 FROM sub_claim_files)`,
+];
+/**
+ * One-time fills of tables added after the queue had rows, run by init only while the table is empty. They used to be
+ * part of SCHEMA with the guard NOT EXISTS (SELECT 1 FROM <table>) alone, which D1 still billed as a scan of the joined
+ * tables on every isolate start (4 Dec: about 2,000 runs an hour, 55M rows read an hour between the two). The guard
+ * stays in each statement, so two isolates starting at once still fill a table once.
+ */
+const BACKFILLS: [string, string][] = [
+  // live receipts from before sub_taken: their claims (a no-op once any claim exists)
+  ["sub_taken", `INSERT OR IGNORE INTO sub_taken (sha256, path, seq, handle) SELECT r.sha256, r.path, MIN(r.seq), r.handle FROM sub_receipts r
+     JOIN sub_queue q ON q.seq = r.seq WHERE q.state IN ('queued', 'claimed', 'landed') AND NOT EXISTS (SELECT 1 FROM sub_taken)
+     GROUP BY r.sha256, r.path`],
+  // the claims held before sub_claim_files (a no-op once any is recorded)
+  ["sub_claim_files", `INSERT OR IGNORE INTO sub_claim_files (claim, seq) SELECT claim, seq FROM sub_queue WHERE claim IS NOT NULL
+     AND NOT EXISTS (SELECT 1 FROM sub_claim_files)`],
 ];
 /** A job's checks fail this many times (faults), and the file is rejected rather than claimed again forever. */
 export const MAX_ATTEMPTS = 5;
@@ -206,6 +215,10 @@ export class D1SubmitStore implements SubmitStore, QueueStore {
   init() {
     this.ready ??= (async () => {
       await this.db.batch(SCHEMA.map((s) => this.db.prepare(s)));
+      for (const [table, fill] of BACKFILLS) {
+        if (await this.db.prepare(`SELECT 1 FROM ${table} LIMIT 1`).first()) continue;
+        await this.db.prepare(fill).run();
+      }
       // a sub_keeps from before its later columns (CREATE TABLE IF NOT EXISTS leaves it as it was): add them
       const cols = new Set(((await this.db.prepare("PRAGMA table_info(sub_keeps)").all<{ name: string }>()).results ?? []).map((c) => c.name));
       for (const [c, def] of KEEP_COLUMNS) {
@@ -624,13 +637,19 @@ export class D1SubmitStore implements SubmitStore, QueueStore {
     const uniq = [...new Set(paths)];
     for (let i = 0; i < uniq.length; i += 90) {
       const chunk = uniq.slice(i, i + 90);
+      // Window functions, one pass per path (sorted once): the earlier form took MIN(seq) in a correlated subquery over the
+      // CTE for every row, quadratic in a path's outstanding receipts. On 4 Dec (07:33, 07:39, 07:47 UTC) paths with
+      // thousands of outstanding receipts made single calls read up to ~57M rows and run ~10 s each; D1 runs one query at
+      // a time, so every other read queued behind them and answered 503 desk_unavailable. Same rows as before.
       const r = await this.db.prepare(
         `WITH o AS (SELECT r.path, r.seq, r.handle, r.received_at FROM sub_receipts r JOIN sub_queue q ON q.seq = r.seq
                     WHERE r.path IN (${chunk.map(() => "?").join(",")}) AND q.state IN ('queued', 'claimed')),
-              f AS (SELECT o.* FROM o WHERE o.seq = (SELECT MIN(seq) FROM o o2 WHERE o2.path = o.path)),
-              n AS (SELECT o.* FROM o JOIN f ON f.path = o.path
-                    WHERE o.seq = (SELECT MIN(o3.seq) FROM o o3 WHERE o3.path = o.path AND o3.handle != f.handle COLLATE NOCASE))
-         SELECT 'first' AS k, path, seq, handle, received_at FROM f UNION ALL SELECT 'other', path, seq, handle, received_at FROM n`,
+              w AS (SELECT o.*, ROW_NUMBER() OVER (PARTITION BY o.path ORDER BY o.seq) AS rn,
+                      FIRST_VALUE(o.handle) OVER (PARTITION BY o.path ORDER BY o.seq) AS fh FROM o),
+              x AS (SELECT w.path, w.seq, w.handle, w.received_at, ROW_NUMBER() OVER (PARTITION BY w.path ORDER BY w.seq) AS rn2
+                    FROM w WHERE w.handle != w.fh COLLATE NOCASE)
+         SELECT 'first' AS k, path, seq, handle, received_at FROM w WHERE rn = 1
+         UNION ALL SELECT 'other', path, seq, handle, received_at FROM x WHERE rn2 = 1`,
       ).bind(...chunk).all<{ k: string; path: string; seq: number; handle: string; received_at: string }>();
       for (const x of r.results) if (x.k === "first") out.set(x.path, { seq: Number(x.seq), handle: x.handle, receivedAt: x.received_at });
       for (const x of r.results) {
