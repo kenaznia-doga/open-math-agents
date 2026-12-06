@@ -370,7 +370,11 @@ state_save() {
   if [[ -f "$ROOT/writer-decisions.log" ]]; then
     tail -n 2048 "$ROOT/writer-decisions.log" > "$D/writer-decisions.log" || return 1
   else : > "$D/writer-decisions.log" || return 1; fi
-  T=$(for F in queue.tsv done.list remerge.tsv rejected.txt credit_retry.txt credit_tries.txt credit_backfill.state writer-receipt.cursor writer-turns.tsv flaghold.tsv saved vlog.txt status.txt writer-decisions.log; do
+  # The last scan records which earlier review held each checked PR.
+  if [[ -f "$ROOT/writer-selection.json" ]]; then
+    cp "$ROOT/writer-selection.json" "$D/writer-selection.json" || return 1
+  else : > "$D/writer-selection.json" || return 1; fi
+  T=$(for F in queue.tsv done.list remerge.tsv rejected.txt credit_retry.txt credit_tries.txt credit_backfill.state writer-receipt.cursor writer-turns.tsv flaghold.tsv saved vlog.txt status.txt writer-decisions.log writer-selection.json; do
         printf '100644 blob %s\t%s\n' "$($G hash-object -w "$D/$F")" "$F"; done | $G mktree) || return 0
   C=$($G -c user.name=oma-merger -c user.email=oma-merger@users.noreply.github.com commit-tree "$T" -m "merger state") || return 0
   timeout 60 $G push -q --force origin "$C:refs/heads/merger-state" 2>/dev/null && echo "merger: state saved ($(wc -l < "$D/queue.tsv") queued)"
@@ -966,14 +970,22 @@ prepare_writer_checkout() {
   if [[ ! -d $dir/base/.git ]]; then
     review_disk_fits "$SZ" || return 1
     tmp=$(mktemp -d "$ROOT/writer-copy.XXXXXXXX") || return 1
-    if ! ( flock -s -w 20 7 && cp -a "$ROOT/base" "$tmp/base" ) 7>>"$ROOT/base.lock" ||
-       ! rm -f -- "$tmp/base/.git/shallow.lock" || ! mv "$tmp" "$dir"; then
+    if ! (
+      mkdir -p "$tmp/base" || exit 1
+      ( flock -s -w 20 7 && cp -a "$ROOT/base/.git" "$tmp/base/.git" ) 7>>"$ROOT/base.lock" || exit 1
+      # Build a new index on this filesystem. Copying a populated index and its
+      # worktree invalidates the recorded file stats for the entire proof tree.
+      rm -f -- "$tmp/base/.git/index" "$tmp/base/.git/index.lock" "$tmp/base/.git/shallow.lock" || exit 1
+      timeout -k 10 180 git -C "$tmp/base" sparse-checkout set --no-cone '/*' '!/proofs/' &&
+        timeout -k 10 180 git -C "$tmp/base" reset --hard -q HEAD || exit 1
+      mv "$tmp" "$dir"
+    ); then
       rm -rf -- "$tmp"; return 1
     fi
   fi
 }
 start_durable_writer() {
-  local dir="$ROOT/writer-private" replacement="$ROOT/writer-private-recovery"
+  local dir="$ROOT/writer-sparse" replacement="$ROOT/writer-sparse-recovery"
   [[ ${OMA_DEDICATED_WRITER_STORE:-} == 1 && -n ${OMA_WRITER_PG_URL:-} ]] || return 0
   # One replacement per runner. If disk is tight or the replacement also
   # gets stuck, the marked checkout reconciles and returns unstaged reviews.
