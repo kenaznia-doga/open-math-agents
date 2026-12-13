@@ -19,6 +19,8 @@ GH = """#!/bin/sh
 printf '%s\\n' "$*" >> "$GH_LOG"
 case "$*" in
   "api repos/example/test/pulls/7") cat "$PR_JSON" ;;
+  "api repos/example/test/pulls/7/files") echo '[{"filename":"proofs/New.lean","status":"added"}]' ;;
+  "api repos/example/test/contents/proofs/New.lean?ref=$HEAD_SHA --jq .content") echo dGhlb3JlbSB0IDogVHJ1ZSA6PSB0cml2aWFsCg== ;;
   "api -X PUT repos/example/test/pulls/7/merge"*)
     [ -e "$MERGE_REFUSED" ] || { echo '{"sha": "0000000000000000000000000000000000000001"}'; exit 0; }
     echo 'gh: Base branch was modified. Review and try the merge again. (HTTP 405)'; exit 1 ;;
@@ -80,7 +82,7 @@ class HeadRouteTest(unittest.TestCase):
             subprocess.run(["git", "-C", str(self.source), "update-ref", "-d", "refs/pull/7/merge"], check=True)
         return head
 
-    def verdict(self, head, verdict, routes, refused=False, keep_graph=False, advertise_at_lint=None):
+    def verdict(self, head, verdict, routes, refused=False, keep_graph=False, advertise_at_lint=None, shared=None, busy=False):
         ws = self.root / ("ws-on" if routes else "ws-off")
         kept = ("head-graph.git", "head-graph.git.lock") if keep_graph else ()
         for name in kept:   # the shared graph and its lock (same inode, so a lock held on it stays held)
@@ -109,6 +111,15 @@ class HeadRouteTest(unittest.TestCase):
         (base / "tools/lint.py").write_text(
             'import json\nprint(json.dumps({"ok": True, "errors": [], "polarity": "proof", "type": "proof", "kind": "closed"}))\n')
         (ws / "base/.github").mkdir(parents=True)
+        if shared:
+            subprocess.run(["git", "init", "-q", ws / "base"], check=True)
+            subprocess.run(["git", "-C", ws / "base", "fetch", "-q", "--depth=1",
+                            self.source.as_uri(), shared], check=True)
+            subprocess.run(["git", "-C", ws / "base", "update-ref", "HEAD", shared], check=True)
+            lock = (ws / "base.lock").open("a")
+            self.addCleanup(lock.close)
+            if busy:
+                fcntl.flock(lock, fcntl.LOCK_EX)
         if routes:
             shutil.copy(REPO / ".github/batch-head-routes", ws / "base/.github")
         (slot / "artifact/pr.txt").write_text("7\n")
@@ -134,6 +145,7 @@ class HeadRouteTest(unittest.TestCase):
         read = lambda name: (slot / name).read_text() if (slot / name).exists() else ""
         return {"decision": read("decision.txt"), "reason": read("reason.txt"), "calls": log.read_text(),
                 "headref": "headref=" in result.stdout, "remerge": (slot / "remerge.flag").exists(),
+                "lint_local": "lintlocal=" in result.stdout, "lint_remote": "lintremote=" in result.stdout,
                 "lint_reused": "lintreuse=" in result.stdout, "statement": read("base/statements/S.lean")}
 
     def same_both_ways(self, head, verdict, head_route=True, refused=False):
@@ -175,6 +187,34 @@ class HeadRouteTest(unittest.TestCase):
         self.assertTrue(moved["headref"])
         self.assertFalse(moved["lint_reused"])
         self.assertEqual(moved["statement"], "-- newer prerequisite\n")
+
+    def test_files_api_can_reuse_exact_live_checkout(self):
+        main = self.git("rev-parse", "main")
+        head = self.pull({"proofs/New.lean": SHORT}, merge_ref=False)
+        out = self.verdict(head, "accepted", False, advertise_at_lint=main)
+        self.assertIn("pulls/7/files", out["calls"])
+        self.assertTrue(out["lint_reused"])
+        self.assertTrue(out["decision"].startswith("accepted\nproofs/New.lean\n"))
+
+    def test_live_main_can_come_from_dispatcher_only_on_exact_match(self):
+        self.write("data/catalog.json", '{"problems": []}')
+        self.write("reductions/R.lean", "import Mathlib\n")
+        main = self.commit("lint inputs")
+        head = self.pull({"proofs/New.lean": SHORT}, parent=main)
+        self.write("statements/S.lean", "-- fresh statement\n")
+        new = self.commit("new prerequisite")
+        for shared, busy, expected in ((main, False, False), (new, True, False), (new, False, True)):
+            self.git("reset", "--hard", main)
+            result = self.verdict(head, "accepted", True, advertise_at_lint=new, shared=shared, busy=busy)
+            self.assertEqual(result["lint_local"], expected)
+            self.assertEqual(result["lint_remote"], not expected)
+            self.assertEqual(result["statement"], "-- fresh statement\n")
+            self.assertTrue(result["decision"].startswith("accepted\nproofs/New.lean\n"))
+            slot = self.root / "ws-on/work_1/base"
+            shutil.rmtree(self.root / "ws-on/base")
+            self.assertFalse((slot / ".git/objects/info/alternates").exists())
+            subprocess.run(["git", "--no-lazy-fetch", "-C", slot, "cat-file", "-e",
+                            new + ":statements/S.lean"], check=True)
 
     def test_no_merge_ref_needed(self):
         out = self.verdict(self.pull({"proofs/New.lean": SHORT}, merge_ref=False), "accepted", True)
