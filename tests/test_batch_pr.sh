@@ -6,6 +6,7 @@ set -euo pipefail
 # (each case changes the stubbed search: the list shared between jobs, tools/batch_lib.sh shared_open_batches, is
 # tested in tests/test_open_share.sh)
 export BATCH_LIST_SHARE=0
+export BATCH_BOT_LOGIN=bot
 unset CHECK_MEM_ALONE CHECK_MEM
 here=$(cd "$(dirname "$0")/.." && pwd)
 fx=$(mktemp -d)
@@ -24,7 +25,11 @@ if [[ \$args == *" -X POST "*"/comments "* ]]; then
   dest="$fx/comment.json"; [[ \$args == *"/issues/8/comments "* ]] && dest="$fx/comment.8.json"
   for (( i=1; i<=\$#; i++ )); do [[ \${!i} == --input ]] && { j=\$((i+1)); cp "\${!j}" "\$dest"; }; done; echo '{}'; exit 0
 fi
-if [[ \$args == *" -X PATCH "* ]]; then echo closed >> "$fx/closed"; echo '{}'; exit 0; fi
+# a close answers with the pull request; MOVE_ON_CLOSE: a push lands just before it; a reopen is recorded apart
+if [[ \$args == *" -X PATCH "*state=open* ]]; then echo reopened >> "$fx/reopened"; jq '.state = "open"' "$fx/pr.json" > "$fx/pr.open" && mv "$fx/pr.open" "$fx/pr.json"; echo '{}'; exit 0; fi
+if [[ \$args == *" -X PATCH "* ]]; then echo closed >> "$fx/closed";
+  [[ -n \${MOVE_ON_CLOSE:-} ]] && jq --arg h "2222222222222222222222222222222222222222" '.head.sha = \$h' "$fx/pr.json" > "$fx/pr.moved" && mv "$fx/pr.moved" "$fx/pr.json"
+  jq '.state = "closed"' "$fx/pr.json"; echo '{}'; exit 0; fi
 if [[ \$args == *"search/issues"* ]]; then cat "$fx/search.txt" 2>/dev/null || echo 7; exit 0; fi
 if [[ \$args == *"repos/o/r/pulls/7 "* ]]; then cat "$fx/pr.json"; exit 0; fi
 if [[ \$args == *"repos/o/r/pulls/8 "* ]]; then cat "$fx/pr8.json"; exit 0; fi
@@ -65,7 +70,7 @@ echo '{"earliest": {}}' > "$fx/receipts.json"; export BATCH_RECEIPTS_FILE="$fx/r
 setup() {  # main: statements/old.lean, statements/s2.lean, a stub credit; PR 7 head: the batch
   # Each setup creates an independent origin. Its last-push stamp lives beside
   # bc, so leaving it behind makes the next fixture wait for an unrelated push.
-  rm -rf "$fx/origin.git" "$fx/seed" "$fx/ws" "$fx/bc" "$fx/bc.last-push" "$fx/comment.json" "$fx/closed" "$fx/credits.log" "$fx/pending"
+  rm -rf "$fx/origin.git" "$fx/seed" "$fx/ws" "$fx/bc" "$fx/bc.last-push" "$fx/comment.json" "$fx/closed" "$fx/reopened" "$fx/credits.log" "$fx/pending"
   git init -q --bare -b main "$fx/origin.git"
   git init -q -b main "$fx/seed"
   mkdir -p "$fx/seed/tools" "$fx/seed/data" "$fx/seed/statements" "$fx/seed/proofs" "$fx/seed/reductions"
@@ -817,5 +822,44 @@ rc=0; SITE_NO_LOCAL_LEAN=0 OMA_NO_LOCAL_CHECKS=0 BATCH_DEFER=1 BATCH_PR_DEADLINE
   CHECK="$fx/check-nl-fault.sh" WS="$fx/ws" BC="$fx/bc" LANES=2 bash "$fx/repo/tools/batch_pr.sh" 7 > "$fx/out" 2> "$fx/err" || rc=$?
 [[ -e $fx/bc/fault-once ]] && grep -q 'proofs/s2.lean: again, alone' "$fx/err" && grep -qE ' proofs/s2.lean: accepted' "$fx/err" ||
   fail "deadline run, the control (switches off): the fault not checked again alone: exit $rc: $(grep 'proofs/s2.lean' "$fx/err" | tail -3)"
+
+# Out of memory at every turn: every fault is the memory cap, so the third such report at one head closes the
+# batch. The marker is in the report, so the earlier reports are the batch's own comments.
+setup; oom() { jq -n --arg h "$head" '[{user: {login: "bot"}, body: ("<!-- batch-report a1 -->\n<!-- batch-oom: " + $h + " -->")},
+  {user: {login: "bot"}, body: ("<!-- batch-report b2 -->\n<!-- batch-oom: " + $h + " -->")},
+  {user: {login: "someone"}, body: ("<!-- batch-oom: " + $h + " -->")}]' > "$fx/comments.json"; }
+# the checker faults every file for memory; the report says so and the batch is closed
+cat > "$fx/check.sh" <<'EOF'
+echo '{"verdict":"fault","reason":"out of memory alone (over 13g)"}'
+EOF
+run; grep -q 'closed' "$fx/closed" || fail "oom: closed"
+grep -q 'batch-oom' "$fx/comment.json" || fail "oom: marker"
+grep -q 'Closed: this batch ran out of memory' "$fx/comment.json" || fail "oom: report"
+# two earlier reports are not enough: the first such report leaves it open
+setup; oom; jq 'del(.[1])' "$fx/comments.json" > "$fx/c.json" && mv "$fx/c.json" "$fx/comments.json"
+cat > "$fx/check.sh" <<'EOF'
+echo '{"verdict":"fault","reason":"out of memory alone (over 13g)"}'
+EOF
+run; [[ ! -e $fx/closed ]] || fail "oom: left open"
+grep -q 'Out of memory on every run' "$fx/comment.json" || fail "oom: first report"
+# a fault that is not the cap clears it
+setup; oom
+cat > "$fx/check.sh" <<'EOF'
+echo '{"verdict":"fault","reason":"timed out"}'
+EOF
+run; [[ ! -e $fx/closed ]] || fail "oom: other fault"
+# a file checked again alone clears it
+setup; oom; export CHECK_NEW_ALONE=1
+cat > "$fx/check.sh" <<'EOF'
+echo '{"verdict":"fault","reason":"out of memory alone (over 13g)"}'
+EOF
+run; [[ ! -e $fx/closed ]] || fail "oom: checked again alone"; unset CHECK_NEW_ALONE
+# it changed while it was being checked: left open
+setup; oom; export MOVE_ON_CLOSE=1
+cat > "$fx/check.sh" <<'EOF'
+echo '{"verdict":"fault","reason":"out of memory alone (over 13g)"}'
+EOF
+run; grep -q 'reopened' "$fx/reopened" || fail "oom: reopened"; unset MOVE_ON_CLOSE
+
 
 echo "batch pull requests: all checks passed"
