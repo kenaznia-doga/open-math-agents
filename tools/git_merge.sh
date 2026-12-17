@@ -744,10 +744,12 @@ slot_pin_matches() {
 # A successful try took 3-7 s. Locally (Mac): one head on a main 3-5 days old adds ~5 s and ~55 MB with the old pack
 # settings, 40 recent heads take ~2 s. Under the leader's lock the limit is OMA_SLOT_BATCH_TIMEOUT (default 60 s,
 # 5-90; 15 = as before), and the wait budgets (request_can_wait, alone_can_wait) count it; the off-lock prefetch keeps
-# 15 s (its caller's SLOT_BATCH_LIMIT). OMA_SLOT_BATCH_FASTPACK=1 (default 0 = as before): the disposable local sender
+# 15 s (its caller's SLOT_BATCH_LIMIT). OMA_SLOT_BATCH_FASTPACK=1 (the default; 0 = the old rule): the disposable local sender
 # packs without a delta search (window 0, depth 0, compression 1) for every batch size and the leader keeps the pack
 # (unpackLimit 1): 2-4x faster locally, up to ~2.4x bigger (~145 MB for 40 heads, removed by slot_clean). An explicit
 # pack/unpack policy in the leader still wins. Ticks: gmslotfetch, gmslotgot | gmslotfail + gmslotfailrc (124: limit).
+# Default on since 17 Dec: with it off, 25+ heads get git's full delta search (the 8-24 rule stops at 24); at 12:42Z a
+# 27-head copy took exactly the 60 s limit (20 heads 38 s, 9 heads 24 s), so bigger groups would time out again.
 slot_batch_limit() {
   local t=${OMA_SLOT_BATCH_TIMEOUT:-60}
   if [[ $t =~ ^-[0-9]+$ ]]; then t=5
@@ -771,7 +773,17 @@ fetch_slot_batch() (
   # pack/unpack policies alone and retain the original fetch on uncertainty.
   local -a unpack=()
   local policy='^(fetch\.unpacklimit|transfer\.unpacklimit|pack\.(window|threads|windowmemory|depth|compression)|core\.compression)$'
-  if [[ ${OMA_SLOT_BATCH_FASTPACK:-0} == 1 ]]; then
+  # Fastpack keeps bigger packs in the leader until its next slot_clean: only with OMA_SLOT_BATCH_FASTPACK_MIN_MB
+  # (default 4096) free where the leader lives; below that (or unreadable df) the old rule applies.
+  local fast=${OMA_SLOT_BATCH_FASTPACK:-1} free_mb min_mb=${OMA_SLOT_BATCH_FASTPACK_MIN_MB:-4096}
+  [[ $min_mb =~ ^[0-9]{1,7}$ ]] || min_mb=4096
+  if [[ $fast == 1 ]]; then
+    free_mb=$(df -Pm -- "$MYREPO" 2>/dev/null | awk 'NR == 2 { print $4 }') || free_mb=""
+    if ! [[ $free_mb =~ ^[0-9]+$ ]] || (( free_mb < 10#$min_mb )); then
+      fast=0; ! declare -F gm_count >/dev/null || gm_count gmslotlowdisk "${free_mb:-unknown}" || :
+    fi
+  fi
+  if [[ $fast == 1 ]]; then
     if $G config --get-regexp "$policy" >/dev/null 2>&1; then
       : # Existing policy.
     elif [[ $? == 1 ]]; then
@@ -883,7 +895,7 @@ fetch_group() {
   local slot_ok=0
   if (( ${#ready[@]} >= 3 )); then
     gm_tick gmslotfetch
-    gm_count gmslotlimit "$(slot_batch_limit)"; gm_count gmslotfast "${OMA_SLOT_BATCH_FASTPACK:-0}"
+    gm_count gmslotlimit "$(slot_batch_limit)"; gm_count gmslotfast "${OMA_SLOT_BATCH_FASTPACK:-1}"
     rm -f gm-slot-batch.rc
     if SLOT_BATCH_LIMIT=$(slot_batch_limit) fetch_slot_batch "${ready[@]}" 2>/dev/null; then slot_ok=1
     else
@@ -1735,19 +1747,22 @@ lead() {
         # end-based clock allowed. This is a turn measurement, not PR latency.
         prior_wait=$(writer_gap_remaining "$(date +%s)") || prior_wait=0
         (( prior_wait > 0 )) || prior_wait=0
-        # Serialize delta selection only for complete ordinary chains.
-        # Requests can outnumber actual commits when a group partly succeeds.
-        # Leave small workers and explicit Git packing settings alone.
+        # Serialize delta selection for ordinary chains. Each merge writes a new proofs/ tree (72.5k entries); with
+        # several pack threads the sorted trees are split between threads and each part's first tree goes whole
+        # (17 Dec, 29 merges: 549 KB with 4 threads vs 17.7 KB with one). A group that partly succeeded (RULE/ALONE/FAIL
+        # rows) is tuned too: its OK rows (at least 2) must still be well formed and end at TIP. OMA_GROUP_PACK_MIN
+        # (default 4; 11 = the rule before 17 Dec), from 2 CPUs. Leave explicit Git packing settings alone.
         local -a pack_opts=()
-        local pack_cpus=""
-        if (( ordinary_turn && ${#REQS[@]} >= 11 && ! complete_objects )) &&
+        local pack_cpus="" pack_min=${OMA_GROUP_PACK_MIN:-4}
+        [[ $pack_min =~ ^[1-9][0-9]?$ ]] || pack_min=4
+        if (( ordinary_turn && ${#REQS[@]} >= pack_min && ! complete_objects )) &&
            pack_cpus=$(nproc 2>/dev/null) && [[ $pack_cpus =~ ^[1-9][0-9]{0,3}$ ]] &&
-           (( pack_cpus >= 4 )) &&
+           (( pack_cpus >= 2 )) &&
            $G "${push_context[@]}" rev-parse --git-dir >/dev/null 2>&1 &&
            awk -F '\t' -v count="${#REQS[@]}" -v tip="$TIP" '
-             NF != 3 || !$1 || seen[$1]++ || $2 != "OK" || length($3) != 40 || $3 ~ /[^0-9a-f]/ || $3 ~ /^0+$/ || oids[$3]++ { bad=1 }
-             { last=$3 }
-             END { exit (bad || NR != count || last != tip) }
+             NF != 3 || !$1 || seen[$1]++ { bad=1 }
+             $2 == "OK" { if (length($3) != 40 || $3 ~ /[^0-9a-f]/ || $3 ~ /^0+$/ || oids[$3]++) bad=1; ok++; last=$3 }
+             END { exit (bad || NR != count || ok < 2 || last != tip) }
            ' gm_results 2>/dev/null; then
           if $G "${push_context[@]}" config --get-regexp '^pack\.(threads|window|windowmemory|depth|compression)$' >/dev/null 2>&1; then
             :
